@@ -470,6 +470,8 @@ nav .link:hover { color: var(--neon); }
 :root[data-cat="battle"] { --bg: #0e0805; --neon: #ff6b35; --neon2: #e0261f; --accent: #ff9a1f; --accent2: #ff5a1a; --accent-fg: #1a0e00; }
 :root[data-cat="vice"] { --bg: #0d0613; --neon: #ff5fb0; --neon2: #9b3cf0; --accent: #ff5fb0; --accent2: #ff8a3d; --accent-fg: #1a0310; }
 :root[data-cat="ops"] { --bg: #090b07; --neon: #c7d35a; --neon2: #6f7f2e; --accent: #d9a441; --accent2: #b07a1c; --accent-fg: #130d02; }
+:root[data-cat="race"] { --bg: #10070d; --neon: #ff4f9a; --neon2: #ff7a2f; --accent: #ff4f9a; --accent2: #ff7a2f; --accent-fg: #1a0310; }
+:root[data-cat="race"] .fx::before { background-image: repeating-linear-gradient(-12deg, color-mix(in srgb, var(--neon) 10%, transparent) 0 2px, transparent 2px 38px); background-size: auto; }
 :root[data-cat="pitch"] { --bg: #04100c; --neon: #35e6a0; --neon2: #1e6bff; --accent: #35e6a0; --accent2: #14b87a; --accent-fg: #03140d; }
 /* background motif per theme (default = grid) */
 :root[data-cat="xbox"] .fx::before { background-image: repeating-radial-gradient(circle at 50% 26%, color-mix(in srgb, var(--neon) 16%, transparent) 0 2px, transparent 2px 48px); background-size: auto; }
@@ -485,7 +487,7 @@ nav .link:hover { color: var(--neon); }
 
 /* ===== game scenes (GTA VI, MW4, FC 27): blurred cover + original animated art ===== */
 .scene { position: absolute; inset: 0; display: none; }
-:root[data-cat="vice"] .scene, :root[data-cat="ops"] .scene, :root[data-cat="pitch"] .scene { display: block; }
+:root[data-cat="vice"] .scene, :root[data-cat="ops"] .scene, :root[data-cat="pitch"] .scene, :root[data-cat="race"] .scene { display: block; }
 .sc-bg { position: absolute; inset: -8%; background: center / cover no-repeat; filter: blur(34px) saturate(1.3); opacity: .32; transform: scale(1.12); }
 .sc-art, .sc-art::before, .sc-art::after { position: absolute; content: ""; pointer-events: none; }
 .sc-art { inset: 0; }
@@ -981,7 +983,8 @@ nav .link:hover { color: var(--neon); }
         { ar: "ديد باي دي لايت", en: "Dead by Daylight", tag: ["أونلاين", "Online"], hue: 350, price: "12,000", perks: [] },
         { ar: "سي أوف ثيفز", en: "Sea of Thieves", tag: ["أونلاين", "Online"], hue: 190, price: "12,000", perks: [] },
         { ar: "جي تي أي 5 أونلاين", en: "GTA V Online", tag: ["أونلاين", "Online"], hue: 140, price: "22,000", perks: [] },
-        { ar: "كول أوف ديوتي مودرن 4", en: "Call of Duty: Modern Warfare 4", tag: ["أونلاين", "Online"], hue: 0, price: "75,000", perks: [] }
+        { ar: "كول أوف ديوتي مودرن 4", en: "Call of Duty: Modern Warfare 4", tag: ["أونلاين", "Online"], hue: 0, price: "75,000", perks: [] },
+        { ar: "سكواد", en: "Squad", tag: ["أونلاين", "Online"], hue: 30, price: "15,000", perks: [] }
       ]
     }
   ];
@@ -1021,6 +1024,8 @@ nav .link:hover { color: var(--neon); }
     "Battlefield 6": "img/415c86eb9dd2.webp",
     "Rust": "img/2bbfe7cfdec9.webp",
     "Escape from Tarkov": "img/52eef47d5d60.webp",
+    "Squad": "img/67cc697389f5.webp",
+    "Forza Horizon 6 Deluxe Edition": "img/d718f572a8b1.webp",
     // COVERS-END
   };
 
@@ -1099,6 +1104,17 @@ nav .link:hover { color: var(--neon); }
 
   // Popular games shown on the home page (not part of any category). Add price: "00,000" to a game to make it orderable from the cart.
   var HOT = [
+    {
+      id: "fh6", theme: "race", art: "pad", cover: "Forza Horizon 6 Deluxe Edition", hue: 330, secAr: "النسخة", secEn: "Edition",
+      ar: "فورزا هورايزن 6", en: "Forza Horizon 6",
+      descAr: "فورزا هورايزن 6 ديلوكس إديشن على حسابك الشخصي، بمنصة مايكروسوفت للحاسبة PC.", descEn: "Forza Horizon 6 Deluxe Edition on your own account, on the Microsoft platform for PC.",
+      label: ["ديلوكس إديشن · PC", "Deluxe Edition · PC"], cta: ["شوف التفاصيل", "See details"],
+      perks: [{ ar: "على حسابك الشخصي", en: "On your own account" }, { ar: "منصة مايكروسوفت للحاسبة PC", en: "Microsoft platform for PC" }, { ar: "ديلوكس إديشن", en: "Deluxe Edition" }],
+      products: [{
+        ar: "فورزا هورايزن 6 ديلوكس", en: "Forza Horizon 6 Deluxe Edition", tag: ["ديلوكس", "Deluxe"], hue: 330, price: "5,000",
+        perks: [{ ar: "على حسابك الشخصي", en: "On your own account" }, { ar: "مايكروسوفت · PC", en: "Microsoft · PC" }]
+      }]
+    },
     {
       id: "mw4", theme: "ops", art: "pad", cover: "Call of Duty: Modern Warfare 4", hue: 8, secAr: "الخيارات", secEn: "Options",
       ar: "كول أوف ديوتي: مودرن وورفير 4", en: "Call of Duty: Modern Warfare 4",
