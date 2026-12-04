@@ -556,6 +556,25 @@ nav .link:hover { color: var(--neon); }
 .offrow.coup { border-color: var(--neon); background: color-mix(in srgb, var(--neon) 12%, var(--surface)); }
 @media (max-width: 720px) { .wheelbox { grid-template-columns: 1fr; } .wside { justify-items: center; text-align: center; } .wwin .btn { justify-self: center; } }
 @media (prefers-reduced-motion: no-preference) { .wpointer { animation: wbob 1.6s ease-in-out infinite; } @keyframes wbob { 50% { transform: translateY(3px); } } }
+
+/* wheel popup + floating circle */
+.wheelmodal { max-width: 760px; padding: 26px clamp(16px, 3vw, 28px) 24px; }
+.wmhead { text-align: center; margin-bottom: 16px; }
+.wmhead h2 { font-size: clamp(22px, 4vw, 28px); }
+.wmhead p { margin: 4px 0 0; color: var(--muted); }
+.wheelmodal .wheelbox { background: none; border: 0; padding: 0; }
+.wheelmodal .wheel-wrap { max-width: 320px; }
+.wfab { position: fixed; z-index: 25; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); width: 58px; height: 58px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, #1b2350, #070a14); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 70%, transparent), 0 0 24px color-mix(in srgb, var(--accent) 50%, transparent), 0 10px 24px rgba(0,0,0,.5); }
+.wfab svg { display: block; }
+.wfab:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.wbadge { position: absolute; top: -4px; right: -4px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #ff3b5c; color: #fff; font: 800 12px/22px var(--font-display); text-align: center; box-shadow: 0 0 0 2px var(--bg); }
+.wbadge[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .wfab .wfab-rot { transform-origin: 0 0; animation: wfabspin 8s linear infinite; }
+  .wfab.ready .wfab-rot { animation-duration: 2.4s; }
+  @keyframes wfabspin { to { transform: rotate(360deg); } }
+  .wfab { animation: fabin .6s cubic-bezier(.2,.9,.3,1.2) 1.2s backwards; }
+}
 </style>
 
 
@@ -615,25 +634,6 @@ nav .link:hover { color: var(--neon); }
           <p><span class="ar">ألعاب جديدة ومطلوبة. اضغط على اللعبة واختار النسخة والمنصة.</span><span class="en">New and in-demand games. Tap a game and choose the edition and platform.</span></p>
         </div>
         <div class="grid" id="hotGrid"></div>
-      </section>
-
-      <section id="wheel">
-        <div class="head">
-          <h2><span class="ar">عجلة الحظ</span><span class="en">Lucky wheel</span></h2>
-          <p><span class="ar">لكل طلب تكمله من الموقع لفّة وحدة.</span><span class="en">One spin for every order you complete on the site.</span></p>
-        </div>
-        <div class="wheelbox">
-          <div class="wheel-wrap">
-            <div class="wpointer" aria-hidden="true"></div>
-            <svg class="wheel" id="wheelSvg" viewBox="-160 -160 320 320" role="img" aria-label="Lucky wheel"></svg>
-            <button type="button" class="wcenter" id="wheelHub" aria-label="Spin"><span class="ar">لف</span><span class="en">SPIN</span></button>
-          </div>
-          <div class="wside">
-            <div class="wstate" id="wheelState"></div>
-            <button type="button" class="btn primary" id="spinBtn" disabled><span class="ar">لف العجلة</span><span class="en">Spin the wheel</span></button>
-            <div class="wprize" id="wheelPrize" aria-live="polite"></div>
-          </div>
-        </div>
       </section>
 
       <section id="reviews">
@@ -745,6 +745,31 @@ nav .link:hover { color: var(--neon); }
     </aside>
   </div>
   <div id="toast" class="toast" role="status" hidden></div>
+  <div class="dlg" id="wheelDlg" hidden>
+    <div class="pmbox wheelmodal" id="wheel" role="dialog" aria-modal="true" aria-labelledby="wheelTitle">
+      <button type="button" class="pmx" id="wheelClose" aria-label="close">×</button>
+      <div class="wmhead">
+        <h2 id="wheelTitle"><span class="ar">عجلة الحظ</span><span class="en">Lucky wheel</span></h2>
+        <p><span class="ar">لكل طلب تكمله من الموقع لفّة وحدة.</span><span class="en">One spin for every order you complete on the site.</span></p>
+      </div>
+        <div class="wheelbox">
+        <div class="wheel-wrap">
+          <div class="wpointer" aria-hidden="true"></div>
+          <svg class="wheel" id="wheelSvg" viewBox="-160 -160 320 320" role="img" aria-label="Lucky wheel"></svg>
+          <button type="button" class="wcenter" id="wheelHub" aria-label="Spin"><span class="ar">لف</span><span class="en">SPIN</span></button>
+        </div>
+        <div class="wside">
+          <div class="wstate" id="wheelState"></div>
+          <button type="button" class="btn primary" id="spinBtn" disabled><span class="ar">لف العجلة</span><span class="en">Spin the wheel</span></button>
+          <div class="wprize" id="wheelPrize" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button type="button" class="wfab" id="wheelFab" aria-label="Lucky wheel" aria-haspopup="dialog">
+    <svg viewBox="-20 -20 40 40" width="40" height="40" aria-hidden="true"><g class="wfab-rot"><path d="M0 0L0-18A18 18 0 0 1 15.6-9Z" fill="#8b5cf6"/><path d="M0 0L15.6-9A18 18 0 0 1 15.6 9Z" fill="#141a38"/><path d="M0 0L15.6 9A18 18 0 0 1 0 18Z" fill="#22e0ff"/><path d="M0 0L0 18A18 18 0 0 1-15.6 9Z" fill="#1d1440"/><path d="M0 0L-15.6 9A18 18 0 0 1-15.6-9Z" fill="#9bf00b"/><path d="M0 0L-15.6-9A18 18 0 0 1 0-18Z" fill="#141a38"/></g><circle r="18.5" fill="none" stroke="#fff" stroke-width="2"/><circle r="4.5" fill="#ff9a1f" stroke="#fff" stroke-width="1.5"/></svg>
+    <span class="wbadge" id="wheelBadge" hidden>1</span>
+  </button>
   <div class="chat" id="chat">
     <div class="chat-opts" id="chatOpts">
       <a class="chat-opt tg" href="https://t.me/ak7store" target="_blank" rel="noopener" tabindex="-1"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg><span class="ar">تلكرام</span><span class="en">Telegram</span></a>
@@ -1236,6 +1261,16 @@ nav .link:hover { color: var(--neon); }
       setTimeout(function () { busy = false; showPrize(s, order); wheelRefresh(); if (s.t !== "none") toast(bi("مبروك! 🎉", "Congrats! 🎉")); }, reduce ? 50 : 5300);
     }
     btn.addEventListener("click", spin); hub.addEventListener("click", spin);
+    // floating circle opens the wheel in a popup
+    var dlg = document.getElementById("wheelDlg"), fab = document.getElementById("wheelFab"), badge = document.getElementById("wheelBadge");
+    function openW() { dlg.hidden = false; document.body.classList.add("pmopen"); document.getElementById("wheelClose").focus(); }
+    function closeW() { if (busy) return; dlg.hidden = true; document.body.classList.remove("pmopen"); fab.focus(); }
+    fab.addEventListener("click", openW);
+    document.getElementById("wheelClose").addEventListener("click", closeW);
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) closeW(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !dlg.hidden) closeW(); });
+    var baseRefresh = wheelRefresh;
+    wheelRefresh = function () { baseRefresh(); var p = pending().length; badge.hidden = !p; badge.textContent = p; fab.classList.toggle("ready", !!p); };
     wheelRefresh();
   })();
 
