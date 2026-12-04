@@ -1054,7 +1054,10 @@ nav .link:hover { color: var(--neon); }
       details: [{ ar: "حساب خاص", en: "Private account" }, { ar: "0 ساعات لعب", en: "0 play hours" }, { ar: "ينربط الحساب على ايميلك الخاص", en: "The account is linked to your own email" }, { ar: "ضمان كامل", en: "Full warranty" }],
       perks: [{ ar: "حساب خاص", en: "Private account" }, { ar: "0 ساعات لعب", en: "0 play hours" }, { ar: "ينربط على ايميلك الخاص", en: "Linked to your own email" }, { ar: "ضمان كامل", en: "Full warranty" }],
       products: [
-        { ar: "حساب ستيم فارغ جديد", en: "New empty Steam account", tag: ["حساب فارغ", "Empty account"], hue: 210, price: "5,000", noOwn: true,
+        { ar: "تغيير ريجن حساب ستيم", en: "Steam account region change", tag: ["خدمة", "Service"], hue: 260, price: "8,000", noOwn: true, pin: true,
+          groups: [{ opt: ["الريجن", "a region"], options: [{ ar: "صيني", en: "China" }, { ar: "أوكراني", en: "Ukraine" }] }],
+          perks: [{ ar: "نغيّر ريجن حسابك الحالي", en: "We change your current account's region" }, { ar: "ريجن صيني أو أوكراني", en: "China or Ukraine region" }, { ar: "حسابك وألعابك تبقى مثل ما هي", en: "Your account and games stay as they are" }] },
+        { ar: "حساب ستيم فارغ جديد", en: "New empty Steam account", tag: ["حساب فارغ", "Empty account"], hue: 210, price: "5,000", noOwn: true, pin: true,
           groups: [{ opt: ["الريجن", "a region"], options: [{ ar: "صيني", en: "China" }, { ar: "أوكراني", en: "Ukraine" }, { ar: "عراقي", en: "Iraq" }] }],
           perks: [{ ar: "حساب جديد بدون ألعاب", en: "Brand-new account, no games" }, { ar: "ريجن صيني أو أوكراني أو عراقي", en: "China, Ukraine or Iraq region" }, { ar: "ينربط على ايميلك الخاص", en: "Linked to your own email" }] },
         { ar: "باتل فيلد 6", en: "Battlefield 6", tag: ["أونلاين", "Online"], hue: 215, price: "25,000", perks: [] },
@@ -1314,7 +1317,7 @@ nav .link:hover { color: var(--neon); }
       }]
     }
   ];
-  var IMGS = { so: "img/f656c419353f.webp", sw: "img/00b536dc1af2.webp", ent: "img/8455d0d67730.webp", steam: "img/2a0016b0f08c.webp", win11: "img/416257acac6e.webp", office: "img/c887c63aad5b.webp", netflix: "img/fa12ca170081.webp", prime: "img/04a54c4b8eb4.webp", shahid: "img/e5ddc0ef959f.webp", osn: "img/f1b1b09b4735.webp", tod: "img/b582d286852b.webp", max: "img/645ca936096f.webp", gp: "img/c94fe837e8fd.webp" };
+  var IMGS = { streg: "img/4dcf3763e1d5.webp", stnew: "img/ef16504ff87f.webp", so: "img/f656c419353f.webp", sw: "img/00b536dc1af2.webp", ent: "img/8455d0d67730.webp", steam: "img/2a0016b0f08c.webp", win11: "img/416257acac6e.webp", office: "img/c887c63aad5b.webp", netflix: "img/fa12ca170081.webp", prime: "img/04a54c4b8eb4.webp", shahid: "img/e5ddc0ef959f.webp", osn: "img/f1b1b09b4735.webp", tod: "img/b582d286852b.webp", max: "img/645ca936096f.webp", gp: "img/c94fe837e8fd.webp" };
   CATEGORIES.forEach(function (c) { (c.items || []).forEach(function (it) {
     if (it.img && it.id !== "office" && it.id !== "windows" && IMGS[it.img]) (it.products || []).forEach(function (p) { if (!COVERS[p.en]) COVERS[p.en] = IMGS[it.img]; });
   }); });
@@ -1326,6 +1329,8 @@ nav .link:hover { color: var(--neon); }
   COVERS["Office 2024"] = "img/352fba594b4d.webp";
   COVERS["Office 2021"] = "img/719db4bc45da.webp";
   COVERS["Office 2016"] = "img/af1893a76c79.webp";
+  COVERS["Steam account region change"] = IMGS.streg;
+  COVERS["New empty Steam account"] = IMGS.stnew;
   COVERS["Max 12-hour trial"] = COVERS["Max 1 month"] = COVERS["Max 1 year"] = IMGS.max;
   // Hero offer tiles: each opens an existing offer page. cover = a key of COVERS, otherwise a coloured tile.
   var OFFERS = [
@@ -1334,6 +1339,8 @@ nav .link:hover { color: var(--neon); }
     { id: "gamepass", img: "gp", pos: 0, hue: 125, ar: "كيم باس الالتمت", en: "Game Pass Ultimate", sub: ["اشتراكات بضمان", "Subscriptions with warranty"] },
     { id: "steam", img: "steam", pos: 8, tag: ["عرض", "Offer"], ar: "ستيم أوفلاين", en: "Steam Offline", sub: ["ألعاب أوفلاين وبكج بـ15,000", "Offline games and a 15,000 bundle"] },
     { id: "fifa27", cover: "EA SPORTS FC 27", pos: 50, hue: 135, tag: ["جديد", "New"], ar: "فيفا 27", en: "EA SPORTS FC 27", sub: ["PC واكس بوكس", "PC and Xbox"] },
+    { id: "steamonline", img: "streg", pos: 0, tag: ["خدمة", "Service"], ar: "تغيير ريجن ستيم", en: "Steam region change", sub: ["صيني أو أوكراني بـ8,000", "China or Ukraine, 8,000"] },
+    { id: "steamonline", img: "stnew", pos: 50, ar: "حساب ستيم جديد", en: "New Steam account", sub: ["حساب فارغ بـ5,000", "Empty account, 5,000"] },
     { id: "max", img: "max", pos: 20, hue: 275, tag: ["مجاني", "Free"], ar: "ماكس تيفي", en: "Max TV", sub: ["جرّب 12 ساعة مجاناً", "Try 12 hours free"] }
   ];
   var offersBox = document.getElementById("offers");
@@ -1531,7 +1538,7 @@ nav .link:hover { color: var(--neon); }
 
   function productCard(c, p, i) {
     var el = document.createElement("article");
-    el.className = "card" + (p.bundle ? " pinned" : "");
+    el.className = "card" + (p.bundle || p.pin ? " pinned" : "");
     var thumbStyle = p.hue != null ? ' style="background:linear-gradient(145deg,hsl(' + p.hue + ' 55% 34%),hsl(' + ((p.hue + 40) % 360) + ' 60% 18%))"' : '';
     var perks = p.perks || c.perks || [];
     // option groups (device, platform, edition): each group needs one pick before the item can be added
