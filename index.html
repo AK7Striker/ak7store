@@ -120,11 +120,15 @@ nav .link:hover { color: var(--fg); }
 .revs:empty { display: none; }
 .rev { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .rev .st, .stars button { color: var(--accent); letter-spacing: 2px; }
-.rev p { margin: 0; overflow-wrap: anywhere; }
+.rev p { margin: 0; overflow-wrap: anywhere; white-space: pre-line; font-size: 15px; }
+.rev .rq { font: 800 44px/0.6 Georgia, serif; color: var(--neon); opacity: .7; height: 18px; }
+.revform [hidden] { display: none !important; }
 .rev .who { color: var(--muted); font-size: 14px; }
 .rev img { width: 100%; border-radius: 10px; display: block; }
 .revform { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px; max-width: 640px; }
 .revform h3 { font-size: 18px; }
+.revform .btn { align-self: flex-start; }
+.revform .hint { margin: 0; color: var(--muted); font-size: 13px; }
 .revrow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .revform input, .revform textarea { font: 500 15px var(--font-body); color: var(--fg); background: var(--bg); border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; min-width: 0; width: 100%; box-sizing: border-box; resize: vertical; }
 .stars { display: flex; gap: 4px; }
@@ -571,14 +575,10 @@ nav .link:hover { color: var(--neon); }
         <div class="revs" id="revGrid"></div>
         <form class="revform" id="revForm" autocomplete="off">
           <h3><span class="ar">اشتريت منا؟ شاركنا رايك</span><span class="en">Bought from us? Share your opinion</span></h3>
-          <div class="stars" id="revStars" role="group" aria-label="Rating"></div>
-          <div class="revrow">
-            <input type="text" id="revName" maxlength="40" placeholder="اسمك / Your name" aria-label="Name">
-            <input type="text" id="revProd" maxlength="60" placeholder="شنو اشتريت؟ / What did you buy?" aria-label="Product">
-          </div>
-          <textarea id="revText" rows="3" maxlength="400" placeholder="اكتب رايك هنا / Write your review" aria-label="Review"></textarea>
-          <a class="btn primary off" id="revSend" href="#" target="_blank" rel="noopener"><span class="ar">ارسل تقييمك على واتساب</span><span class="en">Send your review on WhatsApp</span></a>
-          <p class="hint"><span class="ar">التقييم يوصل لصاحب المتجر وينضاف بالموقع بعد المراجعة.</span><span class="en">Your review goes to the store owner and is added to the site after review.</span></p>
+          <textarea id="revText" rows="3" maxlength="400" placeholder="اكتب رايك هنا / Write your opinion" aria-label="Review"></textarea>
+          <button class="btn primary" id="revPost" type="submit" disabled hidden><span class="ar">انشر رايك</span><span class="en">Post your opinion</span></button>
+          <a class="btn primary off" id="revSend" href="#" target="_blank" rel="noopener"><span class="ar">ارسل رايك على واتساب</span><span class="en">Send your opinion on WhatsApp</span></a>
+          <p class="hint" id="revHint"></p>
         </form>
       </section>
     </div>
@@ -1071,38 +1071,58 @@ nav .link:hover { color: var(--neon); }
       '<b>' + bi(o.ar, o.en) + '</b><small>' + bi(o.sub[0], o.sub[1]) + '</small>';
     offersBox.appendChild(a);
   });
-  // Reviews: only real reviews go here, exactly as customers wrote them: { name, stars (1-5), text, product, img }
-  var REVIEWS = [];
+  // Reviews: customers write one field (their opinion). With REV_API filled in (Supabase project URL + public anon key)
+  // reviews are saved and shown on the site; without it the form falls back to sending the opinion on WhatsApp.
+  var REV_API = { url: "", key: "" };
   (function () {
-    var grid = document.getElementById("revGrid");
-    REVIEWS.forEach(function (r) {
+    var grid = document.getElementById("revGrid"), head = document.getElementById("reviews").querySelector(".head p");
+    var textI = document.getElementById("revText"), post = document.getElementById("revPost"), send = document.getElementById("revSend"), hint = document.getElementById("revHint");
+    var api = REV_API.url && REV_API.key ? REV_API.url.replace(/\/+$/, "") + "/rest/v1/reviews" : "";
+    var H = { apikey: REV_API.key, Authorization: "Bearer " + REV_API.key };
+    function card(r) {
       var c = document.createElement("div"); c.className = "rev";
-      var n = Math.max(1, Math.min(5, +r.stars || 5));
-      var st = document.createElement("div"); st.className = "st"; st.textContent = "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n); c.appendChild(st);
-      if (r.text) { var p = document.createElement("p"); p.textContent = r.text; c.appendChild(p); }
-      if (r.img) { var im = document.createElement("img"); im.src = r.img; im.alt = ""; c.appendChild(im); }
-      var w = document.createElement("div"); w.className = "who"; w.textContent = [r.name, r.product].filter(Boolean).join(" · "); c.appendChild(w);
-      grid.appendChild(c);
-    });
-    if (!REVIEWS.length) document.getElementById("reviews").querySelector(".head p").innerHTML = bi("كن أول واحد يشاركنا رايه بعد ما تشتري.", "Be the first to share your opinion after you buy.");
-    var rating = 0, starsBox = document.getElementById("revStars"), send = document.getElementById("revSend");
-    var nameI = document.getElementById("revName"), prodI = document.getElementById("revProd"), textI = document.getElementById("revText");
-    var btns = [];
-    for (var i = 1; i <= 5; i++) (function (v) {
-      var b = document.createElement("button"); b.type = "button"; b.textContent = "☆"; b.setAttribute("aria-label", v + "/5");
-      b.addEventListener("click", function () { rating = v; upd(); }); starsBox.appendChild(b); btns.push(b);
-    })(i);
-    function upd() {
-      btns.forEach(function (b, k) { b.textContent = k < rating ? "★" : "☆"; });
-      var ok = rating > 0 && textI.value.trim().length > 0;
-      send.classList.toggle("off", !ok);
-      if (!ok) { send.setAttribute("href", "#"); return; }
-      var msg = "تقييم جديد " + "⭐".repeat(rating) + "\nالاسم: " + (nameI.value.trim() || "-") + "\nالمنتج: " + (prodI.value.trim() || "-") + "\nالرأي: " + textI.value.trim();
-      send.setAttribute("href", waUrl(msg));
+      var q = document.createElement("span"); q.className = "rq"; q.textContent = "\u201D"; c.appendChild(q);
+      var p = document.createElement("p"); p.textContent = r.text; c.appendChild(p);
+      if (r.created_at) { var d = new Date(r.created_at); if (!isNaN(d)) { var w = document.createElement("div"); w.className = "who"; w.textContent = d.toLocaleDateString("en-GB"); c.appendChild(w); } }
+      return c;
     }
-    [nameI, prodI, textI].forEach(function (e) { e.addEventListener("input", upd); });
+    function render(list) {
+      grid.textContent = "";
+      list.forEach(function (r) { if (r && typeof r.text === "string" && r.text.trim()) grid.appendChild(card(r)); });
+      head.innerHTML = grid.children.length ? bi("آراء حقيقية من زبائن المتجر.", "Real opinions from the store's customers.") : bi("كن أول واحد يشاركنا رايه بعد ما تشتري.", "Be the first to share your opinion after you buy.");
+    }
+    function useWhatsApp() { api = ""; post.hidden = true; send.hidden = false; hint.innerHTML = bi("رايك يوصل لصاحب المتجر على واتساب.", "Your opinion goes to the store owner on WhatsApp."); upd(); }
+    function upd() {
+      var v = textI.value.trim(), ok = v.length >= 3;
+      post.disabled = !ok;
+      send.classList.toggle("off", !ok);
+      send.setAttribute("href", ok ? waUrl("رأي زبون:\n" + v) : "#");
+    }
+    render([]);
+    if (api) {
+      post.hidden = false; send.hidden = true; hint.innerHTML = bi("رايك ينشر بالموقع مباشرة. بدون اسم.", "Your opinion is posted on the site right away. No name needed.");
+      fetch(api + "?select=text,created_at&approved=eq.true&order=created_at.desc&limit=60", { headers: H })
+        .then(function (r) { if (!r.ok) throw r; return r.json(); })
+        .then(function (list) { if (Array.isArray(list)) render(list); })
+        .catch(useWhatsApp);
+    } else useWhatsApp();
+    textI.addEventListener("input", upd);
     send.addEventListener("click", function (e) { if (send.classList.contains("off")) e.preventDefault(); });
-    document.getElementById("revForm").addEventListener("submit", function (e) { e.preventDefault(); });
+    document.getElementById("revForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = textI.value.trim();
+      if (!api || v.length < 3) return;
+      post.disabled = true;
+      fetch(api, { method: "POST", headers: { apikey: H.apikey, Authorization: H.Authorization, "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify({ text: v }) })
+        .then(function (r) {
+          if (!r.ok) throw r;
+          grid.insertBefore(card({ text: v, created_at: new Date().toISOString() }), grid.firstChild);
+          head.innerHTML = bi("آراء حقيقية من زبائن المتجر.", "Real opinions from the store's customers.");
+          textI.value = ""; upd();
+          toast(bi("شكراً! انضاف رايك ✓", "Thanks! Your opinion was added ✓"));
+        })
+        .catch(function () { post.disabled = false; toast(bi("ما انرسل، جرب مرة ثانية", "Not sent, please try again")); });
+    });
   })();
   var catGrid = document.getElementById("catGrid");
   CATEGORIES.forEach(function (c, i) { catGrid.appendChild(catCard(c, i)); });
