@@ -2093,7 +2093,9 @@ footer { align-items: center; }
         if (tg) {
           var img = new Image(); img.alt = ""; img.referrerPolicy = "no-referrer";
           img.onload = function () { if (img.naturalWidth > 20) { av.textContent = ""; av.appendChild(img); av.classList.add("has"); } };
-          img.src = "https://t.me/i/userpic/320/" + encodeURIComponent(a.replace(/^@/, "")) + ".jpg";
+          var un = encodeURIComponent(a.replace(/^@/, "").toLowerCase());
+          img.onerror = function () { if (!img.dataset.alt) { img.dataset.alt = "1"; img.src = "https://t.me/i/userpic/160/" + un + ".jpg"; } };
+          img.src = "https://t.me/i/userpic/320/" + un + ".jpg";
         }
         card.appendChild(av);
         var info = E("div", "accinfo");
