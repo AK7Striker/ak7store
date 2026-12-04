@@ -1054,6 +1054,9 @@ nav .link:hover { color: var(--neon); }
       details: [{ ar: "حساب خاص", en: "Private account" }, { ar: "0 ساعات لعب", en: "0 play hours" }, { ar: "ينربط الحساب على ايميلك الخاص", en: "The account is linked to your own email" }, { ar: "ضمان كامل", en: "Full warranty" }],
       perks: [{ ar: "حساب خاص", en: "Private account" }, { ar: "0 ساعات لعب", en: "0 play hours" }, { ar: "ينربط على ايميلك الخاص", en: "Linked to your own email" }, { ar: "ضمان كامل", en: "Full warranty" }],
       products: [
+        { ar: "حساب ستيم فارغ جديد", en: "New empty Steam account", tag: ["حساب فارغ", "Empty account"], hue: 210, price: "5,000", noOwn: true,
+          groups: [{ opt: ["الريجن", "a region"], options: [{ ar: "صيني", en: "China" }, { ar: "أوكراني", en: "Ukraine" }, { ar: "عراقي", en: "Iraq" }] }],
+          perks: [{ ar: "حساب جديد بدون ألعاب", en: "Brand-new account, no games" }, { ar: "ريجن صيني أو أوكراني أو عراقي", en: "China, Ukraine or Iraq region" }, { ar: "ينربط على ايميلك الخاص", en: "Linked to your own email" }] },
         { ar: "باتل فيلد 6", en: "Battlefield 6", tag: ["أونلاين", "Online"], hue: 215, price: "25,000", perks: [] },
         { ar: "راست", en: "Rust", tag: ["أونلاين", "Online"], hue: 20, price: "17,000", perks: [] },
         { ar: "سكيب فروم تاركوف", en: "Escape from Tarkov", tag: ["أونلاين", "Online"], hue: 35, price: "27,000", perks: [] },
@@ -1602,7 +1605,7 @@ nav .link:hover { color: var(--neon); }
       });
     }
     // account choice: a new private account (normal cart order) or the game on the customer's own Steam account (arranged by message)
-    if (c.ownAccount) {
+    if (c.ownAccount && !p.noOwn) {
       var own = document.createElement("div");
       own.className = "dev own";
       own.innerHTML = '<div class="devlbl">' + bi("نوع الحساب", "Account type") + '</div><div class="devrow">' +
