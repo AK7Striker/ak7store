@@ -2091,11 +2091,16 @@ footer { align-items: center; }
         var ini = (tg ? a.replace(/^@/, "") : "#").charAt(0).toUpperCase();
         av.appendChild(T("span", null, ini));
         if (tg) {
-          var img = new Image(); img.alt = ""; img.referrerPolicy = "no-referrer";
+          var img = new Image(); img.alt = "";
           img.onload = function () { if (img.naturalWidth > 20) { av.textContent = ""; av.appendChild(img); av.classList.add("has"); } };
           var un = encodeURIComponent(a.replace(/^@/, "").toLowerCase());
-          img.onerror = function () { if (!img.dataset.alt) { img.dataset.alt = "1"; img.src = "https://t.me/i/userpic/160/" + un + ".jpg"; } };
-          img.src = "https://t.me/i/userpic/320/" + un + ".jpg";
+          // try Telegram directly, then through an image proxy that follows Telegram's redirect server-side
+          var srcs = ["https://t.me/i/userpic/320/" + un + ".jpg",
+            "https://images.weserv.nl/?url=" + encodeURIComponent("t.me/i/userpic/320/" + un + ".jpg") + "&w=160&h=160&fit=cover",
+            "https://wsrv.nl/?url=" + encodeURIComponent("https://t.me/i/userpic/320/" + un + ".jpg") + "&w=160&h=160&fit=cover"];
+          var si = 0;
+          img.onerror = function () { si++; if (si < srcs.length) img.src = srcs[si]; };
+          img.src = srcs[0];
         }
         card.appendChild(av);
         var info = E("div", "accinfo");
