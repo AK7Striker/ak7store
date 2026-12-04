@@ -532,6 +532,30 @@ nav .link:hover { color: var(--neon); }
 @media (hover: hover) { .channels li.ch:hover { border-color: color-mix(in srgb, var(--c) 70%, transparent); box-shadow: inset 0 3px 0 var(--c), 0 0 28px color-mix(in srgb, var(--c) 35%, transparent); transform: translateY(-3px); } }
 @media (prefers-reduced-motion: no-preference) { .channels li.ch { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; } }
 @media (max-width: 480px) { .channels { grid-template-columns: 1fr 1fr; gap: 10px; } .chmain { padding: 14px 12px 12px; } .chic { width: 42px; height: 42px; } .ch code { font-size: 15px; } .ch .copy { top: 10px; inset-inline-end: 10px; width: 32px; height: 32px; } }
+
+/* ===== lucky wheel ===== */
+.wheelbox { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 32px; align-items: center; background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,0) 45%), var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: clamp(18px, 3vw, 32px); }
+.wheel-wrap { position: relative; width: 100%; max-width: 360px; aspect-ratio: 1; margin-inline: auto; }
+.wheel { width: 100%; height: 100%; display: block; filter: drop-shadow(0 0 24px color-mix(in srgb, var(--neon2) 45%, transparent)); }
+.wheel .wrot { transform-origin: 0 0; transform-box: view-box; }
+.wlbl { font: 700 15px var(--font-display); }
+.wrim { stroke: color-mix(in srgb, var(--neon) 80%, #fff); stroke-width: 6; }
+.wdot { fill: #fff; opacity: .85; }
+.wpointer { position: absolute; z-index: 2; left: 50%; top: -6px; width: 0; height: 0; margin-left: -14px; border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 26px solid var(--accent); filter: drop-shadow(0 0 8px var(--accent)); }
+.wcenter { position: absolute; z-index: 2; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%; border: 3px solid #fff; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--accent-fg); font: 800 16px var(--font-display); cursor: pointer; box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 60%, transparent); }
+.wcenter:disabled { cursor: default; filter: grayscale(.5) brightness(.8); }
+.wside { display: grid; gap: 14px; justify-items: start; min-width: 0; }
+.wstate { display: grid; gap: 4px; color: var(--muted); }
+.wstate b { color: var(--fg); font: 700 20px var(--font-display); }
+.wcoupon { margin-top: 8px; padding: 8px 12px; border-radius: 10px; border: 1px dashed var(--accent); color: var(--fg); background: color-mix(in srgb, var(--accent) 12%, transparent); font-size: 14px; }
+.wwin { display: grid; gap: 6px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: color-mix(in srgb, var(--neon2) 10%, var(--surface)); }
+.wwin b { font: 800 22px var(--font-display); color: var(--fg); }
+.wwin.pct, .wwin.gp { border-color: var(--accent); box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 35%, transparent); }
+.wwin .btn { justify-self: start; margin-top: 4px; }
+#wheel.locked .wheel-wrap { filter: grayscale(.75) brightness(.7); }
+.offrow.coup { border-color: var(--neon); background: color-mix(in srgb, var(--neon) 12%, var(--surface)); }
+@media (max-width: 720px) { .wheelbox { grid-template-columns: 1fr; } .wside { justify-items: center; text-align: center; } .wwin .btn { justify-self: center; } }
+@media (prefers-reduced-motion: no-preference) { .wpointer { animation: wbob 1.6s ease-in-out infinite; } @keyframes wbob { 50% { transform: translateY(3px); } } }
 </style>
 
 
@@ -591,6 +615,25 @@ nav .link:hover { color: var(--neon); }
           <p><span class="ar">ألعاب جديدة ومطلوبة. اضغط على اللعبة واختار النسخة والمنصة.</span><span class="en">New and in-demand games. Tap a game and choose the edition and platform.</span></p>
         </div>
         <div class="grid" id="hotGrid"></div>
+      </section>
+
+      <section id="wheel">
+        <div class="head">
+          <h2><span class="ar">عجلة الحظ</span><span class="en">Lucky wheel</span></h2>
+          <p><span class="ar">لكل طلب تكمله من الموقع لفّة وحدة.</span><span class="en">One spin for every order you complete on the site.</span></p>
+        </div>
+        <div class="wheelbox">
+          <div class="wheel-wrap">
+            <div class="wpointer" aria-hidden="true"></div>
+            <svg class="wheel" id="wheelSvg" viewBox="-160 -160 320 320" role="img" aria-label="Lucky wheel"></svg>
+            <button type="button" class="wcenter" id="wheelHub" aria-label="Spin"><span class="ar">لف</span><span class="en">SPIN</span></button>
+          </div>
+          <div class="wside">
+            <div class="wstate" id="wheelState"></div>
+            <button type="button" class="btn primary" id="spinBtn" disabled><span class="ar">لف العجلة</span><span class="en">Spin the wheel</span></button>
+            <div class="wprize" id="wheelPrize" aria-live="polite"></div>
+          </div>
+        </div>
       </section>
 
       <section id="reviews">
@@ -1114,8 +1157,88 @@ nav .link:hover { color: var(--neon); }
     if (!id) return;
     var a = myOrders().filter(function (x) { return x !== id; }); a.push(id);
     try { localStorage.setItem(ORDERS_KEY, JSON.stringify(a.slice(-20))); } catch (e) {}
-    reviewGate();
+    reviewGate(); wheelRefresh();
   }
+  // ===== Lucky wheel: one spin per order completed on this device =====
+  // w = chance weight (the slices look equal; the odds follow these weights). Change them freely.
+  var WHEEL = [
+    { t: "pct", v: 10, ar: "خصم 10%", en: "10% off", c: "#8b5cf6", fg: "#ffffff", w: 25 },
+    { t: "none", ar: "حظ أوفر", en: "Try again", c: "#141a38", fg: "#c9d2ff", w: 20 },
+    { t: "pct", v: 20, ar: "خصم 20%", en: "20% off", c: "#22e0ff", fg: "#04121c", w: 10 },
+    { t: "none", ar: "حظ أوفر", en: "Try again", c: "#1d1440", fg: "#c9d2ff", w: 20 },
+    { t: "gp", ar: "كيم باس 12 يوم", en: "Game Pass 12 days", c: "#9bf00b", fg: "#06140a", w: 5 },
+    { t: "none", ar: "حظ أوفر", en: "Try again", c: "#141a38", fg: "#c9d2ff", w: 20 }
+  ];
+  var SPINS_KEY = "ak_spins", COUPON_KEY = "ak_coupon", wheelRefresh = function () {};
+  function lsGet(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function coupon() { var c = lsGet(COUPON_KEY, null); return c && typeof c.pct === "number" && !c.used ? c : null; }
+  (function () {
+    var svg = document.getElementById("wheelSvg"), btn = document.getElementById("spinBtn"), hub = document.getElementById("wheelHub");
+    var state = document.getElementById("wheelState"), prizeBox = document.getElementById("wheelPrize");
+    var NS = "http://www.w3.org/2000/svg", n = WHEEL.length, step = 360 / n, rot = 0, busy = false;
+    function pt(a, r) { var x = a * Math.PI / 180; return (r * Math.cos(x)).toFixed(2) + " " + (r * Math.sin(x)).toFixed(2); }
+    var g = document.createElementNS(NS, "g"); g.setAttribute("class", "wrot"); svg.appendChild(g);
+    WHEEL.forEach(function (s, i) {
+      var a0 = -90 + i * step, a1 = a0 + step, mid = a0 + step / 2;
+      var path = document.createElementNS(NS, "path");
+      path.setAttribute("d", "M0 0 L" + pt(a0, 150) + " A150 150 0 0 1 " + pt(a1, 150) + " Z");
+      path.setAttribute("fill", s.c); path.setAttribute("stroke", "rgba(255,255,255,.18)"); path.setAttribute("stroke-width", "1.5");
+      g.appendChild(path);
+      var tx = document.createElementNS(NS, "text");
+      tx.setAttribute("transform", "rotate(" + mid + ") translate(92 0) rotate(90)");
+      tx.setAttribute("text-anchor", "middle"); tx.setAttribute("dominant-baseline", "middle"); tx.setAttribute("fill", s.fg);
+      tx.setAttribute("class", "wlbl");
+      [["ar", s.ar], ["en", s.en]].forEach(function (l) { var ts = document.createElementNS(NS, "tspan"); ts.setAttribute("class", l[0]); ts.textContent = l[1]; tx.appendChild(ts); });
+      g.appendChild(tx);
+    });
+    var rim = document.createElementNS(NS, "circle"); rim.setAttribute("r", "152"); rim.setAttribute("fill", "none"); rim.setAttribute("class", "wrim"); svg.appendChild(rim);
+    for (var k = 0; k < n * 2; k++) { var d = document.createElementNS(NS, "circle"); var p = pt(-90 + k * step / 2, 152).split(" "); d.setAttribute("cx", p[0]); d.setAttribute("cy", p[1]); d.setAttribute("r", "3.2"); d.setAttribute("class", "wdot"); svg.appendChild(d); }
+    function pending() { var spun = lsGet(SPINS_KEY, {}); return myOrders().filter(function (o) { return !(o in spun); }); }
+    function showPrize(s, order) {
+      prizeBox.innerHTML = "";
+      if (!s) return;
+      var box = E("div", "wwin " + s.t);
+      if (s.t === "none") box.innerHTML = '<b>' + bi("حظ أوفر!", "Better luck next time!") + '</b><span>' + bi("كل طلب جديد يعطيك لفّة ثانية.", "Every new order gives you another spin.") + '</span>';
+      else if (s.t === "pct") box.innerHTML = '<b>' + bi("ربحت خصم " + s.v + "%!", "You won " + s.v + "% off!") + '</b><span>' + bi("ينحسب تلقائياً على طلبك الجاي من السلة.", "It is applied automatically to your next order in the cart.") + '</span>';
+      else {
+        box.innerHTML = '<b>' + bi("ربحت كيم باس 12 يوم!", "You won Game Pass 12 days!") + '</b><span>' + bi("راسلني حتى تستلم جائزتك.", "Message me to claim your prize.") + '</span>';
+        var a = E("a", "btn primary sm", bi("استلم الجائزة على واتساب", "Claim on WhatsApp"));
+        a.href = waUrl("السلام عليكم، ربحت كيم باس 12 يوم من عجلة الحظ. رقم طلبي: " + order); a.target = "_blank"; a.rel = "noopener";
+        box.appendChild(a);
+      }
+      prizeBox.appendChild(box);
+    }
+    wheelRefresh = function () {
+      if (busy) return;
+      var p = pending(), has = myOrders().length > 0, c = coupon();
+      btn.disabled = !p.length; hub.disabled = !p.length;
+      document.getElementById("wheel").classList.toggle("locked", !has);
+      if (!has) state.innerHTML = '<b>' + bi("العجلة للزبائن اللي اشتروا", "The wheel is for customers who bought") + '</b><span>' + bi("كمّل طلب من الموقع وتنفتحلك لفّة.", "Complete an order on the site to unlock a spin.") + '</span>';
+      else if (p.length) state.innerHTML = '<b>' + bi("عندك " + (p.length === 1 ? "لفّة وحدة" : p.length + " لفّات"), "You have " + p.length + " spin" + (p.length > 1 ? "s" : "")) + '</b><span>' + bi("دوس لف العجلة وجرب حظك.", "Tap spin and try your luck.") + '</span>';
+      else state.innerHTML = '<b>' + bi("استخدمت لفّتك", "You used your spin") + '</b><span>' + bi("كل طلب جديد يعطيك لفّة جديدة.", "Every new order gives you a new spin.") + '</span>';
+      if (c) { var cb = E("div", "wcoupon", bi("عندك كوبون خصم " + c.pct + "% جاهز للطلب الجاي", "You have a " + c.pct + "% coupon ready for your next order")); state.appendChild(cb); }
+    };
+    function spin() {
+      var p = pending(); if (busy || !p.length) return;
+      var order = p[0], tot = WHEEL.reduce(function (a, s) { return a + s.w; }, 0), r = Math.random() * tot, idx = 0;
+      for (var i = 0; i < n; i++) { r -= WHEEL[i].w; if (r < 0) { idx = i; break; } }
+      var s = WHEEL[idx];
+      var spun = lsGet(SPINS_KEY, {}); spun[order] = idx; lsSet(SPINS_KEY, spun);
+      if (s.t === "pct") { var c = coupon(); if (!c || c.pct < s.v) lsSet(COUPON_KEY, { pct: s.v, from: order, used: false }); }
+      busy = true; btn.disabled = true; hub.disabled = true; prizeBox.innerHTML = "";
+      var target = 360 - (idx * step + step / 2), jitter = (Math.random() - .5) * step * .6;
+      var cur = ((rot % 360) + 360) % 360;
+      rot += (360 - cur) + 360 * 6 + target + jitter;
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      g.style.transition = reduce ? "none" : "transform 5.2s cubic-bezier(.12,.72,.08,1)";
+      g.style.transform = "rotate(" + rot + "deg)";
+      setTimeout(function () { busy = false; showPrize(s, order); wheelRefresh(); if (s.t !== "none") toast(bi("مبروك! 🎉", "Congrats! 🎉")); }, reduce ? 50 : 5300);
+    }
+    btn.addEventListener("click", spin); hub.addEventListener("click", spin);
+    wheelRefresh();
+  })();
+
   var REV_API = { url: "https://rgsnwsurvbasvvdjsdyq.supabase.co", key: "sb_publishable_EcrnJ0lhe0pgLr2Ph8wRVw_h-v4GqCy" };
   (function () {
     var grid = document.getElementById("revGrid"), head = document.getElementById("reviews").querySelector(".head p");
@@ -1341,7 +1464,19 @@ nav .link:hover { color: var(--neon); }
     return { n: u.length, free: groups * 2, discount: disc, need: u.length % 4 === 0 ? 0 : 4 - (u.length % 4) };
   }
   function cartSubtotal() { return cart.reduce(function (a, i) { return a + i.price * i.qty; }, 0); }
-  function cartTotal() { return cartSubtotal() - offerInfo().discount; }
+  function couponInfo() {
+    var c = coupon(); if (!c || !cart.length) return { pct: 0, discount: 0 };
+    var base = cartSubtotal() - offerInfo().discount;
+    return { pct: c.pct, from: c.from, discount: Math.min(base, Math.round(base * c.pct / 100 / 250) * 250) };
+  }
+  function cartTotal() { return cartSubtotal() - offerInfo().discount - couponInfo().discount; }
+  function couponRow() {
+    var ci = couponInfo(); if (!ci.discount) return null;
+    var r = E("div", "offrow coup");
+    r.innerHTML = '<span>' + bi("كوبون عجلة الحظ: خصم " + ci.pct + "%", "Lucky wheel coupon: " + ci.pct + "% off") + '</span>';
+    r.appendChild(T("b", null, "-" + money(ci.discount) + " "));
+    return r;
+  }
   function gamesAr(n) { return n === 1 ? "لعبة وحدة" : n === 2 ? "لعبتين" : n + " ألعاب"; }
   function offerRow() {
     var o = offerInfo();
@@ -1407,6 +1542,8 @@ nav .link:hover { color: var(--neon); }
     });
     var of = offerInfo();
     if (of.discount) lines.push("", "عرض ستيم أوفلاين: " + gamesAr(of.free) + " مجاناً (-" + money(of.discount) + " د.ع)");
+    var ci = couponInfo();
+    if (ci.discount) lines.push("كوبون عجلة الحظ: خصم " + ci.pct + "% من الطلب " + ci.from + " (-" + money(ci.discount) + " د.ع)");
     lines.push("", "الإجمالي: " + money(cartTotal()) + " د.ع",
       "حساب الزبون: " + (co.mode === "tg" ? "تلكرام " : "واتساب ") + accLabel(),
       "طريقة الدفع: " + (m ? m.ar : ""));
@@ -1487,6 +1624,7 @@ nav .link:hover { color: var(--neon); }
     });
     pbody.appendChild(ul);
     var orow = offerRow(); if (orow) pbody.appendChild(orow);
+    var crow = couponRow(); if (crow) pbody.appendChild(crow);
     var tr = E("div", "totalrow", "<span>" + bi("الإجمالي", "Total") + "</span>");
     tr.appendChild(T("b", null, money(cartTotal())));
     tr.appendChild(E("span", null, bi("د.ع", "IQD")));
@@ -1663,6 +1801,7 @@ nav .link:hover { color: var(--neon); }
       sum.appendChild(r);
     });
     var orow2 = offerRow(); if (orow2 && offerInfo().discount) sum.appendChild(orow2);
+    var crow2 = couponRow(); if (crow2) sum.appendChild(crow2);
     var tr = E("div", "srow tot", "<span>" + bi("الإجمالي", "Total") + "</span>");
     tr.appendChild(T("b", null, money(cartTotal()) + " "));
     sum.appendChild(tr);
@@ -1679,7 +1818,10 @@ nav .link:hover { color: var(--neon); }
     pbody.appendChild(how);
     var send = E("a", "btn primary", bi("إرسال الطلب عبر واتساب", "Send order on WhatsApp"));
     send.href = waUrl(orderText()); send.target = "_blank"; send.rel = "noopener";
-    send.addEventListener("click", function () { rememberOrder(co.orderId); });
+    send.addEventListener("click", function () {
+      var c = coupon(); if (c && couponInfo().discount) { c.used = true; c.usedOn = co.orderId; lsSet(COUPON_KEY, c); }
+      rememberOrder(co.orderId);
+    });
     var cp = navBtn(bi("نسخ نص الطلب", "Copy order text"), "ghost", function () {
       var old = cp.innerHTML;
       var done = function () { cp.textContent = "✓"; setTimeout(function () { cp.innerHTML = old; }, 1200); };
