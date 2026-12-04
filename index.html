@@ -470,13 +470,45 @@ nav .link:hover { color: var(--neon); }
 @media (prefers-reduced-motion: no-preference) {
   :root { transition: --bg .8s ease, --neon .8s ease, --neon2 .8s ease, --accent .8s ease, --accent2 .8s ease, --accent-fg .8s ease; }
 }
+
+/* ===== game scenes (GTA VI, MW4, FC 27): blurred cover + original animated art ===== */
+.scene { position: absolute; inset: 0; display: none; }
+:root[data-cat="vice"] .scene, :root[data-cat="ops"] .scene, :root[data-cat="pitch"] .scene { display: block; }
+.sc-bg { position: absolute; inset: -8%; background: center / cover no-repeat; filter: blur(34px) saturate(1.3); opacity: .32; transform: scale(1.12); }
+.sc-art, .sc-art::before, .sc-art::after { position: absolute; content: ""; pointer-events: none; }
+.sc-art { inset: 0; }
+:root[data-cat="vice"] .sc-art::before { width: min(62vmin, 520px); aspect-ratio: 1; left: 50%; bottom: 10vh; margin-left: calc(min(62vmin, 520px) / -2); background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 400%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffe27a%22/%3E%3Cstop offset=%22.55%22 stop-color=%22%23ff7a59%22/%3E%3Cstop offset=%221%22 stop-color=%22%23ff3fa4%22/%3E%3C/linearGradient%3E%3Cmask id=%22m%22%3E%3Crect width=%22400%22 height=%22400%22 fill=%22%23fff%22/%3E%3Crect y=%22236%22 width=%22400%22 height=%229%22 fill=%22%23000%22/%3E%3Crect y=%22262%22 width=%22400%22 height=%2212%22 fill=%22%23000%22/%3E%3Crect y=%22292%22 width=%22400%22 height=%2215%22 fill=%22%23000%22/%3E%3Crect y=%22324%22 width=%22400%22 height=%2218%22 fill=%22%23000%22/%3E%3Crect y=%22358%22 width=%22400%22 height=%2222%22 fill=%22%23000%22/%3E%3C/mask%3E%3C/defs%3E%3Ccircle cx=%22200%22 cy=%22200%22 r=%22190%22 fill=%22url(%23g)%22 mask=%22url(%23m)%22/%3E%3C/svg%3E") center / contain no-repeat; opacity: .55; filter: drop-shadow(0 0 40px rgba(255,90,160,.55)); }
+:root[data-cat="vice"] .sc-art::after { inset: auto 0 0 0; height: min(58vh, 520px); background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 520%22%3E%3Cg fill=%22none%22 stroke=%22%2312051c%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M150 520 C150 400 135 260 170 150%22 stroke-width=%2216%22/%3E%3Cpath d=%22M170 150 C130 110 80 110 30 150%22 stroke-width=%2211%22/%3E%3Cpath d=%22M170 150 C140 90 100 70 60 70%22 stroke-width=%2211%22/%3E%3Cpath d=%22M170 150 C175 90 200 60 240 50%22 stroke-width=%2211%22/%3E%3Cpath d=%22M170 150 C215 120 255 125 290 160%22 stroke-width=%2211%22/%3E%3Cpath d=%22M170 150 C210 160 235 195 245 240%22 stroke-width=%2210%22/%3E%3Cpath d=%22M170 150 C130 165 105 200 100 245%22 stroke-width=%2210%22/%3E%3C/g%3E%3C/svg%3E") left bottom / auto 100% no-repeat, url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 520%22%3E%3Cg fill=%22none%22 stroke=%22%2312051c%22 stroke-linecap=%22round%22 transform=%22translate(300,0) scale(-1,1)%22%3E%3Cpath d=%22M150 520 C150 400 135 260 170 150%22 stroke-width=%2216%22/%3E%3Cpath d=%22M170 150 C130 110 80 110 30 150%22 stroke-width=%2211%22/%3E%3Cpath d=%22M170 150 C140 90 100 70 60 70%22 stroke-width=%2211%22/%3E%3Cpath d=%22M170 150 C175 90 200 60 240 50%22 stroke-width=%2211%22/%3E%3Cpath d=%22M170 150 C215 120 255 125 290 160%22 stroke-width=%2211%22/%3E%3Cpath d=%22M170 150 C210 160 235 195 245 240%22 stroke-width=%2210%22/%3E%3Cpath d=%22M170 150 C130 165 105 200 100 245%22 stroke-width=%2210%22/%3E%3C/g%3E%3C/svg%3E") right bottom / auto 88% no-repeat; opacity: .9; }
+:root[data-cat="vice"] .sc-art { background: linear-gradient(to top, rgba(255,79,163,.18), transparent 45%); }
+:root[data-cat="ops"] .sc-art { background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 preserveAspectRatio=%22none%22%3E%3Cg fill=%22none%22 stroke=%22%23c7d35a%22 stroke-opacity=%22.45%22 stroke-width=%22.5%22%3E%3Cpath d=%22M3 14V3H14M86 3H97V14M97 86V97H86M14 97H3V86%22/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+:root[data-cat="ops"] .sc-art::before { width: min(56vmin, 460px); aspect-ratio: 1; left: 4vw; top: 14vh; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 400%22%3E%3Cg fill=%22none%22 stroke=%22%23c7d35a%22 stroke-opacity=%22.55%22%3E%3Ccircle cx=%22200%22 cy=%22200%22 r=%22190%22 stroke-width=%222%22/%3E%3Ccircle cx=%22200%22 cy=%22200%22 r=%22140%22/%3E%3Ccircle cx=%22200%22 cy=%22200%22 r=%2290%22/%3E%3Ccircle cx=%22200%22 cy=%22200%22 r=%2240%22/%3E%3Cpath d=%22M200 10V390M10 200H390%22/%3E%3Cpath d=%22M66 66L334 334M334 66L66 334%22 stroke-opacity=%22.25%22/%3E%3C/g%3E%3Cg fill=%22%23ffb347%22%3E%3Ccircle cx=%22262%22 cy=%22128%22 r=%225%22/%3E%3Ccircle cx=%22120%22 cy=%22250%22 r=%224%22/%3E%3Ccircle cx=%22290%22 cy=%22270%22 r=%223.5%22/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; opacity: .55; }
+:root[data-cat="ops"] .sc-art::after { width: min(56vmin, 460px); aspect-ratio: 1; left: 4vw; top: 14vh; border-radius: 50%; background: conic-gradient(from 0deg, rgba(199,211,90,.38), rgba(199,211,90,0) 70deg, transparent 360deg); }
+:root[data-cat="pitch"] .sc-art { background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1000 400%22 preserveAspectRatio=%22none%22%3E%3Cg fill=%22none%22 stroke=%22%23ffffff%22 stroke-opacity=%22.22%22 stroke-width=%223%22%3E%3Cpath d=%22M260 30H740L1000 400H0Z%22/%3E%3Cpath d=%22M500 30V400%22/%3E%3Cellipse cx=%22500%22 cy=%22190%22 rx=%22150%22 ry=%2255%22/%3E%3Ccircle cx=%22500%22 cy=%22190%22 r=%224%22 fill=%22%23fff%22/%3E%3Cpath d=%22M330 30L300 120H700L670 30%22 stroke-opacity=%22.16%22/%3E%3C/g%3E%3C/svg%3E") center bottom / 100% 46% no-repeat, linear-gradient(to top, rgba(53,230,160,.16), transparent 50%); }
+:root[data-cat="pitch"] .sc-art::before, :root[data-cat="pitch"] .sc-art::after { top: -10vh; width: 34vw; height: 120vh; background: linear-gradient(to bottom, rgba(255,255,255,.22), rgba(255,255,255,0) 75%); clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%); transform-origin: 50% 0; }
+:root[data-cat="pitch"] .sc-art::before { left: 2vw; transform: rotate(-18deg); }
+:root[data-cat="pitch"] .sc-art::after { right: 2vw; transform: rotate(18deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .sc-bg { animation: kenburns 26s ease-in-out infinite alternate; will-change: transform; }
+  @keyframes kenburns { from { transform: scale(1.12) translate(0, 0); } to { transform: scale(1.28) translate(-3%, 2%); } }
+  :root[data-cat="vice"] .sc-art::before { animation: sunrise 9s ease-in-out infinite alternate; }
+  @keyframes sunrise { from { transform: translateY(0); } to { transform: translateY(-14px); } }
+  :root[data-cat="vice"] .sc-art::after { animation: sway 7s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+  @keyframes sway { from { transform: skewX(-1.2deg); } to { transform: skewX(1.2deg); } }
+  :root[data-cat="ops"] .sc-art::after { animation: sweep 4.5s linear infinite; }
+  @keyframes sweep { to { transform: rotate(360deg); } }
+  :root[data-cat="pitch"] .sc-art::before { animation: beamL 8s ease-in-out infinite alternate; }
+  :root[data-cat="pitch"] .sc-art::after { animation: beamR 9s ease-in-out infinite alternate; }
+  @keyframes beamL { from { transform: rotate(-24deg); } to { transform: rotate(-8deg); } }
+  @keyframes beamR { from { transform: rotate(24deg); } to { transform: rotate(8deg); } }
+}
+@media (max-width: 600px) { .sc-bg { filter: blur(24px) saturate(1.3); } :root[data-cat="pitch"] .sc-art::before, :root[data-cat="pitch"] .sc-art::after { width: 60vw; } }
 </style>
 
 
 </head>
 <body>
 <div id="app" dir="rtl">
-  <div class="fx" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="fx" aria-hidden="true"><i></i><i></i><i></i><div class="scene"><div class="sc-bg" id="scBg"></div><div class="sc-art"></div></div></div>
   <header class="bar">
     <div class="wrap">
       <a class="brand" href="#"><img src="img/df0e31a3f77d.webp" alt="AK Store" width="48" height="48"><span>AK <b>Store</b></span></a>
@@ -1652,6 +1684,8 @@ nav .link:hover { color: var(--neon); }
     }
     var th = f ? (f.node.theme || (f.parent && f.parent.theme) || "") : "";
     if (th) root.setAttribute("data-cat", th); else root.removeAttribute("data-cat");
+    var scBg = document.getElementById("scBg"), cv = f && f.node.cover && COVERS[f.node.cover];
+    scBg.style.backgroundImage = cv ? 'url("' + cv + '")' : "none";
     root.style.scrollBehavior = "auto";
     window.scrollTo(0, 0);
     root.style.scrollBehavior = "";
