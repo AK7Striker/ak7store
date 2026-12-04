@@ -1073,12 +1073,13 @@ nav .link:hover { color: var(--neon); }
   });
   // Reviews: customers write one field (their opinion). With REV_API filled in (Supabase project URL + public anon key)
   // reviews are saved and shown on the site; without it the form falls back to sending the opinion on WhatsApp.
-  var REV_API = { url: "", key: "" };
+  var REV_API = { url: "https://rgsnwsurvbasvvdjsdyq.supabase.co", key: "sb_publishable_EcrnJ0lhe0pgLr2Ph8wRVw_h-v4GqCy" };
   (function () {
     var grid = document.getElementById("revGrid"), head = document.getElementById("reviews").querySelector(".head p");
     var textI = document.getElementById("revText"), post = document.getElementById("revPost"), send = document.getElementById("revSend"), hint = document.getElementById("revHint");
     var api = REV_API.url && REV_API.key ? REV_API.url.replace(/\/+$/, "") + "/rest/v1/reviews" : "";
-    var H = { apikey: REV_API.key, Authorization: "Bearer " + REV_API.key };
+    var H = { apikey: REV_API.key };
+    if (/^eyJ/.test(REV_API.key)) H.Authorization = "Bearer " + REV_API.key; // legacy anon JWT; new sb_publishable_ keys go in apikey only
     function card(r) {
       var c = document.createElement("div"); c.className = "rev";
       var q = document.createElement("span"); q.className = "rq"; q.textContent = "\u201D"; c.appendChild(q);
@@ -1113,7 +1114,7 @@ nav .link:hover { color: var(--neon); }
       var v = textI.value.trim();
       if (!api || v.length < 3) return;
       post.disabled = true;
-      fetch(api, { method: "POST", headers: { apikey: H.apikey, Authorization: H.Authorization, "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify({ text: v }) })
+      fetch(api, { method: "POST", headers: Object.assign({ "Content-Type": "application/json", Prefer: "return=minimal" }, H), body: JSON.stringify({ text: v }) })
         .then(function (r) {
           if (!r.ok) throw r;
           grid.insertBefore(card({ text: v, created_at: new Date().toISOString() }), grid.firstChild);
