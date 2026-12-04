@@ -1030,7 +1030,7 @@ footer { align-items: center; }
       ]
     },
     {
-      id: "gamepass", theme: "xbox", sub: "Game Pass Ultimate", banner: "gp",
+      id: "gamepass", theme: "xbox", img: "gpcat", sub: "Game Pass Ultimate", banner: "gp",
       ar: "كيم باس الالتمت", en: "Game Pass Ultimate",
       descAr: "اشتراكات كيم باس بحساب خاص وضمان طول المدة. اختار المدة اللي تناسبك.",
       descEn: "Game Pass subscriptions on your own private account, with a warranty for the whole period. Choose the duration that suits you.",
@@ -1449,7 +1449,7 @@ footer { align-items: center; }
       }]
     }
   ];
-  var IMGS = { streg: "img/4dcf3763e1d5.webp", stnew: "img/ef16504ff87f.webp", so: "img/f656c419353f.webp", sw: "img/00b536dc1af2.webp", ent: "img/8455d0d67730.webp", steam: "img/2a0016b0f08c.webp", win11: "img/416257acac6e.webp", office: "img/c887c63aad5b.webp", netflix: "img/fa12ca170081.webp", prime: "img/04a54c4b8eb4.webp", shahid: "img/e5ddc0ef959f.webp", osn: "img/f1b1b09b4735.webp", tod: "img/b582d286852b.webp", max: "img/645ca936096f.webp", gp: "img/c94fe837e8fd.webp" };
+  var IMGS = { gpcat: "img/e916d9fb63aa.webp", streg: "img/4dcf3763e1d5.webp", stnew: "img/ef16504ff87f.webp", so: "img/f656c419353f.webp", sw: "img/00b536dc1af2.webp", ent: "img/8455d0d67730.webp", steam: "img/2a0016b0f08c.webp", win11: "img/416257acac6e.webp", office: "img/c887c63aad5b.webp", netflix: "img/fa12ca170081.webp", prime: "img/04a54c4b8eb4.webp", shahid: "img/e5ddc0ef959f.webp", osn: "img/f1b1b09b4735.webp", tod: "img/b582d286852b.webp", max: "img/645ca936096f.webp", gp: "img/c94fe837e8fd.webp" };
   CATEGORIES.forEach(function (c) { (c.items || []).forEach(function (it) {
     if (it.img && it.id !== "office" && it.id !== "windows" && IMGS[it.img]) (it.products || []).forEach(function (p) { if (!COVERS[p.en]) COVERS[p.en] = IMGS[it.img]; });
   }); });
