@@ -687,6 +687,22 @@ footer { align-items: center; }
 .accinfo .accname[hidden] { display: none; }
 .accinfo code { font: 700 18px var(--font-display); direction: ltr; unicode-bidi: plaintext; text-align: start; overflow-wrap: anywhere; color: var(--fg); }
 .accinfo .open { font-size: 13px; }
+
+/* floating cart: appears once something is in the cart */
+.cartfab { position: fixed; z-index: 26; left: 50%; transform: translateX(-50%); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 20px 0 8px; border: 0; border-radius: 999px; cursor: pointer; color: var(--accent-fg); background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: 0 0 0 2px rgba(255,255,255,.25), 0 0 30px color-mix(in srgb, var(--accent) 60%, transparent), 0 10px 26px rgba(0,0,0,.5); font: 800 16px var(--font-display); white-space: nowrap; }
+#app[dir="rtl"] .cartfab { padding: 0 8px 0 20px; }
+.cartfab[hidden] { display: none; }
+.cfic { position: relative; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: rgba(0,0,0,.22); color: #fff; }
+.cfic b { position: absolute; top: -5px; inset-inline-end: -5px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: #ff2d55; color: #fff; font: 800 12px/20px var(--font-display); text-align: center; box-shadow: 0 0 0 2px var(--accent); }
+.cartfab:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .cartfab.pop { animation: cfpop .55s cubic-bezier(.2,.9,.3,1.35); }
+  @keyframes cfpop { 0% { transform: translateX(-50%) translateY(40px) scale(.6); opacity: 0; } 60% { transform: translateX(-50%) translateY(-6px) scale(1.08); opacity: 1; } 100% { transform: translateX(-50%) scale(1); } }
+  .cartfab::after { content: ""; position: absolute; inset: -3px; border-radius: inherit; border: 2px solid var(--accent); animation: cfring 2.2s ease-out infinite; pointer-events: none; }
+  @keyframes cfring { 0% { opacity: .8; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.18, 1.35); } }
+}
+.toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important; }
+body.pmopen .cartfab, .sheet:not([hidden]) ~ .cartfab { display: none; }
 </style>
 
 
@@ -888,6 +904,10 @@ footer { align-items: center; }
       <a class="pgrow" style="--c:#25c35f" href="https://wa.me/9647770003484" target="_blank" rel="noopener"><span class="pgic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.8A8 8 0 1 1 21 12z"/><circle cx="9" cy="12" r=".7" fill="currentColor"/><circle cx="13" cy="12" r=".7" fill="currentColor"/><circle cx="17" cy="12" r=".7" fill="currentColor"/></svg></span><span class="pgtx"><b><span class="ar">واتساب</span><span class="en">WhatsApp</span></b><code>07770003484</code></span><span class="pggo" aria-hidden="true">↗</span></a>
     </div>
   </div>
+  <button type="button" class="cartfab" id="cartFab" hidden aria-label="Cart">
+    <span class="cfic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg><b id="cartFabN">0</b></span>
+    <span class="cftx"><span class="ar">السلة</span><span class="en">Cart</span> · <span id="cartFabT">0</span></span>
+  </button>
   <div class="chat" id="chat">
     <div class="chat-opts" id="chatOpts">
       <a class="chat-opt tg" href="https://t.me/ak7store" target="_blank" rel="noopener" tabindex="-1"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg><span class="ar">تلكرام</span><span class="en">Telegram</span></a>
@@ -1910,6 +1930,14 @@ footer { align-items: center; }
     var was = cc.textContent; cc.textContent = cartCount();
     if (was !== cc.textContent) { cc.classList.remove("bump"); void cc.offsetWidth; cc.classList.add("bump"); }
     document.getElementById("cartBtn").classList.toggle("has", cartCount() > 0);
+    var fab = document.getElementById("cartFab"), n = cartCount();
+    if (fab) {
+      var wasHidden = fab.hidden;
+      fab.hidden = n === 0;
+      document.getElementById("cartFabN").textContent = n;
+      document.getElementById("cartFabT").innerHTML = bi(money(cartTotal()) + " د.ع", "IQD " + money(cartTotal()));
+      if (n && (wasHidden || was !== cc.textContent)) { fab.classList.remove("pop"); void fab.offsetWidth; fab.classList.add("pop"); }
+    }
   }
   function saveCart() {
     try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {}
@@ -1979,6 +2007,7 @@ footer { align-items: center; }
   }
   function closeSheet() { sheet.hidden = true; document.body.style.overflow = ""; }
   document.getElementById("cartBtn").addEventListener("click", function () { openSheet(0); });
+  document.getElementById("cartFab").addEventListener("click", function () { openSheet(0); });
   document.getElementById("sheetClose").addEventListener("click", closeSheet);
   document.getElementById("scrim").addEventListener("click", closeSheet);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !sheet.hidden) closeSheet(); });
