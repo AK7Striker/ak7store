@@ -202,6 +202,7 @@ section { padding-block: 40px; }
 .ownbox[hidden] { display: none; }
 .card .btn[hidden] { display: none !important; }
 .ownbox p { margin: 0; font-size: 14px; color: var(--muted); }
+.price .pask { font: 700 16px var(--font-display); color: var(--accent); }
 .ownbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .card .btn.det { margin-top: 8px; padding: 8px 16px; font-size: 14px; }
 .dlg { position: fixed; inset: 0; z-index: 50; background: rgba(8,14,26,.62); display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
@@ -1607,13 +1608,13 @@ nav .link:hover { color: var(--neon); }
       own.innerHTML = '<div class="devlbl">' + bi("نوع الحساب", "Account type") + '</div><div class="devrow">' +
         '<button type="button" aria-pressed="true" data-k="new">' + bi("حساب جديد خاص", "New private account") + '</button>' +
         '<button type="button" aria-pressed="false" data-k="mine">' + bi("على حسابي الشخصي", "On my own account") + '</button></div>';
-      var msg = "السلام عليكم، أريد لعبة " + p.ar + " (" + p.en + ") على حسابي الشخصي بستيم.";
+      var msg = "السلام عليكم، أريد لعبة " + p.ar + " (" + p.en + ") على حسابي الشخصي بستيم. شكد السعر؟";
       var ownBox = document.createElement("div");
       ownBox.className = "ownbox"; ownBox.hidden = true;
-      ownBox.innerHTML = '<p>' + bi("اللعبة تنضاف على حسابك الشخصي. راسلنا حتى نكمل طلبك.", "The game is added to your own account. Message us to complete your order.") + '</p>' +
+      ownBox.innerHTML = '<p>' + bi("اللعبة تنضاف على حسابك الشخصي. راسلنا حتى نحدد السعر ونكمل طلبك.", "The game is added to your own account. Message us to set the price and complete your order.") + '</p>' +
         '<div class="ownbtns"><a class="btn primary" target="_blank" rel="noopener" href="' + waUrl(msg) + '">' + bi("واتساب", "WhatsApp") + '</a>' +
         '<a class="btn ghost" target="_blank" rel="noopener" href="https://t.me/ak7store">' + bi("تلكرام", "Telegram") + '</a></div>';
-      var priceBox = el.querySelector(".price"), act = el.querySelector(".body > .btn:last-child");
+      var priceBox = el.querySelector(".price"), act = el.querySelector(".body > .btn:last-child"), priceHtml0 = priceBox.innerHTML;
       priceBox.parentNode.insertBefore(own, priceBox);
       act.parentNode.insertBefore(ownBox, act.nextSibling);
       Array.prototype.forEach.call(own.querySelectorAll("button"), function (b) {
@@ -1621,6 +1622,7 @@ nav .link:hover { color: var(--neon); }
           var mine = b.getAttribute("data-k") === "mine";
           Array.prototype.forEach.call(own.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
           ownBox.hidden = !mine; act.hidden = mine;
+          priceBox.innerHTML = mine ? '<span class="pask">' + bi("السعر يتحدد بعد المراسلة", "Price set after you message us") + '</span>' : priceHtml0;
         });
       });
     }
