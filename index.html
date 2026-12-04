@@ -602,6 +602,7 @@ nav .link:hover { color: var(--neon); }
 /* hero buttons + "our pages" popup */
 #pay.paylast { margin-top: 40px; }
 .herobtns { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 600px) { .herobtns { flex-wrap: nowrap; gap: 8px; } .herobtns .btn { flex: 1; padding: 11px 8px; font-size: 15px; white-space: nowrap; } }
 .pagesbox { max-width: 420px; padding: 26px 20px 20px; display: grid; gap: 12px; }
 .pagesbox h2 { margin: 0 0 4px; font-size: 24px; text-align: center; }
 .pgrow { --c: #8b5cf6; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 16px; text-decoration: none; color: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 14%, transparent), transparent 70%), rgba(6,9,20,.5); border: 1px solid rgba(255,255,255,.1); box-shadow: inset 3px 0 0 var(--c); }
@@ -686,6 +687,7 @@ footer { align-items: center; }
           <div class="herobtns">
             <a class="btn primary" href="#" data-go="cats"><span class="ar">شوف الأقسام</span><span class="en">Browse categories</span></a>
             <button class="btn primary" type="button" id="pagesBtn" aria-haspopup="dialog"><span class="ar">صفحاتنا</span><span class="en">Our pages</span></button>
+            <a class="btn primary" href="#" data-go="hot"><span class="ar">العروض</span><span class="en">Offers</span></a>
           </div>
         </div>
         <div class="offers" id="offers"></div>
