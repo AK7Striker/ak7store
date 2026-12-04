@@ -819,7 +819,7 @@ nav .link:hover { color: var(--neon); }
       ]
     },
     {
-      id: "software", theme: "software", art: "app", secAr: "البرامج", secEn: "Programs",
+      id: "software", theme: "software", art: "app", img: "sw", secAr: "البرامج", secEn: "Programs",
       ar: "السوفت وير (البرامج)", en: "Software",
       descAr: "برامج مع التفعيل. اختار البرنامج اللي تريده.",
       descEn: "Software with activation included. Choose the program you need.",
@@ -1151,7 +1151,7 @@ nav .link:hover { color: var(--neon); }
       }]
     }
   ];
-  var IMGS = { ent: "img/8455d0d67730.webp", steam: "img/2a0016b0f08c.webp", win11: "img/416257acac6e.webp", office: "img/c887c63aad5b.webp", netflix: "img/fa12ca170081.webp", prime: "img/04a54c4b8eb4.webp", shahid: "img/e5ddc0ef959f.webp", osn: "img/f1b1b09b4735.webp", tod: "img/b582d286852b.webp", max: "img/645ca936096f.webp", gp: "img/c94fe837e8fd.webp" };
+  var IMGS = { sw: "img/6ed588dd2dac.webp", ent: "img/8455d0d67730.webp", steam: "img/2a0016b0f08c.webp", win11: "img/416257acac6e.webp", office: "img/c887c63aad5b.webp", netflix: "img/fa12ca170081.webp", prime: "img/04a54c4b8eb4.webp", shahid: "img/e5ddc0ef959f.webp", osn: "img/f1b1b09b4735.webp", tod: "img/b582d286852b.webp", max: "img/645ca936096f.webp", gp: "img/c94fe837e8fd.webp" };
   CATEGORIES.forEach(function (c) { (c.items || []).forEach(function (it) {
     if (it.img && it.id !== "office" && it.id !== "windows" && IMGS[it.img]) (it.products || []).forEach(function (p) { if (!COVERS[p.en]) COVERS[p.en] = IMGS[it.img]; });
   }); });
