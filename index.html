@@ -1917,7 +1917,7 @@ nav .link:hover { color: var(--neon); }
     document.getElementById("secTitle").innerHTML = bi(c.secAr || "الباقات", c.secEn || "Plans");
     document.getElementById("secNote").innerHTML = c.items
       ? bi(c.itemNoteAr || "اضغط على البرنامج حتى تشوف نسخه، أو اطلب مباشرة من البطاقة.", c.itemNoteEn || "Tap a program to see its versions, or order straight from the card.")
-      : bi("كل باقة تنفعل بعد تأكيد الدفع.", "Every plan is activated after we confirm the payment.");
+      : "";
     var grid = document.getElementById("prodGrid");
     grid.innerHTML = "";
     var q = document.getElementById("q");
