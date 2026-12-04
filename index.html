@@ -402,7 +402,10 @@ nav .link:hover { color: var(--neon); }
 .card .thumb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(7,10,20,.6), transparent 48%); pointer-events: none; }
 .thumb > span, .thumb > small, .thumb .pad { z-index: 1; }
 .tag { z-index: 2; background: linear-gradient(90deg, var(--neon2), color-mix(in srgb, var(--neon2) 70%, #000)); border-radius: 4px; transform: skewX(-10deg); letter-spacing: .06em; box-shadow: 0 0 14px color-mix(in srgb, var(--neon2) 60%, transparent); }
-.card .price, .pmbody .price { font-family: var(--font-num); color: var(--accent); font-size: 16px; letter-spacing: .02em; text-shadow: 0 0 16px color-mix(in srgb, var(--accent) 35%, transparent); }
+.card .price, .pmbody .price { font-family: "Readex Pro", var(--font-body); color: var(--fg); font-size: 15px; font-weight: 600; letter-spacing: 0; text-shadow: none; }
+.price .pn { font: 700 23px/1.1 "Readex Pro", "IBM Plex Sans Arabic", system-ui, sans-serif; color: var(--accent); font-variant-numeric: tabular-nums lining-nums; letter-spacing: -.01em; }
+.price .pc { font-size: 13px; font-weight: 600; color: var(--muted); }
+.pmbody .price .pn { font-size: 28px; }
 .offer { border: 1px solid rgba(255,255,255,.1); }
 .offer b { font-family: var(--font-display); letter-spacing: .02em; }
 .q:focus { outline: none; border-color: var(--neon); box-shadow: 0 0 0 3px color-mix(in srgb, var(--neon) 18%, transparent); }
@@ -1345,6 +1348,8 @@ nav .link:hover { color: var(--neon); }
   var hotGrid = document.getElementById("hotGrid");
   HOT.forEach(function (h, i) { hotGrid.appendChild(catCard(h, i)); });
 
+  // price shown as a big clear number with a small currency label
+  function priceBi(v) { return bi('<span class="pn">' + v + '</span> <span class="pc">د.ع</span>', '<span class="pc">IQD</span> <span class="pn">' + v + '</span>'); }
   function E(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function T(tag, cls, text) { var e = E(tag, cls); e.textContent = text; return e; }
   // bilingual text from data (set with textContent, never as markup)
@@ -1369,7 +1374,7 @@ nav .link:hover { color: var(--neon); }
         return '<div class="dev" role="group" data-g="' + gi + '"><div class="devlbl">' + bi("اختار " + g.opt[0], "Choose " + g.opt[1]) + '</div><div class="devrow">' +
           g.options.map(function (o, n) { return '<button type="button" aria-pressed="false" data-i="' + n + '">' + bi(o.ar, o.en) + '</button>'; }).join("") + '</div></div>';
       }).join("") : '') +
-      '<div class="price">' + (p.free ? bi("مجاناً", "Free") : p.price ? bi(p.price + " د.ع", "IQD " + p.price) : (priced ? bi("اختار لتعرف السعر", "Choose to see the price") : bi("السعر عند الطلب", "Price on request"))) + '</div>' +
+      '<div class="price">' + (p.free ? bi("مجاناً", "Free") : p.price ? priceBi(p.price) : (priced ? bi("اختار لتعرف السعر", "Choose to see the price") : bi("السعر عند الطلب", "Price on request"))) + '</div>' +
       (priced ? '<button type="button" class="btn primary add"' + (groups ? ' disabled' : '') + '>' + bi("أضف للسلة", "Add to cart") + '</button>'
         : p.free ? '<a class="btn primary" target="_blank" rel="noopener" href="' + waUrl("السلام عليكم، أريد: " + p.ar) + '">' + bi("اطلب التجربة المجانية", "Request the free trial") + '</a>'
         : '<a class="btn primary" target="_blank" rel="noopener" href="' + waUrl("السلام عليكم، أريد: " + p.ar + " - كم السعر؟") + '">' + bi("اسأل عن السعر", "Ask for the price") + '</a>') +
@@ -1400,7 +1405,7 @@ nav .link:hover { color: var(--neon); }
         });
         var price = p.price;
         sel.forEach(function (n, gi) { if (n > -1 && groups[gi].options[n].price) price = groups[gi].options[n].price; });
-        if (price) priceEl.innerHTML = bi(price + " د.ع", "IQD " + price);
+        if (price) priceEl.innerHTML = priceBi(price);
         var missing = sel.indexOf(-1);
         if (groups) {
           btn.disabled = missing > -1 || !price;
@@ -1441,7 +1446,7 @@ nav .link:hover { color: var(--neon); }
   function openDetails(c, p, i, details, canAdd) {
     pmLast = document.activeElement;
     var thumbStyle = p.hue != null ? ' style="background:linear-gradient(145deg,hsl(' + p.hue + ' 55% 34%),hsl(' + ((p.hue + 40) % 360) + ' 60% 18%))"' : '';
-    var priceHtml = p.price ? bi(p.price + " د.ع", "IQD " + p.price) : bi("السعر عند الطلب", "Price on request");
+    var priceHtml = p.price ? priceBi(p.price) : bi("السعر عند الطلب", "Price on request");
     document.getElementById("pmContent").innerHTML =
       '<div class="thumb tone' + (i % 3) + '"' + thumbStyle + '>' + (COVERS[p.en] ? '<img class="cover" decoding="async" loading="lazy" src="' + COVERS[p.en] + '" alt="">' : art(c.art, i)) + '</div>' +
       '<div class="pmbody"><h3 id="pmTitle">' + bi(p.ar, p.en) + '</h3>' +
