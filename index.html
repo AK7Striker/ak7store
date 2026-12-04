@@ -672,6 +672,11 @@ footer { align-items: center; }
   .ownbtns { gap: 5px; }
   #catGrid .card .body > b, #catGrid .card .count { font-size: 12px; }
 }
+
+.promo-in { display: flex; gap: 8px; margin-top: 10px; }
+.promo-in input { flex: 1; min-width: 0; font: 600 15px var(--font-display); padding: 10px 12px; border-radius: 10px; border: 1.5px dashed color-mix(in srgb, var(--accent) 60%, transparent); background: transparent; color: var(--fg); letter-spacing: .05em; }
+.promo-in input:focus { outline: none; border-style: solid; border-color: var(--accent); }
+.promo-in .btn { padding: 8px 16px; font-size: 14px; }
 </style>
 
 
@@ -1856,16 +1861,23 @@ footer { align-items: center; }
     return { n: u.length, free: groups, discount: disc, need: u.length % 3 === 0 ? 0 : 3 - (u.length % 3) };
   }
   function cartSubtotal() { return cart.reduce(function (a, i) { return a + i.price * i.qty; }, 0); }
+  // Discount codes the customer can type in the cart. Add or remove codes here: "CODE": percent.
+  var PROMO_CODES = { "AK10": 10 };
+  var promoCode = "";
   function couponInfo() {
-    var c = coupon(); if (!c || !cart.length) return { pct: 0, discount: 0 };
+    if (!cart.length) return { pct: 0, discount: 0 };
+    var c = coupon(), pc = promoCode && PROMO_CODES[promoCode] ? PROMO_CODES[promoCode] : 0;
+    var useCode = pc && (!c || pc >= c.pct);
+    if (!useCode && !c) return { pct: 0, discount: 0 };
+    var pct = useCode ? pc : c.pct;
     var base = cartSubtotal() - offerInfo().discount;
-    return { pct: c.pct, from: c.from, discount: Math.min(base, Math.round(base * c.pct / 100 / 250) * 250) };
+    return { pct: pct, code: useCode ? promoCode : "", from: useCode ? "" : c.from, discount: Math.min(base, Math.round(base * pct / 100 / 250) * 250) };
   }
   function cartTotal() { return cartSubtotal() - offerInfo().discount - couponInfo().discount; }
   function couponRow() {
     var ci = couponInfo(); if (!ci.discount) return null;
     var r = E("div", "offrow coup");
-    r.innerHTML = '<span>' + bi("كوبون عجلة الحظ: خصم " + ci.pct + "%", "Lucky wheel coupon: " + ci.pct + "% off") + '</span>';
+    r.innerHTML = '<span>' + (ci.code ? bi("كود الخصم " + ci.code + ": خصم " + ci.pct + "%", "Code " + ci.code + ": " + ci.pct + "% off") : bi("كوبون عجلة الحظ: خصم " + ci.pct + "%", "Lucky wheel coupon: " + ci.pct + "% off")) + '</span>';
     r.appendChild(T("b", null, "-" + money(ci.discount) + " "));
     return r;
   }
@@ -1935,7 +1947,7 @@ footer { align-items: center; }
     var of = offerInfo();
     if (of.discount) lines.push("", "عرض ستيم أوفلاين: " + gamesAr(of.free) + " مجاناً (-" + money(of.discount) + " د.ع)");
     var ci = couponInfo();
-    if (ci.discount) lines.push("كوبون عجلة الحظ: خصم " + ci.pct + "% من الطلب " + ci.from + " (-" + money(ci.discount) + " د.ع)");
+    if (ci.discount) lines.push(ci.code ? "كود الخصم " + ci.code + ": خصم " + ci.pct + "% (-" + money(ci.discount) + " د.ع)" : "كوبون عجلة الحظ: خصم " + ci.pct + "% من الطلب " + ci.from + " (-" + money(ci.discount) + " د.ع)");
     lines.push("", "الإجمالي: " + money(cartTotal()) + " د.ع",
       "حساب الزبون: " + (co.mode === "tg" ? "تلكرام " : "واتساب ") + accLabel(),
       "طريقة الدفع: " + (m ? m.ar : ""));
@@ -2017,6 +2029,17 @@ footer { align-items: center; }
     pbody.appendChild(ul);
     var orow = offerRow(); if (orow) pbody.appendChild(orow);
     var crow = couponRow(); if (crow) pbody.appendChild(crow);
+    var pf = E("form", "promo-in");
+    pf.innerHTML = '<input type="text" id="promoInput" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="كود الخصم / Discount code" aria-label="Discount code"><button type="submit" class="btn ghost">' + bi("تطبيق", "Apply") + '</button>';
+    var pi = pf.querySelector("input"); pi.value = promoCode;
+    pf.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = pi.value.trim().toUpperCase();
+      if (!v) { promoCode = ""; render(); return; }
+      if (PROMO_CODES[v]) { promoCode = v; toast(bi("انطبق الكود ✓ خصم " + PROMO_CODES[v] + "%", "Code applied ✓ " + PROMO_CODES[v] + "% off")); render(); }
+      else { toast(bi("الكود غير صحيح", "Invalid code")); pi.focus(); }
+    });
+    pbody.appendChild(pf);
     var tr = E("div", "totalrow", "<span>" + bi("الإجمالي", "Total") + "</span>");
     tr.appendChild(T("b", null, money(cartTotal())));
     tr.appendChild(E("span", null, bi("د.ع", "IQD")));
@@ -2211,7 +2234,7 @@ footer { align-items: center; }
     var send = E("a", "btn primary", bi("إرسال الطلب عبر واتساب", "Send order on WhatsApp"));
     send.href = waUrl(orderText()); send.target = "_blank"; send.rel = "noopener";
     send.addEventListener("click", function () {
-      var c = coupon(); if (c && couponInfo().discount) { c.used = true; c.usedOn = co.orderId; lsSet(COUPON_KEY, c); }
+      var c = coupon(), cinf = couponInfo(); if (c && cinf.discount && !cinf.code) { c.used = true; c.usedOn = co.orderId; lsSet(COUPON_KEY, c); }
       rememberOrder(co.orderId);
     });
     var cp = navBtn(bi("نسخ نص الطلب", "Copy order text"), "ghost", function () {
