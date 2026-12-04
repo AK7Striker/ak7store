@@ -129,6 +129,11 @@ nav .link:hover { color: var(--fg); }
 .revform h3 { font-size: 18px; }
 .revform .btn { align-self: flex-start; }
 .revform .hint { margin: 0; color: var(--muted); font-size: 13px; }
+.revlock { max-width: 640px; display: grid; gap: 4px; padding: 16px 18px; border-radius: 16px; border: 1px dashed color-mix(in srgb, var(--neon2) 60%, transparent); background: color-mix(in srgb, var(--neon2) 8%, var(--surface)); color: var(--muted); font-size: 14px; }
+.revlock b { color: var(--fg); font-size: 16px; }
+.revlock[hidden] { display: none; }
+.revorder { color: var(--muted); font-size: 14px; }
+.revorder code { color: var(--neon); font-weight: 700; }
 .revrow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .revform input, .revform textarea { font: 500 15px var(--font-body); color: var(--fg); background: var(--bg); border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; min-width: 0; width: 100%; box-sizing: border-box; resize: vertical; }
 .stars { display: flex; gap: 4px; }
@@ -573,8 +578,14 @@ nav .link:hover { color: var(--neon); }
           <p><span class="ar">تقييمات من زبائن اشتروا من المتجر.</span><span class="en">Reviews from customers who bought from the store.</span></p>
         </div>
         <div class="revs" id="revGrid"></div>
-        <form class="revform" id="revForm" autocomplete="off">
-          <h3><span class="ar">اشتريت منا؟ شاركنا رايك</span><span class="en">Bought from us? Share your opinion</span></h3>
+        <div class="revlock" id="revLock">
+          <b><span class="ar">التقييم للزبائن اللي اشتروا من المتجر</span><span class="en">Reviews are for customers who bought from the store</span></b>
+          <span><span class="ar">كمّل طلبك من الموقع، وبعدها تطلعلك هنا خانة التقييم حتى تكتب رايك.</span><span class="en">Complete an order on the site, and the review box will appear here for you.</span></span>
+        </div>
+        <form class="revform" id="revForm" autocomplete="off" hidden>
+          <h3><span class="ar">شكراً على طلبك! شاركنا رايك</span><span class="en">Thanks for your order! Share your opinion</span></h3>
+          <div class="revorder" id="revOrder"></div>
+          <input type="text" id="revName" maxlength="40" placeholder="اسمك / Your name" aria-label="Name">
           <textarea id="revText" rows="3" maxlength="400" placeholder="اكتب رايك هنا / Write your opinion" aria-label="Review"></textarea>
           <button class="btn primary" id="revPost" type="submit" disabled hidden><span class="ar">انشر رايك</span><span class="en">Post your opinion</span></button>
           <a class="btn primary off" id="revSend" href="#" target="_blank" rel="noopener"><span class="ar">ارسل رايك على واتساب</span><span class="en">Send your opinion on WhatsApp</span></a>
@@ -1073,9 +1084,20 @@ nav .link:hover { color: var(--neon); }
   });
   // Reviews: customers write one field (their opinion). With REV_API filled in (Supabase project URL + public anon key)
   // reviews are saved and shown on the site; without it the form falls back to sending the opinion on WhatsApp.
+  var ORDERS_KEY = "ak_orders", reviewGate = function () {};
+  function myOrders() {
+    try { var a = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]"); return Array.isArray(a) ? a.filter(function (x) { return typeof x === "string" && /^AK[A-Z0-9]{4,12}$/.test(x); }) : []; } catch (e) { return []; }
+  }
+  function rememberOrder(id) {
+    if (!id) return;
+    var a = myOrders().filter(function (x) { return x !== id; }); a.push(id);
+    try { localStorage.setItem(ORDERS_KEY, JSON.stringify(a.slice(-20))); } catch (e) {}
+    reviewGate();
+  }
   var REV_API = { url: "https://rgsnwsurvbasvvdjsdyq.supabase.co", key: "sb_publishable_EcrnJ0lhe0pgLr2Ph8wRVw_h-v4GqCy" };
   (function () {
     var grid = document.getElementById("revGrid"), head = document.getElementById("reviews").querySelector(".head p");
+    var nameI = document.getElementById("revName"), form = document.getElementById("revForm"), lock = document.getElementById("revLock"), orderBox = document.getElementById("revOrder"), orderId = "";
     var textI = document.getElementById("revText"), post = document.getElementById("revPost"), send = document.getElementById("revSend"), hint = document.getElementById("revHint");
     var api = REV_API.url && REV_API.key ? REV_API.url.replace(/\/+$/, "") + "/rest/v1/reviews" : "";
     var H = { apikey: REV_API.key };
@@ -1084,7 +1106,10 @@ nav .link:hover { color: var(--neon); }
       var c = document.createElement("div"); c.className = "rev";
       var q = document.createElement("span"); q.className = "rq"; q.textContent = "\u201D"; c.appendChild(q);
       var p = document.createElement("p"); p.textContent = r.text; c.appendChild(p);
-      if (r.created_at) { var d = new Date(r.created_at); if (!isNaN(d)) { var w = document.createElement("div"); w.className = "who"; w.textContent = d.toLocaleDateString("en-GB"); c.appendChild(w); } }
+      var bits = [], d = r.created_at ? new Date(r.created_at) : null;
+      if (r.name) bits.push(r.name);
+      if (d && !isNaN(d)) bits.push(d.toLocaleDateString("en-GB"));
+      if (bits.length) { var w = document.createElement("div"); w.className = "who"; w.textContent = bits.join(" · "); c.appendChild(w); }
       return c;
     }
     function render(list) {
@@ -1094,32 +1119,42 @@ nav .link:hover { color: var(--neon); }
     }
     function useWhatsApp() { api = ""; post.hidden = true; send.hidden = false; hint.innerHTML = bi("رايك يوصل لصاحب المتجر على واتساب.", "Your opinion goes to the store owner on WhatsApp."); upd(); }
     function upd() {
-      var v = textI.value.trim(), ok = v.length >= 3;
+      var v = textI.value.trim(), n = nameI.value.trim(), ok = v.length >= 3 && n.length >= 2 && !!orderId;
       post.disabled = !ok;
       send.classList.toggle("off", !ok);
-      send.setAttribute("href", ok ? waUrl("رأي زبون:\n" + v) : "#");
+      send.setAttribute("href", ok ? waUrl("رأي زبون\nالاسم: " + n + "\nرقم الطلب: " + orderId + "\nالرأي: " + v) : "#");
     }
+    // the review box only appears on a device that completed an order on the site
+    reviewGate = function () {
+      var list = myOrders();
+      orderId = list.length ? list[list.length - 1] : "";
+      form.hidden = !orderId; lock.hidden = !!orderId;
+      orderBox.innerHTML = orderId ? bi("رقم طلبك: ", "Your order: ") : "";
+      if (orderId) orderBox.appendChild(T("code", null, orderId));
+      upd();
+    };
     render([]);
+    reviewGate();
     if (api) {
-      post.hidden = false; send.hidden = true; hint.innerHTML = bi("رايك ينشر بالموقع مباشرة. بدون اسم.", "Your opinion is posted on the site right away. No name needed.");
-      fetch(api + "?select=text,created_at&approved=eq.true&order=created_at.desc&limit=60", { headers: H })
+      post.hidden = false; send.hidden = true; hint.innerHTML = bi("رايك ينشر بالموقع مباشرة باسمك.", "Your opinion is posted on the site right away with your name.");
+      fetch(api + "?select=name,text,created_at&approved=eq.true&order=created_at.desc&limit=60", { headers: H })
         .then(function (r) { if (!r.ok) throw r; return r.json(); })
         .then(function (list) { if (Array.isArray(list)) render(list); })
         .catch(useWhatsApp);
     } else useWhatsApp();
-    textI.addEventListener("input", upd);
+    textI.addEventListener("input", upd); nameI.addEventListener("input", upd);
     send.addEventListener("click", function (e) { if (send.classList.contains("off")) e.preventDefault(); });
     document.getElementById("revForm").addEventListener("submit", function (e) {
       e.preventDefault();
-      var v = textI.value.trim();
-      if (!api || v.length < 3) return;
+      var v = textI.value.trim(), n = nameI.value.trim();
+      if (!api || v.length < 3 || n.length < 2 || !orderId) return;
       post.disabled = true;
-      fetch(api, { method: "POST", headers: Object.assign({ "Content-Type": "application/json", Prefer: "return=minimal" }, H), body: JSON.stringify({ text: v }) })
+      fetch(api, { method: "POST", headers: Object.assign({ "Content-Type": "application/json", Prefer: "return=minimal" }, H), body: JSON.stringify({ name: n, text: v, order_id: orderId }) })
         .then(function (r) {
           if (!r.ok) throw r;
-          grid.insertBefore(card({ text: v, created_at: new Date().toISOString() }), grid.firstChild);
+          grid.insertBefore(card({ name: n, text: v, created_at: new Date().toISOString() }), grid.firstChild);
           head.innerHTML = bi("آراء حقيقية من زبائن المتجر.", "Real opinions from the store's customers.");
-          textI.value = ""; upd();
+          textI.value = ""; nameI.value = ""; upd();
           toast(bi("شكراً! انضاف رايك ✓", "Thanks! Your opinion was added ✓"));
         })
         .catch(function () { post.disabled = false; toast(bi("ما انرسل، جرب مرة ثانية", "Not sent, please try again")); });
@@ -1622,12 +1657,14 @@ nav .link:hover { color: var(--neon); }
     pbody.appendChild(how);
     var send = E("a", "btn primary", bi("إرسال الطلب عبر واتساب", "Send order on WhatsApp"));
     send.href = waUrl(orderText()); send.target = "_blank"; send.rel = "noopener";
+    send.addEventListener("click", function () { rememberOrder(co.orderId); });
     var cp = navBtn(bi("نسخ نص الطلب", "Copy order text"), "ghost", function () {
       var old = cp.innerHTML;
       var done = function () { cp.textContent = "✓"; setTimeout(function () { cp.innerHTML = old; }, 1200); };
       try { navigator.clipboard.writeText(orderText()).then(done, function () { toast(bi("تعذر النسخ", "Copy failed")); }); } catch (e) { toast(bi("تعذر النسخ", "Copy failed")); }
     });
     var fin = navBtn(bi("تم الإرسال، فرّغ السلة", "Sent, clear the cart"), "ghost", function () {
+      rememberOrder(co.orderId);
       cart = []; saveCart();
       if (co.fileUrl) { try { URL.revokeObjectURL(co.fileUrl); } catch (e) {} }
       co = { step: 0, mode: co.mode, tg: co.tg, ph: co.ph, ok: false, pay: "", ref: "", file: null, fileUrl: "", orderId: "" };
