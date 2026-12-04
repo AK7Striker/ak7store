@@ -600,6 +600,7 @@ nav .link:hover { color: var(--neon); }
 @media (max-width: 700px) { #pay .pay { grid-template-columns: 1fr 1fr; gap: 10px; } #pay .pay .pm { width: 60px; height: 60px; } #pay .pay b { font-size: 15px; } }
 
 /* hero buttons + "our pages" popup */
+#pay.paylast { margin-top: 40px; }
 .herobtns { display: flex; flex-wrap: wrap; gap: 12px; }
 .pagesbox { max-width: 420px; padding: 26px 20px 20px; display: grid; gap: 12px; }
 .pagesbox h2 { margin: 0 0 4px; font-size: 24px; text-align: center; }
@@ -750,7 +751,17 @@ nav .link:hover { color: var(--neon); }
       <p class="hint" style="margin-top:16px"><span class="ar">بي بال للطلبات من 50$ وفوق، ويتم الدفع بيه عن طريق التواصل على واتساب.</span><span class="en">PayPal is for orders of $50 and above, and payment is arranged by contacting us on WhatsApp.</span></p>
     </section>
 
-    <section id="pay">
+
+    <div class="contact" id="contact">
+      <div>
+        <span class="ctag"><span class="ar">تواصل</span><span class="en">Contact</span></span>
+        <h2><span class="ar">عندك سؤال؟ تواصل وياي</span><span class="en">Have a question? Get in touch</span></h2>
+        <p><span class="ar">نرد بسرعة. اختار الطريقة اللي تناسبك.</span><span class="en">We reply fast. Choose whichever way suits you.</span></p>
+      </div>
+      <ul class="channels" id="channels"></ul>
+    </div>
+
+    <section id="pay" class="paylast">
       <div class="head">
         <h2><span class="ar">طرق الدفع</span><span class="en">Payment methods</span></h2>
         <p><span class="ar">اختار الطريقة اللي تناسبك وقت الطلب، وتفاصيل الدفع تطلعلك داخل السلة.</span><span class="en">Pick the method that suits you when you order; the payment details appear in the cart.</span></p>
@@ -762,15 +773,6 @@ nav .link:hover { color: var(--neon); }
         <li class="pp" style="--c:#179bd7"><img class="pm" loading="lazy" src="img/187944b6d313.webp" alt="PayPal" width="84" height="84"><b><span class="ar">بي بال</span><span class="en">PayPal</span></b><small><span class="ar">للطلبات من 50$ وفوق</span><span class="en">For orders of $50 and above</span></small></li>
       </ul>
     </section>
-
-    <div class="contact" id="contact">
-      <div>
-        <span class="ctag"><span class="ar">تواصل</span><span class="en">Contact</span></span>
-        <h2><span class="ar">عندك سؤال؟ تواصل وياي</span><span class="en">Have a question? Get in touch</span></h2>
-        <p><span class="ar">نرد بسرعة. اختار الطريقة اللي تناسبك.</span><span class="en">We reply fast. Choose whichever way suits you.</span></p>
-      </div>
-      <ul class="channels" id="channels"></ul>
-    </div>
 
     <footer>
       <span>© AK Store</span>
