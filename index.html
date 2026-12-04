@@ -677,6 +677,14 @@ footer { align-items: center; }
 .promo-in input { flex: 1; min-width: 0; font: 600 15px var(--font-display); padding: 10px 12px; border-radius: 10px; border: 1.5px dashed color-mix(in srgb, var(--accent) 60%, transparent); background: transparent; color: var(--fg); letter-spacing: .05em; }
 .promo-in input:focus { outline: none; border-style: solid; border-color: var(--accent); }
 .promo-in .btn { padding: 8px 16px; font-size: 14px; }
+
+.acccard { display: flex; align-items: center; gap: 14px; padding: 12px; margin: 8px 0 12px; border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+.accav { flex: none; width: 64px; height: 64px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: linear-gradient(135deg, var(--neon2), var(--neon)); color: #fff; font: 800 26px var(--font-display); box-shadow: 0 0 0 2px var(--accent); }
+.accav img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.accinfo { display: grid; gap: 2px; min-width: 0; }
+.accinfo small { color: var(--muted); font-size: 12px; }
+.accinfo code { font: 700 18px var(--font-display); direction: ltr; unicode-bidi: plaintext; text-align: start; overflow-wrap: anywhere; color: var(--fg); }
+.accinfo .open { font-size: 13px; }
 </style>
 
 
@@ -2077,12 +2085,25 @@ footer { align-items: center; }
         box.appendChild(E("p", "hint", tg ? bi("اكتب اليوزر بدون مسافات، 5 حروف أو أكثر.", "Enter the username with no spaces, 5 characters or more.") : bi("اكتب رقمك مع المقدمة، مثال 07701234567.", "Enter your number, for example 07701234567.")));
       } else {
         box.appendChild(E("div", "cl", bi("هذا حسابك؟", "Is this your account?")));
-        var shown = E("div", "acc");
-        shown.appendChild(T("code", null, accLabel()));
-        var lk = E("a", "open", bi("افتح للتأكد", "Open to check"));
+        // account card: Telegram shows the public profile photo (if the user has one); WhatsApp shows the number
+        var card = E("div", "acccard");
+        var av = E("div", "accav");
+        var ini = (tg ? a.replace(/^@/, "") : "#").charAt(0).toUpperCase();
+        av.appendChild(T("span", null, ini));
+        if (tg) {
+          var img = new Image(); img.alt = ""; img.referrerPolicy = "no-referrer";
+          img.onload = function () { if (img.naturalWidth > 20) { av.textContent = ""; av.appendChild(img); av.classList.add("has"); } };
+          img.src = "https://t.me/i/userpic/320/" + encodeURIComponent(a.replace(/^@/, "")) + ".jpg";
+        }
+        card.appendChild(av);
+        var info = E("div", "accinfo");
+        info.appendChild(E("small", null, tg ? bi("حساب تلكرام", "Telegram account") : bi("رقم واتساب", "WhatsApp number")));
+        info.appendChild(T("code", null, accLabel()));
+        var lk = E("a", "open", bi("افتح الحساب للتأكد ↗", "Open the account to check ↗"));
         lk.href = accUrl(); lk.target = "_blank"; lk.rel = "noopener";
-        shown.appendChild(lk);
-        box.appendChild(shown);
+        info.appendChild(lk);
+        card.appendChild(info);
+        box.appendChild(card);
         var cl = E("label", "chk");
         var cb = E("input"); cb.type = "checkbox"; cb.id = "okbox"; cb.checked = co.ok;
         cb.addEventListener("change", function () { co.ok = cb.checked; next.disabled = !(account() && co.ok); });
