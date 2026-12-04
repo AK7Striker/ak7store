@@ -586,6 +586,16 @@ nav .link:hover { color: var(--neon); }
   @keyframes wfabspin { to { transform: rotate(360deg); } }
   .wfab { animation: fabin .6s cubic-bezier(.2,.9,.3,1.2) 1.2s backwards; }
 }
+
+/* ===== payment methods: brand tiles ===== */
+#pay .pay { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+#pay .pay li { --c: #8b5cf6; position: relative; display: grid; justify-items: center; align-content: start; gap: 6px; padding: 22px 12px 18px; text-align: center; border-radius: 18px; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 16%, transparent), transparent 60%), rgba(6,9,20,.55); border: 1px solid rgba(255,255,255,.1); box-shadow: inset 0 3px 0 var(--c); }
+#pay .pay .pm { width: 72px; height: 72px; border-radius: 18px; margin-bottom: 8px; box-shadow: 0 0 22px color-mix(in srgb, var(--c) 45%, transparent); }
+#pay .pay b { font: 700 17px var(--font-display); color: #fff; }
+#pay .pay small { font-size: 13px; color: var(--muted); line-height: 1.5; }
+@media (hover: hover) { #pay .pay li:hover { border-color: color-mix(in srgb, var(--c) 70%, transparent); box-shadow: inset 0 3px 0 var(--c), 0 0 26px color-mix(in srgb, var(--c) 30%, transparent); transform: translateY(-3px); } }
+@media (prefers-reduced-motion: no-preference) { #pay .pay li { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; } }
+@media (max-width: 700px) { #pay .pay { grid-template-columns: 1fr 1fr; gap: 10px; } #pay .pay .pm { width: 60px; height: 60px; } #pay .pay b { font-size: 15px; } }
 </style>
 
 
@@ -727,10 +737,10 @@ nav .link:hover { color: var(--neon); }
         <p><span class="ar">اختار الطريقة اللي تناسبك وقت الطلب، وتفاصيل الدفع تطلعلك داخل السلة.</span><span class="en">Pick the method that suits you when you order; the payment details appear in the cart.</span></p>
       </div>
       <ul class="pay">
-        <li><img class="pm" loading="lazy" src="img/707f51f5d1d6.webp" alt="Super Qi" width="84" height="84"><span class="ar">سوبر كي</span><span class="en">Super Qi</span></li>
-        <li><img class="pm" loading="lazy" src="img/d1eb80359cfa.webp" alt="Zain Cash" width="84" height="84"><span class="ar">زين كاش</span><span class="en">ZainCash</span></li>
-        <li><img class="pm" loading="lazy" src="img/5b423d4fd35e.webp" alt="Asiacell" width="84" height="84"><span class="ar">آسياسيل</span><span class="en">Asiacell</span></li>
-        <li><img class="pm" loading="lazy" src="img/187944b6d313.webp" alt="PayPal" width="84" height="84"><span class="ar">بي بال</span><span class="en">PayPal</span></li>
+        <li class="pq" style="--c:#ffd400"><img class="pm" loading="lazy" src="img/707f51f5d1d6.webp" alt="Super Qi" width="84" height="84"><b><span class="ar">سوبر كي</span><span class="en">Super Qi</span></b><small><span class="ar">محفظة سوبر كي</span><span class="en">Super Qi wallet</span></small></li>
+        <li class="pz" style="--c:#8e3fb4"><img class="pm" loading="lazy" src="img/d1eb80359cfa.webp" alt="Zain Cash" width="84" height="84"><b><span class="ar">زين كاش</span><span class="en">ZainCash</span></b><small><span class="ar">محفظة زين كاش</span><span class="en">ZainCash wallet</span></small></li>
+        <li class="pa" style="--c:#e4222d"><img class="pm" loading="lazy" src="img/5b423d4fd35e.webp" alt="Asiacell" width="84" height="84"><b><span class="ar">آسياسيل</span><span class="en">Asiacell</span></b><small><span class="ar">تحويل رصيد آسياسيل</span><span class="en">Asiacell balance transfer</span></small></li>
+        <li class="pp" style="--c:#179bd7"><img class="pm" loading="lazy" src="img/187944b6d313.webp" alt="PayPal" width="84" height="84"><b><span class="ar">بي بال</span><span class="en">PayPal</span></b><small><span class="ar">للطلبات من 50$ وفوق</span><span class="en">For orders of $50 and above</span></small></li>
       </ul>
     </section>
 
