@@ -203,6 +203,8 @@ section { padding-block: 40px; }
 .card .btn[hidden] { display: none !important; }
 .ownbox p { margin: 0; font-size: 14px; color: var(--muted); }
 .price .pask { font: 700 16px var(--font-display); color: var(--accent); }
+.card.flash { animation: cardflash 1.2s ease; }
+@keyframes cardflash { 30% { box-shadow: 0 0 0 3px var(--accent), 0 0 30px color-mix(in srgb, var(--accent) 50%, transparent); } }
 .ownbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .card .btn.det { margin-top: 8px; padding: 8px 16px; font-size: 14px; }
 .dlg { position: fixed; inset: 0; z-index: 50; background: rgba(8,14,26,.62); display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
@@ -1609,7 +1611,7 @@ nav .link:hover { color: var(--neon); }
     var details = p.details || c.details;
     if (details && details.length) {
       el.className += " clickable";
-      var open = function () { openDetails(c, p, i, details, priced && !groups); };
+      var open = function () { openDetails(c, p, i, details, priced && !groups, priced && groups ? function () { el.scrollIntoView({ block: "center" }); var f = el.querySelector(".dev button"); if (f) f.focus({ preventScroll: true }); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); } : null); };
       el.querySelector(".thumb").addEventListener("click", open);
       el.querySelector("h3").addEventListener("click", open);
       var db = document.createElement("button");
@@ -1696,7 +1698,7 @@ nav .link:hover { color: var(--neon); }
   pm.addEventListener("click", function (e) { if (e.target === pm) closeDetails(); });
   pm.querySelector(".pmx").addEventListener("click", closeDetails);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !pm.hidden) closeDetails(); });
-  function openDetails(c, p, i, details, canAdd) {
+  function openDetails(c, p, i, details, canAdd, pick) {
     pmLast = document.activeElement;
     var thumbStyle = p.hue != null ? ' style="background:linear-gradient(145deg,hsl(' + p.hue + ' 55% 34%),hsl(' + ((p.hue + 40) % 360) + ' 60% 18%))"' : '';
     var priceHtml = p.price ? priceBi(p.price) : bi("السعر عند الطلب", "Price on request");
@@ -1706,9 +1708,12 @@ nav .link:hover { color: var(--neon); }
       '<ul class="feat">' + details.map(function (f) { return '<li>' + bi(f.ar, f.en) + '</li>'; }).join("") + '</ul>' +
       '<div class="price">' + priceHtml + '</div>' +
       (canAdd ? '<button type="button" class="btn primary" id="pmAdd">' + bi("أضف للسلة", "Add to cart") + '</button>'
+        : pick ? '<button type="button" class="btn primary" id="pmPick">' + bi("اطلب الآن", "Order now") + '</button>'
         : '<a class="btn primary" target="_blank" rel="noopener" href="' + waUrl("السلام عليكم، أريد: " + p.ar + " - كم السعر؟") + '">' + bi("اسأل عن السعر", "Ask for the price") + '</a>') + '</div>';
     var add = document.getElementById("pmAdd");
     if (add) add.addEventListener("click", function () { closeDetails(); addToCart(c, p, null); });
+    var pk = document.getElementById("pmPick");
+    if (pk) pk.addEventListener("click", function () { closeDetails(); pick(); });
     pm.hidden = false; document.body.classList.add("pmopen");
     pm.querySelector(".pmx").focus();
   }
