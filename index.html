@@ -701,7 +701,7 @@ footer { align-items: center; }
 
       <section id="hot">
         <div class="head">
-          <h2><span class="ar">الأكثر طلباً حالياً</span><span class="en">Popular right now</span></h2>
+          <h2><span class="ar">العروض</span><span class="en">Offers</span></h2>
           <p><span class="ar">ألعاب جديدة ومطلوبة. اضغط على اللعبة واختار النسخة والمنصة.</span><span class="en">New and in-demand games. Tap a game and choose the edition and platform.</span></p>
         </div>
         <div class="grid" id="hotGrid"></div>
@@ -1250,6 +1250,7 @@ footer { align-items: center; }
     "Bodycam": "img/3aaf12dcfcd2.webp",
     "Tomb Raider": "img/650c496abe33.webp",
     "Life is Strange Remastered Collection": "img/cdb7429d77e6.webp",
+    "Minecraft: Java & Bedrock Edition": "img/3e84ebb911b0.webp",
     // COVERS-END
   };
 
@@ -1328,6 +1329,17 @@ footer { align-items: center; }
 
   // Popular games shown on the home page (not part of any category). Add price: "00,000" to a game to make it orderable from the cart.
   var HOT = [
+    {
+      id: "minecraft", theme: "xbox", art: "pad", cover: "Minecraft: Java & Bedrock Edition", hue: 110, secAr: "النسخة", secEn: "Edition",
+      ar: "ماين كرافت", en: "Minecraft",
+      descAr: "ماين كرافت جافا وبايدروك إديشن، النسختين سوا بسعر واحد.", descEn: "Minecraft Java & Bedrock Edition, both versions together for one price.",
+      label: ["جافا + بايدروك", "Java + Bedrock"], cta: ["شوف التفاصيل", "See details"],
+      perks: [{ ar: "نسخة جافا", en: "Java Edition" }, { ar: "نسخة بايدروك", en: "Bedrock Edition" }, { ar: "النسختين بسعر واحد", en: "Both for one price" }],
+      products: [{
+        ar: "ماين كرافت جافا وبايدروك", en: "Minecraft: Java & Bedrock Edition", tag: ["جافا + بايدروك", "Java + Bedrock"], hue: 110, price: "25,000",
+        perks: [{ ar: "نسخة جافا", en: "Java Edition" }, { ar: "نسخة بايدروك", en: "Bedrock Edition" }]
+      }]
+    },
     {
       id: "fh6", theme: "race", art: "pad", cover: "Forza Horizon 6 Deluxe Edition", hue: 330, secAr: "النسخة", secEn: "Edition",
       ar: "فورزا هورايزن 6", en: "Forza Horizon 6",
