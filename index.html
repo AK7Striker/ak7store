@@ -644,6 +644,32 @@ footer { align-items: center; }
 .ch .copy { position: static; flex: none; margin-inline-end: 14px; width: 38px; height: 38px; }
 @media (hover: hover) { .channels li.ch:hover { transform: translateY(-2px); } }
 @media (max-width: 600px) { .channels { grid-template-columns: 1fr; gap: 10px; } .chmain { padding: 12px 14px; } .chic { width: 42px; height: 42px; } .ch code { font-size: 16px; } }
+
+/* phones: two cards per row, compact cards */
+@media (max-width: 600px) {
+  #prodGrid, #hotGrid, #catGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  #prodGrid .card, #hotGrid .card, #catGrid .card { border-radius: 14px; }
+  #prodGrid .card .body, #hotGrid .card .body, #catGrid .card .body { padding: 10px; gap: 4px; }
+  #prodGrid .card h3, #hotGrid .card h3, #catGrid .card h3 { font-size: 14px; line-height: 1.35; }
+  #hotGrid .card h3 .en, #catGrid .card h3 .en { font-size: 12px; }
+  #hotGrid .card .meta, #catGrid .card .meta { display: none; }
+  #hotGrid .card .subname, #catGrid .card .subname { font-size: 12px; }
+  #hotGrid .card .price, #catGrid .card .price { font-size: 13px; }
+  #prodGrid .feat { font-size: 12px; gap: 2px; }
+  #prodGrid .feat li::before { margin-inline-end: 4px; }
+  #prodGrid .devlbl { font-size: 12px; }
+  #prodGrid .devrow { gap: 5px; }
+  #prodGrid .devrow button { font-size: 12px; padding: 5px 9px; }
+  #prodGrid .price .pn, #hotGrid .price .pn { font-size: 18px; }
+  #prodGrid .price .pc { font-size: 11px; }
+  .card .btn, .card .btn.det { padding: 8px 6px; font-size: 13px; margin-top: 4px; border-radius: 9px; }
+  .card .tag { font-size: 10px; padding: 2px 7px; }
+  .thumb { font-size: 30px; }
+  .thumb .gname { font-size: 14px; }
+  .ownbox p { font-size: 12px; }
+  .ownbtns { gap: 5px; }
+  #catGrid .card .body > b, #catGrid .card .count { font-size: 12px; }
+}
 </style>
 
 
