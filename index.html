@@ -613,6 +613,16 @@ nav .link:hover { color: var(--neon); }
 .pggo { color: var(--c); font-size: 20px; filter: brightness(1.3); }
 .pgrow:hover { border-color: color-mix(in srgb, var(--c) 70%, transparent); }
 .pgrow:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* payment methods, compact, inside the footer */
+.payfoot { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.payfoot b { font: 600 13px var(--font-display); color: var(--muted); }
+.payfoot ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.payfoot li { --c: #8b5cf6; display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px 4px 5px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); background: color-mix(in srgb, var(--c) 10%, transparent); font: 600 12px var(--font-display); color: var(--fg); }
+:root[dir="rtl"] .payfoot li, #app[dir="rtl"] .payfoot li { padding: 4px 5px 4px 11px; }
+.payfoot .pm { width: 26px; height: 26px; border-radius: 8px; object-fit: contain; display: block; background: #fff; }
+footer { align-items: center; }
+@media (max-width: 600px) { footer { flex-direction: column; align-items: stretch; gap: 14px; } .payfoot { justify-content: center; } .payfoot ul { justify-content: center; } footer .copy { text-align: center; } }
 </style>
 
 
@@ -761,21 +771,13 @@ nav .link:hover { color: var(--neon); }
       <ul class="channels" id="channels"></ul>
     </div>
 
-    <section id="pay" class="paylast">
-      <div class="head">
-        <h2><span class="ar">طرق الدفع</span><span class="en">Payment methods</span></h2>
-        <p><span class="ar">اختار الطريقة اللي تناسبك وقت الطلب، وتفاصيل الدفع تطلعلك داخل السلة.</span><span class="en">Pick the method that suits you when you order; the payment details appear in the cart.</span></p>
-      </div>
-      <ul class="pay">
-        <li class="pq" style="--c:#ffd400"><img class="pm" loading="lazy" src="img/707f51f5d1d6.webp" alt="Super Qi" width="84" height="84"><b><span class="ar">سوبر كي</span><span class="en">Super Qi</span></b><small><span class="ar">محفظة سوبر كي</span><span class="en">Super Qi wallet</span></small></li>
-        <li class="pz" style="--c:#8e3fb4"><img class="pm" loading="lazy" src="img/d1eb80359cfa.webp" alt="Zain Cash" width="84" height="84"><b><span class="ar">زين كاش</span><span class="en">ZainCash</span></b><small><span class="ar">محفظة زين كاش</span><span class="en">ZainCash wallet</span></small></li>
-        <li class="pa" style="--c:#e4222d"><img class="pm" loading="lazy" src="img/5b423d4fd35e.webp" alt="Asiacell" width="84" height="84"><b><span class="ar">آسياسيل</span><span class="en">Asiacell</span></b><small><span class="ar">تحويل رصيد آسياسيل</span><span class="en">Asiacell balance transfer</span></small></li>
-        <li class="pp" style="--c:#179bd7"><img class="pm" loading="lazy" src="img/187944b6d313.webp" alt="PayPal" width="84" height="84"><b><span class="ar">بي بال</span><span class="en">PayPal</span></b><small><span class="ar">للطلبات من 50$ وفوق</span><span class="en">For orders of $50 and above</span></small></li>
-      </ul>
-    </section>
 
     <footer>
-      <span>© AK Store</span>
+      <div class="payfoot" id="pay">
+        <b><span class="ar">طرق الدفع</span><span class="en">Payment</span></b>
+        <ul><li style="--c:#ffd400" title="Super Qi"><img class="pm" loading="lazy" src="img/707f51f5d1d6.webp" alt="Super Qi" width="30" height="30"><span><span class="ar">سوبر كي</span><span class="en">Super Qi</span></span></li><li style="--c:#8e3fb4" title="Zain Cash"><img class="pm" loading="lazy" src="img/d1eb80359cfa.webp" alt="Zain Cash" width="30" height="30"><span><span class="ar">زين كاش</span><span class="en">ZainCash</span></span></li><li style="--c:#e4222d" title="Asiacell"><img class="pm" loading="lazy" src="img/5b423d4fd35e.webp" alt="Asiacell" width="30" height="30"><span><span class="ar">آسياسيل</span><span class="en">Asiacell</span></span></li><li style="--c:#179bd7" title="PayPal"><img class="pm" loading="lazy" src="img/187944b6d313.webp" alt="PayPal" width="30" height="30"><span><span class="ar">بي بال</span><span class="en">PayPal</span></span></li></ul>
+      </div>
+      <span class="copy">© AK Store</span>
     </footer>
   </main>
   <div id="sheet" class="sheet" hidden>
