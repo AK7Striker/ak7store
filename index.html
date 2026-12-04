@@ -837,20 +837,16 @@ nav .link:hover { color: var(--neon); }
             { ar: "أوفيس 2021", en: "Office 2021", tag: ["مع التفعيل", "Activation included"], days: "2021", unit: ["Office", "Office"], price: "20,000" },
             { ar: "أوفيس 2024", en: "Office 2024", tag: ["مع التفعيل", "Activation included"], days: "2024", unit: ["Office", "Office"], price: "25,000" }
           ]
-        },
-        {
-          id: "windows", art: "app", img: "win11", secAr: "النسخ", secEn: "Versions",
-          ar: "ويندوز", en: "Windows",
-          descAr: "كودات تفعيل ويندوز 11 و 10. اختار النسخة اللي عندك.",
-          descEn: "Windows 11 and 10 activation codes. Choose the version you have.",
-          perks: [{ ar: "كود تفعيل ويندوز", en: "Windows activation code" }],
-          products: [
-            { ar: "كود تفعيل ويندوز 11", en: "Windows 11 activation code", tag: ["كود تفعيل", "Activation code"], days: "11", unit: ["Windows", "Windows"], price: "10,000" },
-            { ar: "كود تفعيل ويندوز 10", en: "Windows 10 activation code", tag: ["كود تفعيل", "Activation code"], days: "10", unit: ["Windows", "Windows"], price: "10,000" }
-          ]
         }
+
       ],
       products: [
+        { ar: "تفعيل ويندوز 11 / 10", en: "Windows 11/10 activation", tag: ["تفعيل", "Activation"], hue: 210,
+        groups: [
+          { opt: ["النسخة", "a version"], options: [{ ar: "ويندوز 11", en: "Windows 11", price: "10,000" }, { ar: "ويندوز 10", en: "Windows 10", price: "10,000" }] },
+          { opt: ["النوع", "a type"], options: [{ ar: "Home", en: "Home" }, { ar: "Pro", en: "Pro" }] }
+        ],
+        perks: [{ ar: "ويندوز 11 أو 10", en: "Windows 11 or 10" }, { ar: "Home أو Pro", en: "Home or Pro" }] },
         { ar: "كاب كات شهر", en: "CapCut 1 month", tag: ["اشتراك", "Subscription"], days: "1", unit: ["شهر", "month"], price: "10,000", perks: [{ ar: "اشتراك كاب كات", en: "CapCut subscription" }] },
         { ar: "كانفا سنوي", en: "Canva yearly", tag: ["اشتراك", "Subscription"], days: "1", unit: ["سنة", "year"], price: "10,000", perks: [{ ar: "اشتراك كانفا سنة كاملة", en: "Canva subscription for a full year" }] }
       ]
@@ -1155,12 +1151,11 @@ nav .link:hover { color: var(--neon); }
       }]
     }
   ];
-  var IMGS = { ent: "img/8455d0d67730.webp", steam: "img/2a0016b0f08c.webp", win11: "img/a1fdb711b3a3.webp", office: "img/c887c63aad5b.webp", netflix: "img/fa12ca170081.webp", prime: "img/04a54c4b8eb4.webp", shahid: "img/e5ddc0ef959f.webp", osn: "img/f1b1b09b4735.webp", tod: "img/b582d286852b.webp", max: "img/645ca936096f.webp", gp: "img/c94fe837e8fd.webp" };
+  var IMGS = { ent: "img/8455d0d67730.webp", steam: "img/2a0016b0f08c.webp", win11: "img/416257acac6e.webp", office: "img/c887c63aad5b.webp", netflix: "img/fa12ca170081.webp", prime: "img/04a54c4b8eb4.webp", shahid: "img/e5ddc0ef959f.webp", osn: "img/f1b1b09b4735.webp", tod: "img/b582d286852b.webp", max: "img/645ca936096f.webp", gp: "img/c94fe837e8fd.webp" };
   CATEGORIES.forEach(function (c) { (c.items || []).forEach(function (it) {
     if (it.img && it.id !== "office" && it.id !== "windows" && IMGS[it.img]) (it.products || []).forEach(function (p) { if (!COVERS[p.en]) COVERS[p.en] = IMGS[it.img]; });
   }); });
-  COVERS["Windows 11 activation code"] = IMGS.win11;
-  COVERS["Windows 10 activation code"] = "img/4a3859d6a72c.webp";
+  COVERS["Windows 11/10 activation"] = IMGS.win11;
   COVERS["CapCut 1 month"] = "img/8392583d0703.webp";
   COVERS["Canva yearly"] = "img/d9275cd58e5d.webp";
   COVERS["Steam Offline Bundle"] = "img/b71beacfbbc9.webp";
