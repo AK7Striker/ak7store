@@ -480,6 +480,8 @@ nav .link:hover { color: var(--neon); }
 :root[data-cat="ops"] { --bg: #090b07; --neon: #c7d35a; --neon2: #6f7f2e; --accent: #d9a441; --accent2: #b07a1c; --accent-fg: #130d02; }
 :root[data-cat="race"] { --bg: #10070d; --neon: #ff4f9a; --neon2: #ff7a2f; --accent: #ff4f9a; --accent2: #ff7a2f; --accent-fg: #1a0310; }
 :root[data-cat="race"] .fx::before { background-image: repeating-linear-gradient(-12deg, color-mix(in srgb, var(--neon) 10%, transparent) 0 2px, transparent 2px 38px); background-size: auto; }
+:root[data-cat="ps"] { --bg: #040a1a; --neon: #3d8bff; --neon2: #0050d1; --accent: #3d8bff; --accent2: #0070d1; --accent-fg: #ffffff; }
+:root[data-cat="ps"] .fx::before { background-image: radial-gradient(color-mix(in srgb, var(--neon) 30%, transparent) 1.6px, transparent 2.2px); background-size: 30px 30px; }
 :root[data-cat="pitch"] { --bg: #04100c; --neon: #35e6a0; --neon2: #1e6bff; --accent: #35e6a0; --accent2: #14b87a; --accent-fg: #03140d; }
 /* background motif per theme (default = grid) */
 :root[data-cat="xbox"] .fx::before { background-image: repeating-radial-gradient(circle at 50% 26%, color-mix(in srgb, var(--neon) 16%, transparent) 0 2px, transparent 2px 48px); background-size: auto; }
@@ -1052,6 +1054,24 @@ footer { align-items: center; }
       ]
     },
     {
+      id: "psplus", theme: "ps", art: "pad", hue: 220, cover: "PlayStation Plus Extra", secAr: "الاشتراكات", secEn: "Plans",
+      ar: "بلي ستيشن بلس", en: "PlayStation Plus", cntAr: "اشتراكات", cntEn: "plans",
+      descAr: "اشتراكات بلي ستيشن بلس ريجن أوكراني: Essential و Extra و Deluxe. اختار الباقة والمدة.",
+      descEn: "PlayStation Plus subscriptions, Ukraine region: Essential, Extra and Deluxe. Pick the tier and duration.",
+      perks: [{ ar: "ريجن أوكراني", en: "Ukraine region" }, { ar: "شهر، 3 أشهر أو 12 شهر", en: "1, 3 or 12 months" }, { ar: "Essential و Extra و Deluxe", en: "Essential, Extra and Deluxe" }],
+      products: [
+        { ar: "بلي ستيشن بلس إسنشل", en: "PlayStation Plus Essential", tag: ["ريجن أوكراني", "Ukraine region"], hue: 220,
+          groups: [{ opt: ["المدة", "a duration"], options: [{ ar: "شهر", en: "1 month", price: "16,000" }, { ar: "3 أشهر", en: "3 months", price: "29,000" }, { ar: "12 شهر", en: "12 months", price: "65,000" }] }],
+          perks: [{ ar: "أونلاين وية الأصدقاء", en: "Online multiplayer" }, { ar: "ألعاب شهرية مجانية", en: "Monthly games" }] },
+        { ar: "بلي ستيشن بلس إكسترا", en: "PlayStation Plus Extra", tag: ["ريجن أوكراني", "Ukraine region"], hue: 235,
+          groups: [{ opt: ["المدة", "a duration"], options: [{ ar: "شهر", en: "1 month", price: "20,000" }, { ar: "3 أشهر", en: "3 months", price: "43,000" }, { ar: "12 شهر", en: "12 months", price: "95,000" }] }],
+          perks: [{ ar: "كل مزايا Essential", en: "Everything in Essential" }, { ar: "مكتبة مئات الألعاب", en: "Catalog of hundreds of games" }] },
+        { ar: "بلي ستيشن بلس ديلوكس", en: "PlayStation Plus Deluxe", tag: ["ريجن أوكراني", "Ukraine region"], hue: 45,
+          groups: [{ opt: ["المدة", "a duration"], options: [{ ar: "شهر", en: "1 month", price: "22,000" }, { ar: "3 أشهر", en: "3 months", price: "48,000" }, { ar: "12 شهر", en: "12 months", price: "115,000" }] }],
+          perks: [{ ar: "كل مزايا Extra", en: "Everything in Extra" }, { ar: "ألعاب كلاسيكية وتجارب ألعاب", en: "Classic games and game trials" }] }
+      ]
+    },
+    {
       id: "software", theme: "software", art: "app", img: "sw", secAr: "البرامج", secEn: "Programs",
       ar: "السوفت وير (البرامج)", en: "Software",
       descAr: "برامج مع التفعيل. اختار البرنامج اللي تريده.",
@@ -1279,6 +1299,9 @@ footer { align-items: center; }
     "Tomb Raider": "img/650c496abe33.webp",
     "Life is Strange Remastered Collection": "img/cdb7429d77e6.webp",
     "Minecraft: Java & Bedrock Edition": "img/3e84ebb911b0.webp",
+    "PlayStation Plus Essential": "img/8361a6c38e24.webp",
+    "PlayStation Plus Extra": "img/fa9ceb468f49.webp",
+    "PlayStation Plus Deluxe": "img/d5760157ec64.webp",
     // COVERS-END
   };
 
