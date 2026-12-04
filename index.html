@@ -1625,6 +1625,8 @@ nav .link:hover { color: var(--neon); }
           var mine = b.getAttribute("data-k") === "mine";
           Array.prototype.forEach.call(own.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
           ownBox.hidden = !mine; act.hidden = mine;
+          var detB = el.querySelector(".body > .btn.det");
+          if (detB) { if (mine) ownBox.parentNode.insertBefore(detB, ownBox.nextSibling); else act.parentNode.insertBefore(detB, act); }
           priceBox.innerHTML = mine ? '<span class="pask">' + bi("السعر يتحدد بعد المراسلة", "Price set after you message us") + '</span>' : priceHtml0;
         });
       });
