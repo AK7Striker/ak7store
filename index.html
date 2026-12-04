@@ -1916,7 +1916,7 @@ nav .link:hover { color: var(--neon); }
     document.getElementById("catPerks").innerHTML = perks.map(function (f) { return '<li>' + bi(f.ar, f.en) + '</li>'; }).join("");
     document.getElementById("secTitle").innerHTML = bi(c.secAr || "الباقات", c.secEn || "Plans");
     document.getElementById("secNote").innerHTML = c.items
-      ? bi(c.itemNoteAr || "اضغط على البرنامج حتى تشوف نسخه، أو اطلب مباشرة من البطاقة.", c.itemNoteEn || "Tap a program to see its versions, or order straight from the card.")
+      ? bi(c.itemNoteAr || "اضغط على الآيتم حتى تعرف تفاصيله وتكدر تطلبه.", c.itemNoteEn || "Tap an item to see its details and order it.")
       : "";
     var grid = document.getElementById("prodGrid");
     grid.innerHTML = "";
