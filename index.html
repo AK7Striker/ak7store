@@ -930,7 +930,7 @@ nav .link:hover { color: var(--neon); }
       ]
     },
     {
-      id: "steam", theme: "steam", secAr: "الألعاب", secEn: "Games", orderWA: true, search: true, banner: "steam",
+      id: "steam", theme: "steam", img: "steam", secAr: "الألعاب", secEn: "Games", orderWA: true, search: true, banner: "steam",
       ar: "ستيم أوفلاين", en: "Steam Offline", cntAr: "لعبة", cntEn: "games",
       descAr: "ألعاب قصة مشهورة تنلعب أوفلاين. السعر نفسه لكل لعبة.",
       descEn: "Popular story-driven games you can play offline. Same price for every game.",
@@ -965,7 +965,7 @@ nav .link:hover { color: var(--neon); }
       ]
     },
     {
-      id: "steamonline", theme: "battle", secAr: "الألعاب", secEn: "Games", orderWA: true, search: true,
+      id: "steamonline", theme: "battle", img: "so", secAr: "الألعاب", secEn: "Games", orderWA: true, search: true,
       ar: "حسابات ستيم أونلاين", en: "Steam Online Accounts", cntAr: "لعبة", cntEn: "games", hue: 205,
       descAr: "حسابات ستيم للألعاب الأونلاين المشهورة. دوس على اللعبة تشوف تفاصيل الحساب.",
       descEn: "Steam accounts for the most popular online games. Tap a game to see the account details.",
@@ -1151,7 +1151,7 @@ nav .link:hover { color: var(--neon); }
       }]
     }
   ];
-  var IMGS = { sw: "img/00b536dc1af2.webp", ent: "img/8455d0d67730.webp", steam: "img/2a0016b0f08c.webp", win11: "img/416257acac6e.webp", office: "img/c887c63aad5b.webp", netflix: "img/fa12ca170081.webp", prime: "img/04a54c4b8eb4.webp", shahid: "img/e5ddc0ef959f.webp", osn: "img/f1b1b09b4735.webp", tod: "img/b582d286852b.webp", max: "img/645ca936096f.webp", gp: "img/c94fe837e8fd.webp" };
+  var IMGS = { so: "img/f656c419353f.webp", sw: "img/00b536dc1af2.webp", ent: "img/8455d0d67730.webp", steam: "img/2a0016b0f08c.webp", win11: "img/416257acac6e.webp", office: "img/c887c63aad5b.webp", netflix: "img/fa12ca170081.webp", prime: "img/04a54c4b8eb4.webp", shahid: "img/e5ddc0ef959f.webp", osn: "img/f1b1b09b4735.webp", tod: "img/b582d286852b.webp", max: "img/645ca936096f.webp", gp: "img/c94fe837e8fd.webp" };
   CATEGORIES.forEach(function (c) { (c.items || []).forEach(function (it) {
     if (it.img && it.id !== "office" && it.id !== "windows" && IMGS[it.img]) (it.products || []).forEach(function (p) { if (!COVERS[p.en]) COVERS[p.en] = IMGS[it.img]; });
   }); });
