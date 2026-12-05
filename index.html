@@ -703,6 +703,18 @@ footer { align-items: center; }
 }
 .toast { bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important; }
 body.pmopen .cartfab, .sheet:not([hidden]) ~ .cartfab { display: none; }
+
+/* contact channels as compact chips in the footer, next to payment methods */
+footer { flex-wrap: wrap; row-gap: 12px; }
+#contact.ctfoot .channels { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; grid-template-columns: none; }
+#contact.ctfoot li.ch { display: inline-flex; align-items: center; padding: 0; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); background: color-mix(in srgb, var(--c) 10%, transparent) !important; box-shadow: none !important; transform: none !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+#contact.ctfoot .chmain { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px 4px 5px; }
+#app[dir="rtl"] #contact.ctfoot .chmain { padding: 4px 5px 4px 11px; }
+#contact.ctfoot .chic { width: 26px; height: 26px; margin: 0; border-radius: 8px; box-shadow: none; }
+#contact.ctfoot .chic svg { width: 15px; height: 15px; }
+#contact.ctfoot .clabel { font: 600 12px var(--font-display); opacity: 1; color: var(--fg); }
+#contact.ctfoot code, #contact.ctfoot .chgo, #contact.ctfoot .copy { display: none; }
+@media (max-width: 600px) { #contact.ctfoot, #contact.ctfoot .channels { justify-content: center; } }
 </style>
 
 
@@ -843,17 +855,13 @@ body.pmopen .cartfab, .sheet:not([hidden]) ~ .cartfab { display: none; }
     </section>
 
 
-    <div class="contact" id="contact">
-      <div>
-        <span class="ctag"><span class="ar">تواصل</span><span class="en">Contact</span></span>
-        <h2><span class="ar">عندك سؤال؟ تواصل وياي</span><span class="en">Have a question? Get in touch</span></h2>
-        <p><span class="ar">نرد بسرعة. اختار الطريقة اللي تناسبك.</span><span class="en">We reply fast. Choose whichever way suits you.</span></p>
-      </div>
-      <ul class="channels" id="channels"></ul>
-    </div>
 
 
     <footer>
+      <div class="payfoot ctfoot" id="contact">
+        <b><span class="ar">تواصل</span><span class="en">Contact</span></b>
+        <ul class="channels" id="channels"></ul>
+      </div>
       <div class="payfoot" id="pay">
         <b><span class="ar">طرق الدفع</span><span class="en">Payment</span></b>
         <ul><li style="--c:#ffd400" title="Super Qi"><img class="pm" loading="lazy" src="img/707f51f5d1d6.webp" alt="Super Qi" width="30" height="30"><span><span class="ar">سوبر كي</span><span class="en">Super Qi</span></span></li><li style="--c:#8e3fb4" title="Zain Cash"><img class="pm" loading="lazy" src="img/d1eb80359cfa.webp" alt="Zain Cash" width="30" height="30"><span><span class="ar">زين كاش</span><span class="en">ZainCash</span></span></li><li style="--c:#e4222d" title="Asiacell"><img class="pm" loading="lazy" src="img/5b423d4fd35e.webp" alt="Asiacell" width="30" height="30"><span><span class="ar">آسياسيل</span><span class="en">Asiacell</span></span></li><li style="--c:#179bd7" title="PayPal"><img class="pm" loading="lazy" src="img/187944b6d313.webp" alt="PayPal" width="30" height="30"><span><span class="ar">بي بال</span><span class="en">PayPal</span></span></li></ul>
