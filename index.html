@@ -715,6 +715,15 @@ footer { flex-wrap: wrap; row-gap: 12px; }
 #contact.ctfoot .clabel { font: 600 12px var(--font-display); opacity: 1; color: var(--fg); }
 #contact.ctfoot code, #contact.ctfoot .chgo, #contact.ctfoot .copy { display: none; }
 @media (max-width: 600px) { #contact.ctfoot, #contact.ctfoot .channels { justify-content: center; } }
+
+/* footer: centered, one consistent type for titles and chips */
+footer { flex-direction: column !important; align-items: center !important; justify-content: center !important; text-align: center; gap: 16px !important; }
+footer .payfoot { flex-direction: column; justify-content: center; align-items: center; gap: 10px; width: 100%; }
+footer .payfoot > b { font: 700 14px "Readex Pro", "IBM Plex Sans Arabic", system-ui, sans-serif; color: var(--muted); letter-spacing: 0; }
+footer .payfoot ul, #contact.ctfoot .channels { justify-content: center; gap: 8px; }
+footer .payfoot li, #contact.ctfoot .clabel { font: 600 13px "Readex Pro", "IBM Plex Sans Arabic", system-ui, sans-serif !important; letter-spacing: 0; }
+footer .payfoot li, #contact.ctfoot li.ch { height: 36px; }
+footer .copy { font: 500 13px "Readex Pro", system-ui, sans-serif; color: var(--muted); text-align: center; }
 </style>
 
 
