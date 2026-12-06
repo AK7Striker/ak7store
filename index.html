@@ -769,6 +769,7 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
   .wrap { max-width: 1760px; padding-inline: clamp(8px, 2.2vw, 48px); }
   .grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px; }
   .cat-intro { grid-template-columns: minmax(0, 1fr) minmax(320px, 460px); gap: 40px; }
+  #catGrid { grid-template-columns: repeat(3, 1fr); }
 }
 @media (min-width: 1500px) {
   .grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
@@ -1004,7 +1005,7 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
   var UP = [W, { ar: "يشتغل على الحاسبة والاكس بوكس", en: "Works on PC and Xbox" }, { ar: "حساب خاص بيك", en: "Your own private account" }, { ar: "تفعيل سريع", en: "Fast activation" }];
   var CATEGORIES = [
     {
-      id: "steam", theme: "steam", trailer: "eaW0tYpxyp0", img: "steam", details: [{ ar: "فقط أوفلاين", en: "Offline only" }, { ar: "ضمان طول المدة", en: "Warranty for the whole period" }], secAr: "الألعاب", secEn: "Games", orderWA: true, search: true, banner: "steam",
+      id: "steam", theme: "steam", trailer: "eaW0tYpxyp0", img: "steamcat", details: [{ ar: "فقط أوفلاين", en: "Offline only" }, { ar: "ضمان طول المدة", en: "Warranty for the whole period" }], secAr: "الألعاب", secEn: "Games", orderWA: true, search: true, banner: "steam",
       ar: "ستيم أوفلاين", en: "Steam Offline", cntAr: "لعبة", cntEn: "games",
       descAr: "أكثر من 100 لعبة قصة مشهورة ومدفوعة تنلعب أوفلاين. السعر نفسه لكل لعبة.",
       descEn: "100+ popular paid story games you can play offline. Same price for every game.",
@@ -1117,7 +1118,7 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
       ]
     },
     {
-      id: "steamonline", theme: "battle", trailer: ["wFGEMfyAQtI", "UDnUD73gRXk"], img: "so", ownAccount: true, secAr: "الألعاب", secEn: "Games", orderWA: true, search: true,
+      id: "steamonline", theme: "battle", trailer: ["wFGEMfyAQtI", "UDnUD73gRXk"], img: "socat", ownAccount: true, secAr: "الألعاب", secEn: "Games", orderWA: true, search: true,
       ar: "حسابات ستيم أونلاين", en: "Steam Online Accounts", cntAr: "لعبة", cntEn: "games", hue: 205,
       descAr: "حسابات ستيم للألعاب الأونلاين المشهورة. دوس على اللعبة تشوف تفاصيل الحساب.",
       descEn: "Steam accounts for the most popular online games. Tap a game to see the account details.",
@@ -1186,7 +1187,7 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
       ]
     },
     {
-      id: "software", theme: "software", trailer: "Uh9643c2P6k", art: "app", img: "sw", secAr: "البرامج", secEn: "Programs",
+      id: "software", theme: "software", trailer: "Uh9643c2P6k", art: "app", img: "swcat", secAr: "البرامج", secEn: "Programs",
       ar: "السوفت وير (البرامج)", en: "Software",
       descAr: "برامج مع التفعيل. اختار البرنامج اللي تريده.",
       descEn: "Software with activation included. Choose the program you need.",
@@ -1219,7 +1220,7 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
       ]
     },
     {
-      id: "entertainment", theme: "cinema", trailer: "qlMSibxFgZ8", art: "tv", img: "ent", secAr: "المنصات", secEn: "Platforms",
+      id: "entertainment", theme: "cinema", trailer: "qlMSibxFgZ8", art: "tv", img: "entcat", secAr: "المنصات", secEn: "Platforms",
       ar: "الترفيه", en: "Entertainment",
       descAr: "اشتراكات منصات المشاهدة. اختار المنصة واطلب.",
       descEn: "Streaming platform subscriptions. Pick a platform and order.",
@@ -1565,7 +1566,11 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
       }]
     }
   ];
-  var IMGS = { gpcat: "img/e916d9fb63aa.webp", streg: "img/4dcf3763e1d5.webp", stnew: "img/ef16504ff87f.webp", so: "img/f656c419353f.webp", sw: "img/00b536dc1af2.webp", ent: "img/8455d0d67730.webp", steam: "img/2a0016b0f08c.webp", win11: "img/416257acac6e.webp", office: "img/c887c63aad5b.webp", netflix: "img/fa12ca170081.webp", prime: "img/04a54c4b8eb4.webp", shahid: "img/e5ddc0ef959f.webp", osn: "img/f1b1b09b4735.webp", tod: "img/b582d286852b.webp", max: "img/645ca936096f.webp", gp: "img/948dc1adb3a4.webp" };
+  var IMGS = { gpcat: "img/e916d9fb63aa.webp",
+    steamcat: "img/54a6db5614ad.webp",
+    socat: "img/659c1de92f44.webp",
+    swcat: "img/e764ec255f01.webp",
+    entcat: "img/ff301c9766cb.webp", streg: "img/4dcf3763e1d5.webp", stnew: "img/ef16504ff87f.webp", so: "img/f656c419353f.webp", sw: "img/00b536dc1af2.webp", ent: "img/8455d0d67730.webp", steam: "img/2a0016b0f08c.webp", win11: "img/416257acac6e.webp", office: "img/c887c63aad5b.webp", netflix: "img/fa12ca170081.webp", prime: "img/04a54c4b8eb4.webp", shahid: "img/e5ddc0ef959f.webp", osn: "img/f1b1b09b4735.webp", tod: "img/b582d286852b.webp", max: "img/645ca936096f.webp", gp: "img/948dc1adb3a4.webp" };
   CATEGORIES.forEach(function (c) { (c.items || []).forEach(function (it) {
     if (it.img && it.id !== "office" && it.id !== "windows" && IMGS[it.img]) (it.products || []).forEach(function (p) { if (!COVERS[p.en]) COVERS[p.en] = IMGS[it.img]; });
   }); });
