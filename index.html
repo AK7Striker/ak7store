@@ -991,7 +991,7 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
   var UP = [W, { ar: "يشتغل على الحاسبة والاكس بوكس", en: "Works on PC and Xbox" }, { ar: "حساب خاص بيك", en: "Your own private account" }, { ar: "تفعيل سريع", en: "Fast activation" }];
   var CATEGORIES = [
     {
-      id: "steam", theme: "steam", trailer: "kGi9MJhNs6o", img: "steam", details: [{ ar: "فقط أوفلاين", en: "Offline only" }, { ar: "ضمان طول المدة", en: "Warranty for the whole period" }], secAr: "الألعاب", secEn: "Games", orderWA: true, search: true, banner: "steam",
+      id: "steam", theme: "steam", trailer: "eaW0tYpxyp0", img: "steam", details: [{ ar: "فقط أوفلاين", en: "Offline only" }, { ar: "ضمان طول المدة", en: "Warranty for the whole period" }], secAr: "الألعاب", secEn: "Games", orderWA: true, search: true, banner: "steam",
       ar: "ستيم أوفلاين", en: "Steam Offline", cntAr: "لعبة", cntEn: "games",
       descAr: "100 لعبة قصة مشهورة ومدفوعة تنلعب أوفلاين. السعر نفسه لكل لعبة.",
       descEn: "100 popular paid story games you can play offline. Same price for every game.",
@@ -2545,6 +2545,12 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
         playerVars: { autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, disablekb: 1, fs: 0, cc_load_policy: 0 },
         events: {
           onReady: function (e) { var f = e.target.getIframe(); f.setAttribute("tabindex", "-1"); f.setAttribute("title", ""); e.target.mute(); e.target.playVideo(); },
+          onError: function () { // video blocked or removed: skip it, or keep the poster frame
+            clearTimeout(box._rv); box.classList.remove("on");
+            list.splice(idx, 1);
+            if (list.length) { idx = idx % list.length; box.style.backgroundImage = 'url("https://i.ytimg.com/vi/' + list[idx] + '/maxresdefault.jpg")'; ytPlayer.loadVideoById(list[idx]); }
+            else { clearInterval(ytTimer); box.style.backgroundImage = ""; }
+          },
           onStateChange: function (e) {
             if (e.data === 1) { // playing: reveal after YouTube's start overlay fades
               // phones show YouTube's pause button for a few seconds after play starts: keep the poster frame until it fades
