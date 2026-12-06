@@ -1560,12 +1560,17 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
     try { localStorage.setItem(ORDERS_KEY, JSON.stringify(a.slice(-20))); } catch (e) {}
     reviewGate(); wheelRefresh();
   }
-  // ===== Lucky wheel: one spin per order completed on this device =====
-  // w = chance weight (the slices look equal; the odds follow these weights). Change them freely.
+  // ===== Lucky wheel: one spin per order, only after the owner approves that order in Supabase =====
+  // The prize is picked by the do_spin function in Supabase (odds live there), not in the page.
+  var SB = { url: "https://rgsnwsurvbasvvdjsdyq.supabase.co", key: "sb_publishable_EcrnJ0lhe0pgLr2Ph8wRVw_h-v4GqCy" };
+  function sbRpc(fn, args) {
+    return fetch(SB.url + "/rest/v1/rpc/" + fn, { method: "POST", headers: { apikey: SB.key, "Content-Type": "application/json" }, body: JSON.stringify(args) })
+      .then(function (r) { if (!r.ok) throw r; return r.json(); });
+  }
   var WHEEL = [
     { t: "pct", v: 10, ar: "خصم 10%", en: "10% off", c: "#8b5cf6", fg: "#ffffff", w: 25 },
     { t: "none", ar: "حظ أوفر", en: "Try again", c: "#141a38", fg: "#c9d2ff", w: 20 },
-    { t: "pct", v: 20, ar: "خصم 20%", en: "20% off", c: "#22e0ff", fg: "#04121c", w: 10 },
+    { t: "v25", v: 25000, ar: "قسيمة 25 ألف", en: "25,000 voucher", c: "#22e0ff", fg: "#04121c", w: 5 },
     { t: "none", ar: "حظ أوفر", en: "Try again", c: "#1d1440", fg: "#c9d2ff", w: 20 },
     { t: "gp", ar: "كيم باس 12 يوم", en: "Game Pass 12 days", c: "#9bf00b", fg: "#06140a", w: 5 },
     { t: "none", ar: "حظ أوفر", en: "Try again", c: "#141a38", fg: "#c9d2ff", w: 20 }
@@ -1573,7 +1578,7 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
   var SPINS_KEY = "ak_spins", COUPON_KEY = "ak_coupon", wheelRefresh = function () {};
   function lsGet(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  function coupon() { var c = lsGet(COUPON_KEY, null); return c && typeof c.pct === "number" && !c.used ? c : null; }
+  function coupon() { var c = lsGet(COUPON_KEY, null); return c && (typeof c.pct === "number" || typeof c.amt === "number") && !c.used ? c : null; }
   (function () {
     var svg = document.getElementById("wheelSvg"), btn = document.getElementById("spinBtn"), hub = document.getElementById("wheelHub");
     var state = document.getElementById("wheelState"), prizeBox = document.getElementById("wheelPrize");
@@ -1595,12 +1600,24 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
     });
     var rim = document.createElementNS(NS, "circle"); rim.setAttribute("r", "152"); rim.setAttribute("fill", "none"); rim.setAttribute("class", "wrim"); svg.appendChild(rim);
     for (var k = 0; k < n * 2; k++) { var d = document.createElementNS(NS, "circle"); var p = pt(-90 + k * step / 2, 152).split(" "); d.setAttribute("cx", p[0]); d.setAttribute("cy", p[1]); d.setAttribute("r", "3.2"); d.setAttribute("class", "wdot"); svg.appendChild(d); }
-    function pending() { var spun = lsGet(SPINS_KEY, {}); return myOrders().filter(function (o) { return !(o in spun); }); }
+    // order id -> "wait" (not approved yet), "ready" (approved, not spun) or the prize key; filled from Supabase
+    var status = {}, loaded = false, offline = false;
+    function pending() { return myOrders().filter(function (o) { return status[o] === "ready"; }); }
+    function waiting() { return myOrders().filter(function (o) { return !status[o] || status[o] === "wait"; }); }
+    function loadStatus() {
+      var list = myOrders();
+      if (!list.length) { loaded = true; wheelRefresh(); return; }
+      Promise.all(list.map(function (o) { return sbRpc("check_spin", { oid: o }).then(function (s) { status[o] = typeof s === "string" ? s : "wait"; }); }))
+        .then(function () { loaded = true; offline = false; wheelRefresh(); })
+        .catch(function () { loaded = true; offline = true; wheelRefresh(); });
+    }
+    var KEYMAP = { pct10: "pct", v25k: "v25", gp12: "gp", lose: "none" };
     function showPrize(s, order) {
       prizeBox.innerHTML = "";
       if (!s) return;
       var box = E("div", "wwin " + s.t);
       if (s.t === "none") box.innerHTML = '<b>' + bi("حظ أوفر!", "Better luck next time!") + '</b><span>' + bi("كل طلب جديد يعطيك لفّة ثانية.", "Every new order gives you another spin.") + '</span>';
+      else if (s.t === "v25") box.innerHTML = '<b>' + bi("ربحت قسيمة 25,000 د.ع!", "You won a 25,000 IQD voucher!") + '</b><span>' + bi("تنخصم تلقائياً من طلبك الجاي من السلة.", "It is taken off your next order in the cart automatically.") + '</span>';
       else if (s.t === "pct") box.innerHTML = '<b>' + bi("ربحت خصم " + s.v + "%!", "You won " + s.v + "% off!") + '</b><span>' + bi("ينحسب تلقائياً على طلبك الجاي من السلة.", "It is applied automatically to your next order in the cart.") + '</span>';
       else {
         box.innerHTML = '<b>' + bi("ربحت كيم باس 12 يوم!", "You won Game Pass 12 days!") + '</b><span>' + bi("راسلني حتى تستلم جائزتك.", "Message me to claim your prize.") + '</span>';
@@ -1612,22 +1629,33 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
     }
     wheelRefresh = function () {
       if (busy) return;
-      var p = pending(), has = myOrders().length > 0, c = coupon();
+      var p = pending(), has = myOrders().length > 0, c = coupon(), w = waiting();
       btn.disabled = !p.length; hub.disabled = !p.length;
-      document.getElementById("wheel").classList.toggle("locked", !has);
-      if (!has) state.innerHTML = '<b>' + bi("العجلة للزبائن اللي اشتروا", "The wheel is for customers who bought") + '</b><span>' + bi("كمّل طلب من الموقع وتنفتحلك لفّة.", "Complete an order on the site to unlock a spin.") + '</span>';
+      document.getElementById("wheel").classList.toggle("locked", !p.length);
+      if (has && !loaded) state.innerHTML = '<b>' + bi("لحظة…", "One moment…") + '</b>';
+      else if (has && offline) state.innerHTML = '<b>' + bi("ما كدرنا نتأكد من طلبك هسه", "We could not check your order right now") + '</b><span>' + bi("جرب بعد شوي.", "Please try again later.") + '</span>';
+      else if (has && !p.length && w.length) state.innerHTML = '<b>' + bi("طلبك قيد المراجعة", "Your order is being reviewed") + '</b><span>' + bi("العجلة تنفتح بعد ما نتأكد من وصل الدفع. رقم طلبك: " + w[w.length - 1], "The wheel unlocks once we confirm your payment receipt. Your order: " + w[w.length - 1]) + '</span>';
+      else if (!has) state.innerHTML = '<b>' + bi("العجلة للزبائن اللي اشتروا", "The wheel is for customers who bought") + '</b><span>' + bi("كمّل طلب من الموقع وتنفتحلك لفّة.", "Complete an order on the site to unlock a spin.") + '</span>';
       else if (p.length) state.innerHTML = '<b>' + bi("عندك " + (p.length === 1 ? "لفّة وحدة" : p.length + " لفّات"), "You have " + p.length + " spin" + (p.length > 1 ? "s" : "")) + '</b><span>' + bi("دوس لف العجلة وجرب حظك.", "Tap spin and try your luck.") + '</span>';
       else state.innerHTML = '<b>' + bi("استخدمت لفّتك", "You used your spin") + '</b><span>' + bi("كل طلب جديد يعطيك لفّة جديدة.", "Every new order gives you a new spin.") + '</span>';
-      if (c) { var cb = E("div", "wcoupon", bi("عندك كوبون خصم " + c.pct + "% جاهز للطلب الجاي", "You have a " + c.pct + "% coupon ready for your next order")); state.appendChild(cb); }
+      if (c) { var cb = E("div", "wcoupon", c.amt ? bi("عندك قسيمة " + money(c.amt) + " د.ع جاهزة للطلب الجاي", "You have a " + money(c.amt) + " IQD voucher ready for your next order") : bi("عندك كوبون خصم " + c.pct + "% جاهز للطلب الجاي", "You have a " + c.pct + "% coupon ready for your next order")); state.appendChild(cb); }
     };
     function spin() {
       var p = pending(); if (busy || !p.length) return;
-      var order = p[0], tot = WHEEL.reduce(function (a, s) { return a + s.w; }, 0), r = Math.random() * tot, idx = 0;
-      for (var i = 0; i < n; i++) { r -= WHEEL[i].w; if (r < 0) { idx = i; break; } }
-      var s = WHEEL[idx];
-      var spun = lsGet(SPINS_KEY, {}); spun[order] = idx; lsSet(SPINS_KEY, spun);
-      if (s.t === "pct") { var c = coupon(); if (!c || c.pct < s.v) lsSet(COUPON_KEY, { pct: s.v, from: order, used: false }); }
+      var order = p[0];
       busy = true; btn.disabled = true; hub.disabled = true; prizeBox.innerHTML = "";
+      sbRpc("do_spin", { oid: order }).then(function (key) {
+        var tt = KEYMAP[key];
+        if (!tt) { busy = false; status[order] = "wait"; wheelRefresh(); toast(bi("هذا الطلب ما انوافق عليه بعد", "This order is not approved yet")); return; }
+        status[order] = key;
+        var idxs = []; WHEEL.forEach(function (x, i) { if (x.t === tt) idxs.push(i); });
+        var idx = idxs[Math.floor(Math.random() * idxs.length)], s = WHEEL[idx];
+        if (s.t === "pct") { var c = coupon(); if (!c) lsSet(COUPON_KEY, { pct: s.v, from: order, used: false }); }
+        if (s.t === "v25") lsSet(COUPON_KEY, { amt: s.v, from: order, used: false });
+        animate(idx, s, order);
+      }).catch(function () { busy = false; wheelRefresh(); toast(bi("صار خطأ، جرب مرة ثانية", "Something went wrong, try again")); });
+    }
+    function animate(idx, s, order) {
       var target = 360 - (idx * step + step / 2), jitter = (Math.random() - .5) * step * .6;
       var cur = ((rot % 360) + 360) % 360;
       rot += (360 - cur) + 360 * 6 + target + jitter;
@@ -1637,6 +1665,7 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
       setTimeout(function () { busy = false; showPrize(s, order); wheelRefresh(); if (s.t !== "none") toast(bi("مبروك! 🎉", "Congrats! 🎉")); }, reduce ? 50 : 5300);
     }
     btn.addEventListener("click", spin); hub.addEventListener("click", spin);
+    loadStatus();
     (function () {
       var pd = document.getElementById("pagesDlg"), pb = document.getElementById("pagesBtn");
       function o() { pd.hidden = false; document.body.classList.add("pmopen"); document.getElementById("pagesClose").focus(); }
@@ -1648,7 +1677,7 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
     })();
     // floating circle opens the wheel in a popup
     var dlg = document.getElementById("wheelDlg"), fab = document.getElementById("wheelFab"), badge = document.getElementById("wheelBadge");
-    function openW() { dlg.hidden = false; document.body.classList.add("pmopen"); document.getElementById("wheelClose").focus(); }
+    function openW() { loadStatus(); dlg.hidden = false; document.body.classList.add("pmopen"); document.getElementById("wheelClose").focus(); }
     function closeW() { if (busy) return; dlg.hidden = true; document.body.classList.remove("pmopen"); fab.focus(); }
     fab.addEventListener("click", openW);
     document.getElementById("wheelClose").addEventListener("click", closeW);
@@ -1930,17 +1959,19 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
   function couponInfo() {
     if (!cart.length) return { pct: 0, discount: 0 };
     var c = coupon(), pc = promoCode && PROMO_CODES[promoCode] ? PROMO_CODES[promoCode] : 0;
-    var useCode = pc && (!c || pc >= c.pct);
-    if (!useCode && !c) return { pct: 0, discount: 0 };
-    var pct = useCode ? pc : c.pct;
     var base = cartSubtotal() - offerInfo().discount;
-    return { pct: pct, code: useCode ? promoCode : "", from: useCode ? "" : c.from, discount: Math.min(base, Math.round(base * pct / 100 / 250) * 250) };
+    function byPct(x) { return Math.min(base, Math.round(base * x / 100 / 250) * 250); }
+    var codeD = pc ? byPct(pc) : 0;
+    var wheelD = c ? (c.amt ? Math.min(base, c.amt) : byPct(c.pct)) : 0;
+    if (!codeD && !wheelD) return { pct: 0, discount: 0 };
+    if (codeD >= wheelD) return { pct: pc, code: promoCode, from: "", discount: codeD };
+    return { pct: c.pct || 0, amt: c.amt || 0, code: "", from: c.from, discount: wheelD };
   }
   function cartTotal() { return cartSubtotal() - offerInfo().discount - couponInfo().discount; }
   function couponRow() {
     var ci = couponInfo(); if (!ci.discount) return null;
     var r = E("div", "offrow coup");
-    r.innerHTML = '<span>' + (ci.code ? bi("كود الخصم " + ci.code + ": خصم " + ci.pct + "%", "Code " + ci.code + ": " + ci.pct + "% off") : bi("كوبون عجلة الحظ: خصم " + ci.pct + "%", "Lucky wheel coupon: " + ci.pct + "% off")) + '</span>';
+    r.innerHTML = '<span>' + (ci.code ? bi("كود الخصم " + ci.code + ": خصم " + ci.pct + "%", "Code " + ci.code + ": " + ci.pct + "% off") : (ci.amt ? bi("قسيمة عجلة الحظ " + money(ci.amt) + " د.ع", "Lucky wheel voucher " + money(ci.amt) + " IQD") : bi("كوبون عجلة الحظ: خصم " + ci.pct + "%", "Lucky wheel coupon: " + ci.pct + "% off"))) + '</span>';
     r.appendChild(T("b", null, "-" + money(ci.discount) + " "));
     return r;
   }
@@ -2018,7 +2049,7 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
     var of = offerInfo();
     if (of.discount) lines.push("", "عرض ستيم أوفلاين: " + gamesAr(of.free) + " مجاناً (-" + money(of.discount) + " د.ع)");
     var ci = couponInfo();
-    if (ci.discount) lines.push(ci.code ? "كود الخصم " + ci.code + ": خصم " + ci.pct + "% (-" + money(ci.discount) + " د.ع)" : "كوبون عجلة الحظ: خصم " + ci.pct + "% من الطلب " + ci.from + " (-" + money(ci.discount) + " د.ع)");
+    if (ci.discount) lines.push(ci.code ? "كود الخصم " + ci.code + ": خصم " + ci.pct + "% (-" + money(ci.discount) + " د.ع)" : (ci.amt ? "قسيمة عجلة الحظ " + money(ci.amt) + " د.ع" : "كوبون عجلة الحظ: خصم " + ci.pct + "%") + " من الطلب " + ci.from + " (-" + money(ci.discount) + " د.ع)");
     lines.push("", "الإجمالي: " + money(cartTotal()) + " د.ع",
       "حساب الزبون: " + (co.mode === "tg" ? "تلكرام " : "واتساب ") + accLabel(),
       "طريقة الدفع: " + (m ? m.ar : ""));
