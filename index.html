@@ -1192,7 +1192,7 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
       ]
     },
     {
-      id: "entertainment", theme: "cinema", art: "tv", img: "ent", secAr: "المنصات", secEn: "Platforms",
+      id: "entertainment", theme: "cinema", trailer: "qlMSibxFgZ8", art: "tv", img: "ent", secAr: "المنصات", secEn: "Platforms",
       ar: "الترفيه", en: "Entertainment",
       descAr: "اشتراكات منصات المشاهدة. اختار المنصة واطلب.",
       descEn: "Streaming platform subscriptions. Pick a platform and order.",
@@ -2548,7 +2548,7 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
     var scBg = document.getElementById("scBg"), cv = f && f.node.cover && COVERS[f.node.cover];
     scBg.style.backgroundImage = cv ? 'url("' + cv + '")' : "none";
     // official trailer as a muted looping background (works on the real site; the Claude preview blocks embeds)
-    var yt = document.getElementById("scYt"), tid = f && f.node.trailer;
+    var yt = document.getElementById("scYt"), tid = f && (f.node.trailer || (f.parent && f.parent.trailer));
     var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (tid && /^[A-Za-z0-9_-]{11}$/.test(tid) && !calm && !/claude/.test(location.hostname) && location.protocol === "https:") {
       if (yt.getAttribute("data-id") !== tid) { ytStop(); yt.setAttribute("data-id", tid); ytStart(yt, tid); }
