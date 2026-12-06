@@ -732,13 +732,20 @@ footer .payfoot ul, #contact.ctfoot .channels { display: grid !important; grid-t
 footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center; }
 #contact.ctfoot .chmain { width: 100%; justify-content: center; }
 @media (max-width: 600px) { footer .payfoot ul, #contact.ctfoot .channels { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 360px; margin-inline: auto; } }
+
+/* official trailer background */
+.sc-yt { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.sc-yt[hidden] { display: none; }
+.sc-yt iframe { position: absolute; top: 50%; left: 50%; width: max(100vw, 177.78vh); height: max(100vh, 56.25vw); transform: translate(-50%, -50%) scale(1.15); border: 0; opacity: .5; pointer-events: none; }
+.sc-yt::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 55%, transparent), color-mix(in srgb, var(--bg) 80%, transparent) 60%, var(--bg)); }
+.has-trailer .scene .sc-art { opacity: .25; }
 </style>
 
 
 </head>
 <body>
 <div id="app" dir="rtl">
-  <div class="fx" aria-hidden="true"><i></i><i></i><i></i><div class="scene"><div class="sc-bg" id="scBg"></div><div class="sc-art"></div></div></div>
+  <div class="fx" aria-hidden="true"><i></i><i></i><i></i><div class="scene"><div class="sc-bg" id="scBg"></div><div class="sc-art"></div></div><div class="sc-yt" id="scYt"></div></div>
   <header class="bar">
     <div class="wrap">
       <a class="brand" href="#"><img src="img/df0e31a3f77d.webp" alt="AK Store" width="48" height="48"><span>AK <b>Store</b></span></a>
@@ -2455,6 +2462,16 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
     if (th) root.setAttribute("data-cat", th); else root.removeAttribute("data-cat");
     var scBg = document.getElementById("scBg"), cv = f && f.node.cover && COVERS[f.node.cover];
     scBg.style.backgroundImage = cv ? 'url("' + cv + '")' : "none";
+    // official trailer as a muted looping background (works on the real site; the Claude preview blocks embeds)
+    var yt = document.getElementById("scYt"), tid = f && f.node.trailer;
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (tid && /^[A-Za-z0-9_-]{11}$/.test(tid) && !calm && !/claude/.test(location.hostname) && location.protocol === "https:") {
+      if (yt.getAttribute("data-id") !== tid) {
+        yt.setAttribute("data-id", tid);
+        yt.innerHTML = '<iframe tabindex="-1" title="" allow="autoplay; encrypted-media" src="https://www.youtube-nocookie.com/embed/' + tid + '?autoplay=1&mute=1&loop=1&playlist=' + tid + '&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1"></iframe>';
+      }
+      yt.hidden = false; root.classList.add("has-trailer");
+    } else { yt.hidden = true; yt.innerHTML = ""; yt.removeAttribute("data-id"); root.classList.remove("has-trailer"); }
     root.style.scrollBehavior = "auto";
     window.scrollTo(0, 0);
     root.style.scrollBehavior = "";
