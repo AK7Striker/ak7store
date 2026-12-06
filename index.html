@@ -47,8 +47,9 @@
 }
 :root[data-theme="light"], :root[data-theme="dark"] { color-scheme: dark; }
 * { box-sizing: border-box; }
+html { background: var(--bg) !important; }
 body {
-  background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.7;
+  background: transparent; color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.7;
   padding-block: 0;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
@@ -736,8 +737,8 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
 /* official trailer background */
 .sc-yt { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .sc-yt[hidden] { display: none; }
-.sc-yt iframe { position: absolute; top: 50%; left: 50%; width: max(100vw, 177.78vh); height: max(100vh, 56.25vw); transform: translate(-50%, -50%) scale(1.15); border: 0; opacity: .5; pointer-events: none; }
-.sc-yt::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 55%, transparent), color-mix(in srgb, var(--bg) 80%, transparent) 60%, var(--bg)); }
+.sc-yt iframe { position: absolute; top: 50%; left: 50%; width: max(100vw, 177.78vh); height: max(100vh, 56.25vw); transform: translate(-50%, -50%) scale(1.15); border: 0; opacity: .9; pointer-events: none; }
+.sc-yt::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 30%, transparent), color-mix(in srgb, var(--bg) 45%, transparent) 55%, color-mix(in srgb, var(--bg) 75%, transparent)); }
 .has-trailer .scene .sc-art { opacity: .25; }
 </style>
 
