@@ -991,7 +991,7 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
   var UP = [W, { ar: "يشتغل على الحاسبة والاكس بوكس", en: "Works on PC and Xbox" }, { ar: "حساب خاص بيك", en: "Your own private account" }, { ar: "تفعيل سريع", en: "Fast activation" }];
   var CATEGORIES = [
     {
-      id: "steam", theme: "steam", img: "steam", details: [{ ar: "فقط أوفلاين", en: "Offline only" }, { ar: "ضمان طول المدة", en: "Warranty for the whole period" }], secAr: "الألعاب", secEn: "Games", orderWA: true, search: true, banner: "steam",
+      id: "steam", theme: "steam", trailer: "kGi9MJhNs6o", img: "steam", details: [{ ar: "فقط أوفلاين", en: "Offline only" }, { ar: "ضمان طول المدة", en: "Warranty for the whole period" }], secAr: "الألعاب", secEn: "Games", orderWA: true, search: true, banner: "steam",
       ar: "ستيم أوفلاين", en: "Steam Offline", cntAr: "لعبة", cntEn: "games",
       descAr: "100 لعبة قصة مشهورة ومدفوعة تنلعب أوفلاين. السعر نفسه لكل لعبة.",
       descEn: "100 popular paid story games you can play offline. Same price for every game.",
@@ -1102,7 +1102,7 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
       ]
     },
     {
-      id: "steamonline", theme: "battle", img: "so", ownAccount: true, secAr: "الألعاب", secEn: "Games", orderWA: true, search: true,
+      id: "steamonline", theme: "battle", trailer: ["wFGEMfyAQtI", "UDnUD73gRXk"], img: "so", ownAccount: true, secAr: "الألعاب", secEn: "Games", orderWA: true, search: true,
       ar: "حسابات ستيم أونلاين", en: "Steam Online Accounts", cntAr: "لعبة", cntEn: "games", hue: 205,
       descAr: "حسابات ستيم للألعاب الأونلاين المشهورة. دوس على اللعبة تشوف تفاصيل الحساب.",
       descEn: "Steam accounts for the most popular online games. Tap a game to see the account details.",
@@ -1124,7 +1124,8 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
         { ar: "جي تي أي 5 أونلاين", en: "GTA V Online", tag: ["أونلاين", "Online"], hue: 140, price: "22,000", perks: [] },
         { ar: "كول أوف ديوتي مودرن 4", en: "Call of Duty: Modern Warfare 4", tag: ["أونلاين", "Online"], hue: 0, price: "75,000", perks: [] },
         { ar: "سكواد", en: "Squad", tag: ["أونلاين", "Online"], hue: 30, price: "15,000", perks: [] },
-        { ar: "بودي كام", en: "Bodycam", tag: ["أونلاين", "Online"], hue: 200, price: "19,000", perks: [] }
+        { ar: "بودي كام", en: "Bodycam", tag: ["أونلاين", "Online"], hue: 200, price: "19,000", perks: [] },
+        { ar: "وار دوغز", en: "Wardogs", tag: ["جديد", "New"], hue: 35, price: "30,000", perks: [] }
       ]
     },
     {
@@ -1407,6 +1408,7 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
     "PC Game Pass 3 months renewal": "img/9852de2e5218.webp",
     "PC Game Pass 4 months new account": "img/7db2df8bf142.webp",
     "Game Pass shared account, 2 months": "img/e1b0384c5570.webp",
+    "Wardogs": "img/4fed0eeb9be7.webp"
     // COVERS-END
   };
 
@@ -2527,13 +2529,19 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
     if (ytPlayer) { try { ytPlayer.destroy(); } catch (e) {} ytPlayer = null; }
     var y = document.getElementById("scYt"); if (y) { y.classList.remove("on"); y.style.backgroundImage = ""; }
   }
-  function ytStart(box, id) {
+  function ytStart(box, key, list) {
+    var idx = 0;
     box.innerHTML = '<div id="ytHost"></div>';
-    box.style.backgroundImage = 'url("https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg")';
+    box.style.backgroundImage = 'url("https://i.ytimg.com/vi/' + list[0] + '/maxresdefault.jpg")';
+    // move to the next clip (or back to the start of the only one) just before the end, so YouTube's end screen never shows
+    function nextClip() {
+      if (list.length > 1) { idx = (idx + 1) % list.length; box.classList.remove("on"); ytPlayer.loadVideoById(list[idx]); }
+      else ytPlayer.seekTo(0, true);
+    }
     ytLoadApi(function () {
-      if (box.getAttribute("data-id") !== id) return;
+      if (box.getAttribute("data-id") !== key) return;
       ytPlayer = new YT.Player("ytHost", {
-        videoId: id, host: "https://www.youtube-nocookie.com",
+        videoId: list[0], host: "https://www.youtube-nocookie.com",
         playerVars: { autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, disablekb: 1, fs: 0, cc_load_policy: 0 },
         events: {
           onReady: function (e) { var f = e.target.getIframe(); f.setAttribute("tabindex", "-1"); f.setAttribute("title", ""); e.target.mute(); e.target.playVideo(); },
@@ -2545,9 +2553,9 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
               box._rv = setTimeout(function () { if (ytPlayer && ytPlayer.getPlayerState && ytPlayer.getPlayerState() === 1) box.classList.add("on"); }, touch ? 3500 : 350);
               clearInterval(ytTimer);
               ytTimer = setInterval(function () { // loop just before the end so the end screen never shows
-                try { var d = ytPlayer.getDuration(), c = ytPlayer.getCurrentTime(); if (d && c > d - 1.2) ytPlayer.seekTo(0, true); } catch (er) {}
+                try { var d = ytPlayer.getDuration(), c = ytPlayer.getCurrentTime(); if (d && c > d - 1.2) nextClip(); } catch (er) {}
               }, 400);
-            } else if (e.data === 0) { box.classList.remove("on"); e.target.seekTo(0, true); e.target.playVideo(); }
+            } else if (e.data === 0) { box.classList.remove("on"); nextClip(); }
             else if (e.data === 2 || e.data === 5 || e.data === -1 || e.data === 3) { clearTimeout(box._rv); box.classList.remove("on"); }
           }
         }
@@ -2566,7 +2574,7 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
     // preload trailer poster frames
     setTimeout(function () {
       var ids = [];
-      HOT.concat(CATEGORIES).forEach(function (n) { if (n.trailer) ids.push(n.trailer); (n.items || []).forEach(function (m) { if (m.trailer) ids.push(m.trailer); }); });
+      HOT.concat(CATEGORIES).forEach(function (n) { [].concat(n.trailer || []).forEach(function (x) { ids.push(x); }); (n.items || []).forEach(function (m) { [].concat(m.trailer || []).forEach(function (x) { ids.push(x); }); }); });
       ids.forEach(function (i) { var im = new Image(); im.src = "https://i.ytimg.com/vi/" + i + "/maxresdefault.jpg"; });
     }, 1500);
   })();
@@ -2591,8 +2599,10 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
     // official trailer as a muted looping background (works on the real site; the Claude preview blocks embeds)
     var yt = document.getElementById("scYt"), tid = f && (f.node.trailer || (f.parent && f.parent.trailer));
     var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (tid && /^[A-Za-z0-9_-]{11}$/.test(tid) && !calm && !/claude/.test(location.hostname) && location.protocol === "https:") {
-      if (yt.getAttribute("data-id") !== tid) { ytStop(); yt.setAttribute("data-id", tid); ytStart(yt, tid); }
+    var tlist = (Array.isArray(tid) ? tid : tid ? [tid] : []).filter(function (x) { return /^[A-Za-z0-9_-]{11}$/.test(x); });
+    tid = tlist.join(",");
+    if (tlist.length && !calm && !/claude/.test(location.hostname) && location.protocol === "https:") {
+      if (yt.getAttribute("data-id") !== tid) { ytStop(); yt.setAttribute("data-id", tid); ytStart(yt, tid, tlist); }
       yt.hidden = false; root.classList.add("has-trailer");
     } else { ytStop(); yt.hidden = true; yt.innerHTML = ""; yt.removeAttribute("data-id"); root.classList.remove("has-trailer"); }
     root.style.scrollBehavior = "auto";
