@@ -758,6 +758,11 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
 .seolinks { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; font-size: 12px; line-height: 1.8; }
 .seolinks a { color: var(--muted, rgba(255,255,255,.55)); text-decoration: none; }
 .seolinks a:hover { color: var(--fg); text-decoration: underline; }
+
+/* review box as a popup after an order */
+.revpop { max-width: 460px; }
+.revpop .revform { margin: 0; border: 0; box-shadow: none; background: transparent; padding: 26px 20px 20px; }
+.revpop .revform h3 { padding-inline-end: 40px; }
 </style>
 
 
@@ -922,6 +927,12 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
     </aside>
   </div>
   <div id="toast" class="toast" role="status" hidden></div>
+  <div class="dlg" id="revDlg" hidden>
+    <div class="pmbox revpop" role="dialog" aria-modal="true" aria-label="Review">
+      <button type="button" class="pmx" id="revDlgClose" aria-label="close">×</button>
+      <div id="revDlgBody"></div>
+    </div>
+  </div>
   <div class="dlg" id="wheelDlg" hidden>
     <div class="pmbox wheelmodal" id="wheel" role="dialog" aria-modal="true" aria-labelledby="wheelTitle">
       <button type="button" class="pmx" id="wheelClose" aria-label="close">×</button>
@@ -1784,6 +1795,33 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
         .catch(function () { post.disabled = false; toast(bi("ما انرسل، جرب مرة ثانية", "Not sent, please try again")); });
     });
   })();
+  // after an order is sent, the review box pops up on its own (once per order)
+  var revPopup = (function () {
+    var dlg = document.getElementById("revDlg"), body = document.getElementById("revDlgBody"), form = document.getElementById("revForm");
+    var home = document.createComment("revForm"), KEY = "ak_rev_asked", waiting = "";
+    form.parentNode.insertBefore(home, form);
+    function asked() { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; } }
+    function close() {
+      dlg.hidden = true;
+      if (form.parentNode === body) home.parentNode.insertBefore(form, home.nextSibling);
+    }
+    function open(id) {
+      if (!id || form.hidden) return;
+      var a = asked(); if (a.indexOf(id) !== -1) return;
+      a.push(id); try { localStorage.setItem(KEY, JSON.stringify(a.slice(-20))); } catch (e) {}
+      body.appendChild(form); dlg.hidden = false;
+      setTimeout(function () { var n = document.getElementById("revName"); if (n) try { n.focus({ preventScroll: true }); } catch (e) {} }, 350);
+    }
+    document.getElementById("revDlgClose").addEventListener("click", close);
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !dlg.hidden) close(); });
+    form.addEventListener("submit", function () { setTimeout(function () { if (form.parentNode === body) { var t0 = document.getElementById("revText"); if (t0 && !t0.value) close(); } }, 1800); });
+    // when the customer comes back from WhatsApp after sending the order, ask for their opinion
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden && waiting) { var id = waiting; waiting = ""; setTimeout(function () { open(id); }, 500); }
+    });
+    return { open: open, afterSend: function (id) { waiting = id; } };
+  })();
   var catGrid = document.getElementById("catGrid");
   CATEGORIES.forEach(function (c, i) { catGrid.appendChild(catCard(c, i)); });
   var hotGrid = document.getElementById("hotGrid");
@@ -2398,6 +2436,7 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
     send.addEventListener("click", function () {
       var c = coupon(), cinf = couponInfo(); if (c && cinf.discount && !cinf.code) { c.used = true; c.usedOn = co.orderId; lsSet(COUPON_KEY, c); }
       rememberOrder(co.orderId);
+      revPopup.afterSend(co.orderId);
     });
     var cp = navBtn(bi("نسخ نص الطلب", "Copy order text"), "ghost", function () {
       var old = cp.innerHTML;
@@ -2406,11 +2445,13 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
     });
     var fin = navBtn(bi("تم الإرسال، فرّغ السلة", "Sent, clear the cart"), "ghost", function () {
       rememberOrder(co.orderId);
+      var doneId = co.orderId;
       cart = []; saveCart();
       if (co.fileUrl) { try { URL.revokeObjectURL(co.fileUrl); } catch (e) {} }
       co = { step: 0, mode: co.mode, tg: co.tg, ph: co.ph, ok: false, pay: "", ref: "", file: null, fileUrl: "", orderId: "" };
       closeSheet();
       toast(bi("شكراً، نكمل وياك على الرسائل", "Thank you, we continue with you in messages"));
+      setTimeout(function () { revPopup.open(doneId); }, 450);
     });
     var col = E("div", "btncol");
     col.appendChild(send); col.appendChild(cp); col.appendChild(fin);
