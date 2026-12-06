@@ -742,6 +742,14 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
 .sc-yt.on iframe { opacity: .9; }
 .sc-yt::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 30%, transparent), color-mix(in srgb, var(--bg) 45%, transparent) 55%, color-mix(in srgb, var(--bg) 75%, transparent)); }
 .has-trailer .scene .sc-art { opacity: .25; }
+
+/* offer tiles: one consistent frame, cover art cropped past its own baked-in borders */
+.offer { isolation: isolate; background: #0b1020 !important; border: 1px solid rgba(255,255,255,.14) !important; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+.offer .obg { position: absolute; inset: 0; z-index: -2; transform: scale(1.14); transform-origin: 50% 40%; }
+.offer::before { z-index: -1; background: linear-gradient(to top, rgba(0,0,0,.85), rgba(0,0,0,.25) 55%, rgba(0,0,0,0) 80%); }
+.offer::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), inset 0 1px 0 rgba(255,255,255,.12); pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) { .offer .obg { transition: transform .5s cubic-bezier(.2,.7,.2,1); } }
+@media (hover: hover) { .offer:hover .obg { transform: scale(1.2); } }
 </style>
 
 
@@ -1540,7 +1548,7 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
     { id: "mw4", cover: "Call of Duty: Modern Warfare 4", pos: 50, hue: 8, tag: ["جديد", "New"], ar: "مودرن وورفير 4", en: "Modern Warfare 4", sub: ["PC واكس بوكس", "PC and Xbox"] },
     { id: "gamepass", img: "gp", pos: 0, hue: 125, ar: "كيم باس الالتمت", en: "Game Pass Ultimate", sub: ["اشتراكات بضمان", "Subscriptions with warranty"] },
     { id: "steam", img: "steam", pos: 8, tag: ["عرض", "Offer"], ar: "ستيم أوفلاين", en: "Steam Offline", sub: ["ألعاب أوفلاين وبكج بـ15,000", "Offline games and a 15,000 bundle"] },
-    { id: "fifa27", cover: "EA SPORTS FC 27", pos: 50, hue: 135, tag: ["جديد", "New"], ar: "فيفا 27", en: "EA SPORTS FC 27", sub: ["PC واكس بوكس", "PC and Xbox"] },
+    { id: "fifa27", cover: "EA SPORTS FC 27", pos: 0, hue: 135, tag: ["جديد", "New"], ar: "فيفا 27", en: "EA SPORTS FC 27", sub: ["PC واكس بوكس", "PC and Xbox"] },
     { id: "steamonline", img: "streg", pos: 0, tag: ["خدمة", "Service"], ar: "تغيير ريجن ستيم", en: "Steam region change", sub: ["صيني أو أوكراني بـ8,000", "China or Ukraine, 8,000"] },
     { id: "steamonline", img: "stnew", pos: 50, ar: "حساب ستيم جديد", en: "New Steam account", sub: ["حساب فارغ بـ5,000", "Empty account, 5,000"] },
     { id: "max", img: "max", pos: 20, hue: 275, tag: ["مجاني", "Free"], ar: "ماكس تيفي", en: "Max TV", sub: ["جرّب 12 ساعة مجاناً", "Try 12 hours free"] }
@@ -1551,11 +1559,14 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
     a.className = "offer";
     a.href = "#" + o.id;
     var src = o.img ? IMGS[o.img] : (o.cover && COVERS[o.cover]);
-    a.style.background = src
-      ? "url(" + src + ") 50% " + (o.pos != null ? o.pos : o.img ? 24 : 18) + "% / cover"
+    var bg = src
+      ? "url(" + src + ") 50% " + (o.pos != null ? o.pos : o.img ? 24 : 18) + "% / cover no-repeat"
       : "linear-gradient(145deg,hsl(" + o.hue + " 55% 38%),hsl(" + ((o.hue + 40) % 360) + " 60% 18%))";
-    a.innerHTML = (o.tag ? '<span class="pill">' + bi(o.tag[0], o.tag[1]) + '</span>' : '') +
+    // image sits on its own layer, zoomed a little so frames baked into the cover art are cropped off
+    a.innerHTML = '<i class="obg" aria-hidden="true"></i>' + (o.tag ? '<span class="pill">' + bi(o.tag[0], o.tag[1]) + '</span>' : '') +
       '<b>' + bi(o.ar, o.en) + '</b><small>' + bi(o.sub[0], o.sub[1]) + '</small>';
+    a.firstChild.style.background = bg;
+    a.firstChild.style.transformOrigin = "50% " + (o.pos != null ? o.pos : 40) + "%";
     offersBox.appendChild(a);
   });
   // Reviews: customers write one field (their opinion). With REV_API filled in (Supabase project URL + public anon key)
