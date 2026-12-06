@@ -777,6 +777,11 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
   .offers { grid-template-columns: repeat(4, 1fr); }
   .offer { aspect-ratio: 1 / 1; }
 }
+
+/* views / orders line on product cards */
+.istat { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12.5px; color: var(--muted); min-height: 0; }
+.istat:empty { display: none; }
+.istat span { white-space: nowrap; }
 </style>
 
 
@@ -1631,6 +1636,46 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
     return fetch(SB.url + "/rest/v1/rpc/" + fn, { method: "POST", headers: { apikey: SB.key, "Content-Type": "application/json" }, body: JSON.stringify(args) })
       .then(function (r) { if (!r.ok) throw r; return r.json(); });
   }
+  // ===== Views and orders per item (Supabase: stats.sql) =====
+  var STATS = {}, statSeen = {}, statQueue = [], statIO = null;
+  try { statSeen = JSON.parse(sessionStorage.getItem("ak_seen") || "{}") || {}; } catch (e) {}
+  function statKey(c, p) { return String((c && c.id) || "x") + "/" + String(p.en || p.ar || "").slice(0, 120); }
+  function kfmt(n) { return n >= 1000000 ? (n / 1000000).toFixed(1).replace(/\.0$/, "") + "M" : n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "K" : String(n); }
+  function statHtml(k) {
+    var s = STATS[k]; if (!s || !(s[0] > 0)) return "";
+    return '<span>👁 ' + kfmt(s[0]) + ' ' + bi("مشاهدة", "views") + '</span>' +
+      (s[1] > 0 ? '<span>🛒 ' + kfmt(s[1]) + ' ' + bi("طلب", "orders") + '</span>' : '');
+  }
+  function statPaint() { document.querySelectorAll(".istat[data-k]").forEach(function (e) { e.innerHTML = statHtml(e.getAttribute("data-k")); }); }
+  function statFlush(final) {
+    if (!statQueue.length) return;
+    var ks = statQueue.splice(0, 80);
+    try { fetch(SB.url + "/rest/v1/rpc/add_views", { method: "POST", keepalive: !!final, headers: { apikey: SB.key, "Content-Type": "application/json" }, body: JSON.stringify({ ks: ks }) }).catch(function () {}); } catch (e) {}
+    try { sessionStorage.setItem("ak_seen", JSON.stringify(statSeen)); } catch (e) {}
+  }
+  function statWatch(el) {
+    if (!("IntersectionObserver" in window)) return;
+    if (!statIO) statIO = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var s = en.target.querySelector(".istat"), k = s && s.getAttribute("data-k");
+        statIO.unobserve(en.target);
+        if (!k || statSeen[k]) return;
+        statSeen[k] = 1; statQueue.push(k);
+        var v = STATS[k] || (STATS[k] = [0, 0]); v[0]++; s.innerHTML = statHtml(k);
+      });
+    }, { threshold: 0.5 });
+    statIO.observe(el);
+  }
+  setInterval(function () { statFlush(false); }, 4000);
+  document.addEventListener("visibilitychange", function () { if (document.hidden) statFlush(true); });
+  function statBuys(items) {
+    var ks = []; items.forEach(function (it) { var k = String(it.cat || "x") + "/" + String(it.en || it.ar || "").slice(0, 120); if (ks.indexOf(k) < 0) ks.push(k); });
+    if (!ks.length) return;
+    try { fetch(SB.url + "/rest/v1/rpc/add_buys", { method: "POST", keepalive: true, headers: { apikey: SB.key, "Content-Type": "application/json" }, body: JSON.stringify({ ks: ks.slice(0, 30) }) }).catch(function () {}); } catch (e) {}
+    ks.forEach(function (k) { var v = STATS[k] || (STATS[k] = [0, 0]); v[1]++; });
+  }
+  sbRpc("get_item_stats", {}).then(function (o) { if (o && typeof o === "object") { Object.keys(o).forEach(function (k) { var a = o[k], l = STATS[k]; STATS[k] = [Math.max(+a[0] || 0, l ? l[0] : 0), Math.max(+a[1] || 0, l ? l[1] : 0)]; }); statPaint(); } }).catch(function () {});
   var WHEEL = [
     { t: "pct", v: 10, ar: "خصم 10%", en: "10% off", c: "#8b5cf6", fg: "#ffffff", w: 25 },
     { t: "none", ar: "حظ أوفر", en: "Try again", c: "#141a38", fg: "#c9d2ff", w: 20 },
@@ -1884,11 +1929,13 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
         return '<div class="dev" role="group" data-g="' + gi + '"><div class="devlbl">' + bi("اختار " + g.opt[0], "Choose " + g.opt[1]) + '</div><div class="devrow">' +
           g.options.map(function (o, n) { return '<button type="button" aria-pressed="false" data-i="' + n + '">' + bi(o.ar, o.en) + '</button>'; }).join("") + '</div></div>';
       }).join("") : '') +
+      '<div class="istat" data-k="' + statKey(c, p) + '">' + statHtml(statKey(c, p)) + '</div>' +
       '<div class="price">' + (p.free ? bi("مجاناً", "Free") : p.price ? priceBi(p.price) : (priced ? bi("اختار لتعرف السعر", "Choose to see the price") : bi("السعر عند الطلب", "Price on request"))) + '</div>' +
       (priced ? '<button type="button" class="btn primary add"' + (groups ? ' disabled' : '') + '>' + bi("أضف للسلة", "Add to cart") + '</button>'
         : p.free ? '<a class="btn primary" target="_blank" rel="noopener" href="' + waUrl("السلام عليكم، أريد: " + p.ar) + '">' + bi("اطلب التجربة المجانية", "Request the free trial") + '</a>'
         : '<a class="btn primary" target="_blank" rel="noopener" href="' + waUrl("السلام عليكم، أريد: " + p.ar + " - كم السعر؟") + '">' + bi("اسأل عن السعر", "Ask for the price") + '</a>') +
       '</div>';
+    statWatch(el);
     var btn = el.querySelector(".add");
     var details = p.details || c.details;
     if (details && details.length) {
@@ -2473,6 +2520,7 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
     send.href = waUrl(orderText()); send.target = "_blank"; send.rel = "noopener";
     send.addEventListener("click", function () {
       var c = coupon(), cinf = couponInfo(); if (c && cinf.discount && !cinf.code) { c.used = true; c.usedOn = co.orderId; lsSet(COUPON_KEY, c); }
+      statBuys(cart);
       if (cinf.code && cinf.discount) { // count this order against the code's limit
         try { fetch(SB.url + "/rest/v1/rpc/use_promo", { method: "POST", keepalive: true, headers: { apikey: SB.key, "Content-Type": "application/json" }, body: JSON.stringify({ c: cinf.code, oid: co.orderId }) }).catch(function () {}); } catch (e) {}
       }
