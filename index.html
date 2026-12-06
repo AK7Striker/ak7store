@@ -2045,7 +2045,10 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
   }
   function cartSubtotal() { return cart.reduce(function (a, i) { return a + i.price * i.qty; }, 0); }
   // Discount codes the customer can type in the cart. Add or remove codes here: "CODE": percent.
-  var PROMO_CODES = { "AK10": 10 };
+  // Promo codes are checked and counted in Supabase (promo.sql): limited codes stop after N orders for everyone.
+  // PROMO_CODES only holds the codes the page has verified (or the fallback if Supabase isn't set up yet).
+  var PROMO_FALLBACK = { "AKSTART": 10 };
+  var PROMO_CODES = {};
   var promoCode = "";
   function couponInfo() {
     if (!cart.length) return { pct: 0, discount: 0 };
@@ -2230,8 +2233,20 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
       e.preventDefault();
       var v = pi.value.trim().toUpperCase();
       if (!v) { promoCode = ""; render(); return; }
-      if (PROMO_CODES[v]) { promoCode = v; toast(bi("انطبق الكود ✓ خصم " + PROMO_CODES[v] + "%", "Code applied ✓ " + PROMO_CODES[v] + "% off")); render(); }
-      else { toast(bi("الكود غير صحيح", "Invalid code")); pi.focus(); }
+      var ok = function (pct) { PROMO_CODES[v] = pct; promoCode = v; toast(bi("انطبق الكود ✓ خصم " + pct + "%", "Code applied ✓ " + pct + "% off")); render(); };
+      var bad = function (msg) { toast(msg); pi.focus(); };
+      var btn = pf.querySelector("button"); btn.disabled = true;
+      sbRpc("check_promo", { c: v })
+        .then(function (r) {
+          btn.disabled = false;
+          if (!r || !r.pct) return bad(bi("الكود غير صحيح", "Invalid code"));
+          if (!(r.left > 0)) return bad(bi("خلص هذا الكود، انطلب العدد كامل", "This code has run out"));
+          ok(r.pct);
+        })
+        .catch(function () { // Supabase not set up yet: fall back to the built-in list (owner checks the code in the order message)
+          btn.disabled = false;
+          if (PROMO_FALLBACK[v]) ok(PROMO_FALLBACK[v]); else bad(bi("الكود غير صحيح", "Invalid code"));
+        });
     });
     pbody.appendChild(pf);
     var tr = E("div", "totalrow", "<span>" + bi("الإجمالي", "Total") + "</span>");
@@ -2458,6 +2473,9 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
     send.href = waUrl(orderText()); send.target = "_blank"; send.rel = "noopener";
     send.addEventListener("click", function () {
       var c = coupon(), cinf = couponInfo(); if (c && cinf.discount && !cinf.code) { c.used = true; c.usedOn = co.orderId; lsSet(COUPON_KEY, c); }
+      if (cinf.code && cinf.discount) { // count this order against the code's limit
+        try { fetch(SB.url + "/rest/v1/rpc/use_promo", { method: "POST", keepalive: true, headers: { apikey: SB.key, "Content-Type": "application/json" }, body: JSON.stringify({ c: cinf.code, oid: co.orderId }) }).catch(function () {}); } catch (e) {}
+      }
       rememberOrder(co.orderId);
       revPopup.afterSend(co.orderId);
     });
