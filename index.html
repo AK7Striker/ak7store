@@ -2478,13 +2478,16 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
           onReady: function (e) { var f = e.target.getIframe(); f.setAttribute("tabindex", "-1"); f.setAttribute("title", ""); e.target.mute(); e.target.playVideo(); },
           onStateChange: function (e) {
             if (e.data === 1) { // playing: reveal after YouTube's start overlay fades
-              setTimeout(function () { if (ytPlayer && ytPlayer.getPlayerState && ytPlayer.getPlayerState() === 1) box.classList.add("on"); }, 350);
+              // phones show YouTube's pause button for a few seconds after play starts: keep the poster frame until it fades
+              var touch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+              clearTimeout(box._rv);
+              box._rv = setTimeout(function () { if (ytPlayer && ytPlayer.getPlayerState && ytPlayer.getPlayerState() === 1) box.classList.add("on"); }, touch ? 3500 : 350);
               clearInterval(ytTimer);
               ytTimer = setInterval(function () { // loop just before the end so the end screen never shows
                 try { var d = ytPlayer.getDuration(), c = ytPlayer.getCurrentTime(); if (d && c > d - 1.2) ytPlayer.seekTo(0, true); } catch (er) {}
               }, 400);
             } else if (e.data === 0) { box.classList.remove("on"); e.target.seekTo(0, true); e.target.playVideo(); }
-            else if (e.data === 2 || e.data === 5 || e.data === -1) { box.classList.remove("on"); }
+            else if (e.data === 2 || e.data === 5 || e.data === -1 || e.data === 3) { clearTimeout(box._rv); box.classList.remove("on"); }
           }
         }
       });
