@@ -1722,7 +1722,15 @@ footer .copy { font: 500 13px "Readex Pro", system-ui, sans-serif; color: var(--
   var catGrid = document.getElementById("catGrid");
   CATEGORIES.forEach(function (c, i) { catGrid.appendChild(catCard(c, i)); });
   var hotGrid = document.getElementById("hotGrid");
-  HOT.forEach(function (h, i) { hotGrid.appendChild(catCard(h, i)); });
+  // a hot game with a single plain product shows its price and opens details right here; others open their page
+  HOT.forEach(function (h, i) {
+    var ps = h.products || [];
+    if (ps.length === 1 && ps[0].price && !ps[0].groups) {
+      var hp = ps[0];
+      if (!hp.details) hp.details = (h.perks || []).concat(hp.perks || []).filter(function (x, k, arr) { return arr.findIndex(function (y) { return y.ar === x.ar; }) === k; });
+      hotGrid.appendChild(productCard(h, hp, i));
+    } else hotGrid.appendChild(catCard(h, i));
+  });
 
   // price shown as a big clear number with a small currency label
   function priceBi(v) { return bi('<span class="pn">' + v + '</span> <span class="pc">د.ع</span>', '<span class="pc">IQD</span> <span class="pn">' + v + '</span>'); }
