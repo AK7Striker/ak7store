@@ -735,7 +735,8 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
 @media (max-width: 600px) { footer .payfoot ul, #contact.ctfoot .channels { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 360px; margin-inline: auto; } }
 
 /* official trailer background */
-.sc-yt { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.sc-yt { position: absolute; inset: 0; overflow: hidden; pointer-events: none; background: center / cover no-repeat; animation: ytIn .5s ease both; }
+@keyframes ytIn { from { opacity: 0; } to { opacity: 1; } }
 .sc-yt[hidden] { display: none; }
 .sc-yt iframe { position: absolute; top: 50%; left: 50%; width: max(100vw, 177.78vh); height: max(100vh, 56.25vw); transform: translate(-50%, -50%) scale(1.15); border: 0; opacity: 0; transition: opacity .8s ease; pointer-events: none; }
 .sc-yt.on iframe { opacity: .9; }
@@ -2463,10 +2464,11 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
   function ytStop() {
     ytQueue = null; clearInterval(ytTimer); ytTimer = null;
     if (ytPlayer) { try { ytPlayer.destroy(); } catch (e) {} ytPlayer = null; }
-    var y = document.getElementById("scYt"); if (y) y.classList.remove("on");
+    var y = document.getElementById("scYt"); if (y) { y.classList.remove("on"); y.style.backgroundImage = ""; }
   }
   function ytStart(box, id) {
     box.innerHTML = '<div id="ytHost"></div>';
+    box.style.backgroundImage = 'url("https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg")';
     ytLoadApi(function () {
       if (box.getAttribute("data-id") !== id) return;
       ytPlayer = new YT.Player("ytHost", {
@@ -2476,7 +2478,7 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
           onReady: function (e) { var f = e.target.getIframe(); f.setAttribute("tabindex", "-1"); f.setAttribute("title", ""); e.target.mute(); e.target.playVideo(); },
           onStateChange: function (e) {
             if (e.data === 1) { // playing: reveal after YouTube's start overlay fades
-              setTimeout(function () { if (ytPlayer && ytPlayer.getPlayerState && ytPlayer.getPlayerState() === 1) box.classList.add("on"); }, 1200);
+              setTimeout(function () { if (ytPlayer && ytPlayer.getPlayerState && ytPlayer.getPlayerState() === 1) box.classList.add("on"); }, 350);
               clearInterval(ytTimer);
               ytTimer = setInterval(function () { // loop just before the end so the end screen never shows
                 try { var d = ytPlayer.getDuration(), c = ytPlayer.getCurrentTime(); if (d && c > d - 1.2) ytPlayer.seekTo(0, true); } catch (er) {}
@@ -2488,6 +2490,22 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
       });
     });
   }
+  // warm up YouTube as soon as the site opens so trailers start quickly
+  (function () {
+    if (/claude/.test(location.hostname) || location.protocol !== "https:") return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    ["https://www.youtube-nocookie.com", "https://www.youtube.com", "https://i.ytimg.com", "https://www.google.com"].forEach(function (h) {
+      var l = document.createElement("link"); l.rel = "preconnect"; l.href = h; l.crossOrigin = ""; document.head.appendChild(l);
+    });
+    var warm = function () { ytLoadApi(function () {}); };
+    if (document.readyState === "complete") setTimeout(warm, 300); else window.addEventListener("load", function () { setTimeout(warm, 300); });
+    // preload trailer poster frames
+    setTimeout(function () {
+      var ids = [];
+      HOT.concat(CATEGORIES).forEach(function (n) { if (n.trailer) ids.push(n.trailer); (n.items || []).forEach(function (m) { if (m.trailer) ids.push(m.trailer); }); });
+      ids.forEach(function (i) { var im = new Image(); im.src = "https://i.ytimg.com/vi/" + i + "/maxresdefault.jpg"; });
+    }, 1500);
+  })();
   document.addEventListener("visibilitychange", function () {
     if (!ytPlayer || !ytPlayer.playVideo) return;
     if (document.hidden) { try { ytPlayer.pauseVideo(); } catch (e) {} } else { try { ytPlayer.playVideo(); } catch (e) {} }
