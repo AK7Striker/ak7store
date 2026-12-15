@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>بكج ستيم أوفلاين</title>
 <link rel="icon" href="img/logo.webp">
+<meta name="description" content="بكج ستيم أوفلاين من AK Store: أكثر من 26,666 لعبة تختيم ومحاكاة بـ15,000 دينار فقط. تسليم سريع وضمان كامل.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="بكج الصاعقة: أكثر من 26,666 لعبة ستيم أوفلاين">
+<meta property="og:description" content="ألعاب تختيم ومحاكاة بـ15,000 دينار فقط. تسليم سريع وضمان كامل، اطلب من AK Store.">
+<meta property="og:url" content="https://ak7striker.github.io/ak7store/bundle/">
+<meta property="og:image" content="https://ak7striker.github.io/ak7store/bundle/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ak7striker.github.io/ak7store/bundle/img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Russo+One&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -160,6 +169,11 @@ a{color:inherit}.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}.wrap{max-width
 .tools input{flex:1 1 260px;min-height:50px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:16px Tajawal,sans-serif;padding:0 16px}
 .chip{min-height:44px;padding:0 16px;border-radius:99px;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 15px Tajawal,sans-serif;cursor:pointer}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .count{color:var(--mute);font-size:14px}
+.tophead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 12px}.tophead h3{font-size:28px}
+.tnav{display:flex;gap:8px}.tnav button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}.tnav button:hover{border-color:#22d3ee}
+.tops{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;scrollbar-width:thin}
+.tops a{flex:none;width:min(72vw,300px);scroll-snap-align:start;border-radius:18px;overflow:hidden;box-shadow:0 14px 30px -12px #000c;border:2px solid var(--line)}
+.tops img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .note{display:flex;gap:14px;align-items:flex-start;margin:18px 0 4px;padding:16px 18px;border-radius:16px;background:color-mix(in srgb,#22d3ee 12%,var(--card));border:2px solid color-mix(in srgb,#22d3ee 55%,transparent);color:var(--ink)}.note svg{flex:none;color:#22d3ee;margin-top:2px}.note p{margin:0;line-height:1.6}.note strong{color:#a855f7;white-space:nowrap}
 .chips{display:flex;gap:8px;flex-wrap:wrap;width:100%}.chip b{font-weight:500;opacity:.65;margin-inline-start:4px}
 .grp{display:flex;align-items:baseline;gap:12px;grid-column:1/-1;margin-top:18px;padding-bottom:6px;border-bottom:2px solid var(--line)}.grp h3{font-size:30px}.grp span{color:var(--mute)}.grp:first-child{margin-top:0}.grp .more{margin-inline-start:auto;min-height:44px;padding:0 14px;border-radius:12px;border:0;background:var(--bg2);color:var(--ink);font:700 15px Tajawal,sans-serif;cursor:pointer}.grp .more:hover{background:var(--hot);color:#fff}
@@ -185,6 +199,14 @@ a{color:inherit}.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}.wrap{max-width
     <div class="note" role="note">
       <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5"/></svg>
       <p><b>هاي بس نماذج من الألعاب، مو كل ألعاب البكج.</b> البكج بي أكثر من <strong>26,666</strong> لعبة. إذا تدوّر على لعبة وما لكيتها هنا، راسلنا ونگلك إذا موجودة.</p>
+    </div>
+    <div class="tophead"><h3>أهم ألعاب البكج</h3><div class="tnav"><button type="button" id="tPrev" aria-label="البوستر اللي قبله">›</button><button type="button" id="tNext" aria-label="البوستر اللي بعده">‹</button></div></div>
+    <div class="tops" id="tops">
+      <a href="img/top-games-1.webp" target="_blank" rel="noopener"><img src="img/top-games-1.webp" alt="أهم ألعاب البكج: مافيا، باتمان، تومب رايدر، دارك سولز، بلاك ميث ووكونغ، ريزدنت إيفل 4" loading="lazy" decoding="async" width="720" height="900"></a>
+      <a href="img/top-games-2.webp" target="_blank" rel="noopener"><img src="img/top-games-2.webp" alt="أهم ألعاب البكج: إلدن رينغ، ذا لاست أوف أس، غود أوف وور، فانتوم بليد زيرو، ريد ديد، مودرن وورفير 4" loading="lazy" decoding="async" width="720" height="900"></a>
+      <a href="img/top-games-3.webp" target="_blank" rel="noopener"><img src="img/top-games-3.webp" alt="أهم ألعاب البكج: سبايدر مان، سايبربنك 2077، ذا ويتشر، غوست تسوشيما، هوغورتس ليغاسي، أنتشارتد" loading="lazy" decoding="async" width="720" height="900"></a>
+      <a href="img/top-games-4.webp" target="_blank" rel="noopener"><img src="img/top-games-4.webp" alt="أهم ألعاب البكج: هورايزن، فار كراي، ديز غون، ديث ستراندنغ، سيكيرو، ستار وورز جيداي" loading="lazy" decoding="async" width="720" height="900"></a>
+      <a href="img/top-games-5.webp" target="_blank" rel="noopener"><img src="img/top-games-5.webp" alt="أهم ألعاب البكج: دايينغ لايت، ميترو، واتش دوغز، ديترويت، هيلبليد، ديد سبيس" loading="lazy" decoding="async" width="720" height="900"></a>
     </div>
     <div class="tools">
       <input id="q" type="search" placeholder="دوّر على لعبة… مثلاً Witcher أو غود أوف وور" aria-label="بحث عن لعبة">
@@ -307,6 +329,10 @@ const draw=()=>{
   const card=([g,i])=>`<div class="g">${g[3]?`<span class="c"><img loading="lazy" decoding="async" width="200" height="300" src="${src(g)}" alt=""></span>`:`<span class="c ph" style="--h:${HUE[g[4]]}"><i>${esc(g[1])}</i></span>`}${g[2]?'<span class="new">جديد</span>':""}<span class="t">${esc(g[0])}</span><span class="e">${esc(g[1])}</span>${(filt!=="all"&&filt!=="new")?"":`<span class="k">${CN[g[4]]}</span>`}</div>`;
   grid.innerHTML=!rows.length?`<p class="empty">ما لكينا لعبة بهالاسم. جرّب اسم ثاني أو راسلنا نشوفها إلك.</p>`:rows.slice().sort((a,b)=>(!a[0][3])-(!b[0][3])).map(card).join("");
 };
+{const T=document.getElementById("tops"),items=[...T.children];let ti=0;
+const go=d=>{ti=Math.max(0,Math.min(items.length-1,ti+d));items[ti].scrollIntoView({behavior:"smooth",block:"nearest",inline:"start"})};
+document.getElementById("tNext").addEventListener("click",()=>go(1));document.getElementById("tPrev").addEventListener("click",()=>go(-1));
+T.addEventListener("scroll",()=>{const r=T.getBoundingClientRect();let b=0,bd=1e9;items.forEach((el,k)=>{const d=Math.abs(el.getBoundingClientRect().right-r.right);if(d<bd){bd=d;b=k}});ti=b},{passive:true});}
 let qt;q.addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(draw,150)});
 grid.addEventListener("click",e=>{const m=e.target.closest(".more");if(!m)return;const c=chips.querySelector(`[data-f="${m.dataset.f}"]`);c&&c.click();document.getElementById("games").scrollIntoView()});
 chips.addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;filt=c.dataset.f;chips.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c));draw()});
