@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بكج ستيم أوفلاين</title>
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Russo+One&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a late-night game shop, warm and confident, short Iraqi lines
+   IDEA: the shelf of a game shop — real boxes standing on a spinning 3D carousel
+   PICTURE: a ring of real Steam covers turning in space over a glowing floor
+   COLOUR and TYPE: deep sea-teal night, ember coral accent, sand light; Lalezar titles + Tajawal body
+   LAYOUT: hero carousel first, bundle facts band, searchable shelf with a basket, how-to-order, contacts */
+:root{color-scheme:light dark;--bg:light-dark(#f4ecdf,#071416);--bg2:light-dark(#e9dcc7,#0c2225);--card:light-dark(#fffaf2,#10292c);--ink:light-dark(#0b2a2d,#eef3ef);--mute:light-dark(#4c6a6b,#9ab7b4);--line:light-dark(#d6c6ad,#1d3e41);--hot:#a855f7;--hot2:#22d3ee;--teal:light-dark(#0e5a5e,#3fd1c2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}body{margin:0;background:var(--bg);isolation:isolate;color:var(--ink);font:16px/1.65 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+a{color:inherit}.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}.wrap{max-width:1240px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:14px;border:0;font:700 16px Tajawal,sans-serif;text-decoration:none;cursor:pointer;background:linear-gradient(120deg,#22d3ee,#a855f7 50%,#ec4899) 0 0/200% 100%;color:#fff;box-shadow:0 0 0 1px #ffffff30 inset,0 8px 26px -8px #a855f7cc,0 0 18px -4px #22d3ee99;transition:background-position .4s,transform .2s}
+.btn:hover{background-position:100% 0;transform:translateY(-2px)}
+.btn.ghost:hover{transform:translateY(-2px);border-color:#22d3ee}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--hot2);outline-offset:3px}
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bgfx i{position:absolute;inset:-260px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260' fill='none' stroke='%23a855f7' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><g opacity='.9'><path d='M30 50h40c6 0 10 5 11 12l1 9c0 5-5 7-8 4l-5-5H43l-5 5c-3 3-8 1-8-4l1-9c1-7 5-12 11-12z'/><path d='M44 58v8M40 62h8'/><circle cx='63' cy='60' r='1.5'/><circle cx='67' cy='65' r='1.5'/></g><g stroke='%233fd1c2'><path d='M180 40l12 20h-24z'/><circle cx='210' cy='150' r='10'/><path d='M60 180l14 14M74 180l-14 14'/><rect x='150' y='200' width='18' height='18' rx='2'/></g><g stroke='%2322d3ee'><path d='M130 110l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z'/><circle cx='230' cy='60' r='7'/><path d='M227 60h6'/></g><g stroke='%237a6cff'><path d='M100 230h8v-8h8v8h8v8h-8v8h-8v-8h-8z'/><path d='M20 120c0-4 6-6 8-2 2-4 8-2 8 2 0 5-8 10-8 10s-8-5-8-10z'/></g></svg>") 0 0/260px 260px;opacity:.13;will-change:transform;animation:drift 38s linear infinite}
+.bgfx i+i{background-size:390px 390px;opacity:.07;animation-duration:70s;animation-direction:reverse;filter:none}
+@keyframes drift{to{transform:translate(260px,260px)}}
+.bgfx::after{content:"";position:absolute;inset:0;background:radial-gradient(40% 35% at 15% 30%,#a855f714,transparent 70%),radial-gradient(40% 35% at 85% 70%,#3fd1c214,transparent 70%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line)}
+.logo{font:28px Lalezar,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px;flex:none;white-space:nowrap}.pad{display:block}
+.pad svg{width:100%;height:100%}.pad circle{animation:blink 1.6s steps(1) infinite}.pad .b2{animation-delay:.4s}.pad .b3{animation-delay:.8s}.pad .b4{animation-delay:1.2s}
+@keyframes blink{0%{fill:#fff}25%{fill:#3fd1c2}50%{fill:#22d3ee}75%{fill:#fff}}
+.lg{position:relative;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none;isolation:isolate}
+.lg::before{content:"";position:absolute;inset:-1.5px;border-radius:50%;z-index:-1;background:conic-gradient(#22d3ee,#a855f7,#ec4899,#22d3ee);animation:spin 3s linear infinite}
+.lg::after{content:"";position:absolute;inset:-1px;border-radius:50%;z-index:-2;background:conic-gradient(#22d3ee,#a855f7,#ec4899,#22d3ee);filter:blur(4px);opacity:.4;animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lg img{width:43px;height:43px;border-radius:50%;display:block;border:1.5px solid var(--bg)}
+.wm{display:inline-flex;align-items:baseline;direction:ltr;white-space:nowrap;flex:none;font:26px/1 "Russo One",Lalezar,sans-serif;letter-spacing:.5px;color:var(--ink);text-shadow:0 0 14px #a855f755}
+.wm .ak{color:#7c3aed;margin-inline-end:.28em}:root[data-theme=dark] .wm .ak{color:#22d3ee}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .wm .ak{color:#22d3ee}}
+@keyframes wm{to{background-position:300% 0}}
+.wm .e{position:relative;display:inline-block}
+.hang{position:absolute;left:52%;top:88%;width:0;height:0;transform-origin:0 0;animation:swing 2.8s ease-in-out infinite;z-index:30}
+.hang::before{content:"";position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#22d3ee;box-shadow:0 0 6px #22d3ee}
+.cord{position:absolute;left:-1px;top:0;width:2px;height:15px;border-radius:2px;background:linear-gradient(#22d3ee,#a855f7);box-shadow:0 0 6px #a855f7}
+.hang .pad{position:absolute;top:13px;left:-18px;width:36px;height:24px;filter:drop-shadow(0 0 5px #a855f7) drop-shadow(0 3px 10px #22d3ee99)}
+@keyframes swing{0%,100%{transform:rotate(16deg)}50%{transform:rotate(-16deg)}}
+@media(max-width:600px){.wm{font-size:21px}.nav .btn{padding:0 16px;font-size:15px}}
+.nav nav{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}.nav nav a{text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:700;color:var(--mute)}.nav nav a:hover{color:var(--ink);background:var(--bg2)}
+.bag{position:relative}.bag b{position:absolute;top:-6px;left:-6px;min-width:22px;height:22px;border-radius:11px;background:var(--teal);color:var(--bg);font-size:13px;display:grid;place-items:center;padding:0 5px}
+@media(max-width:600px){.nav nav{display:none}.nav .bag{margin-inline-start:auto}}
+</style>
+<div class="bgfx" aria-hidden="true"><i></i><i></i></div>
+<header class="nav">
+  <a class="logo" href="#top" aria-label="AK Store"><span class="lg"><img src="img/logo.webp" alt=""></span><span class="wm" aria-hidden="true"><span class="ak">AK</span>Stor<span class="e">e<span class="hang"><i class="cord"></i><span class="pad"><svg viewBox="0 0 64 40"><path d="M14 4h36c7 0 12 6 13 14l1 12c0 6-6 9-10 5l-6-6H16l-6 6c-4 4-10 1-10-5l1-12C2 10 7 4 14 4z" fill="#a855f7"/><path d="M14 4h36c7 0 12 6 13 14" fill="none" stroke="#22d3ee" stroke-width="2"/><rect x="13" y="15" width="12" height="4" rx="1" fill="#fff"/><rect x="17" y="11" width="4" height="12" rx="1" fill="#fff"/><circle class="b1" cx="45" cy="13" r="3" fill="#fff"/><circle class="b2" cx="51" cy="19" r="3" fill="#fff"/><circle class="b3" cx="39" cy="19" r="3" fill="#fff"/><circle class="b4" cx="45" cy="25" r="3" fill="#fff"/></svg></span></span></span></span></a>
+  <nav><a href="#bundle">البكج</a><a href="#games">الألعاب</a><a href="#order">شلون تطلب</a><a href="#pages">صفحاتنا</a></nav>
+  <a class="btn bag" href="https://wa.me/9647770003484?text=%D9%87%D9%84%D9%88%20AK%20Store%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D9%83%D8%AC%20%D8%B3%D8%AA%D9%8A%D9%85%20%D8%A3%D9%88%D9%81%D9%84%D8%A7%D9%8A%D9%86" target="_blank" rel="noopener">اطلب البكج</a>
+</header>
+
+<style>
+.hero{position:relative;overflow:hidden;color:#f2f5f3;isolation:isolate;background:radial-gradient(55% 60% at 28% 60%,#a855f740,transparent 70%),radial-gradient(45% 55% at 80% 15%,#1fa3b84d,transparent 70%),radial-gradient(40% 40% at 95% 95%,#7a3cff26,transparent 70%),linear-gradient(160deg,#0a1c22,#060b10 55%,#120a0c)}
+.hero::before{content:"";position:absolute;left:-10%;right:-10%;bottom:-2px;height:55%;z-index:-1;background-image:linear-gradient(#3fd1c22e 1px,transparent 1px),linear-gradient(90deg,#3fd1c22e 1px,transparent 1px);background-size:48px 48px;transform:perspective(500px) rotateX(62deg);transform-origin:bottom;-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff9,transparent),radial-gradient(1px 1px at 34% 8%,#fff8,transparent),radial-gradient(1.5px 1.5px at 62% 22%,#ffd9b0,transparent),radial-gradient(1px 1px at 88% 40%,#fff7,transparent),radial-gradient(1.5px 1.5px at 48% 12%,#bff,transparent),radial-gradient(1px 1px at 6% 46%,#fff6,transparent)}
+.hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;opacity:.5;pointer-events:none}
+.shade{position:absolute;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(90deg,#060b10e6 0,#060b1099 45%,#060b10d9 70%,#060b10f2 100%),linear-gradient(#060b10cc,transparent 25%,transparent 70%,#060b10 100%)}
+@media(max-width:900px){.shade{background:linear-gradient(#060b10b3,#060b1073 35%,#060b10eb 52%,#060b10)}}
+.hero .kick{background:#ffffff12;border-color:#ffffff26}.hero p,.hero .price small,.spin-hint{color:#ffffffb3!important}.hero .price div{background:#ffffff10;border-color:#ffffff26}.hero .price b{color:var(--hot2)}.hero .btn.ghost{color:#fff;border-color:#ffffff40}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;align-items:center}
+.kick{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:14px}.kick i{width:9px;height:9px;border-radius:50%;background:#2fd46b;box-shadow:0 0 0 4px #2fd46b33}
+.hero h1{font-size:clamp(44px,7vw,84px);margin:16px 0 8px}.hero h1 span{color:var(--hot)}
+.hero p{font-size:18px;color:var(--mute);max-width:520px;margin:0 0 22px}
+.price{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}.price div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 18px}.price b{display:block;font:32px Lalezar,sans-serif;color:var(--hot);white-space:nowrap}.price small{color:var(--mute);font-size:14px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.stage{height:480px;perspective:1100px;display:grid;place-items:center;cursor:grab;touch-action:pan-y;user-select:none;position:relative}
+.stage:active{cursor:grabbing}
+.stage::after{content:"";position:absolute;bottom:30px;left:10%;right:10%;height:70px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--hot) 45%,transparent),transparent)}
+.ring{will-change:transform;position:relative;width:var(--w);height:calc(var(--w)*1.5);transform-style:preserve-3d;--w:150px}
+.ring img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:12px;backface-visibility:hidden;outline:1px solid #ffffff1f}
+.spin-hint{position:absolute;bottom:4px;width:100%;text-align:center;font-size:13px;color:var(--mute);z-index:2}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.stage{height:380px;order:-1}.ring{--w:112px}}
+</style>
+<section class="hero band" id="top">
+  <video class="hv" id="hv" autoplay muted loop playsinline preload="metadata" poster="img/hero-bg.jpg" aria-hidden="true"><source src="img/hero-bg.mp4" type="video/mp4"></video><span class="shade" aria-hidden="true"></span>
+  <div class="wrap">
+    <div>
+      <span class="kick"><i></i>كلها تنلعب أوفلاين</span>
+      <h1>بكج ستيم <span>أوفلاين</span></h1>
+      <p>ألعاب قصة، ألغاز، سرفايفل، رعب، محاكاة وسباقات من ستيم. تلعبها على راحتك بدون نت، وكلها ببكج واحد.</p>
+      <div class="price">
+        <div><b>15,000 د.ع</b><small>البكج كامل</small></div>
+      </div>
+      <div class="acts"><a class="btn" href="https://wa.me/9647770003484?text=%D9%87%D9%84%D9%88%20AK%20Store%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D9%83%D8%AC%20%D8%B3%D8%AA%D9%8A%D9%85%20%D8%A3%D9%88%D9%81%D9%84%D8%A7%D9%8A%D9%86" target="_blank" rel="noopener">اطلب البكج على واتساب</a><a class="btn ghost" href="#games">شوف الألعاب</a></div>
+    </div>
+    <div class="stage" id="stage" aria-label="عرض دوّار لأغلفة الألعاب">
+      <div class="ring" id="ring"></div>
+      <span class="spin-hint">اسحب حتى تدوّر الرف</span>
+    </div>
+  </div>
+</section>
+
+<style>
+.bund{background:color-mix(in srgb,var(--bg2) 82%,transparent)}
+.bund .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.box3d{perspective:900px;display:grid;place-items:center;padding:20px}
+.box3d div{width:min(260px,70vw);aspect-ratio:2/3;position:relative;transform-style:preserve-3d;transform:rotateY(-24deg) rotateX(6deg);}@media(min-width:801px){.box3d div{animation:sway 7s ease-in-out infinite}}
+.box3d s{position:absolute;inset:0;border-radius:6px}
+.cov{position:absolute;inset:0;margin:0;border-radius:8px;overflow:hidden;transform:translateZ(18px);box-shadow:0 30px 60px -20px #000c,0 0 0 2px #a855f7,0 0 26px -4px #22d3ee;background:#07060d;color:#fff}
+.mos{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:3px;padding:3px;transform:rotate(-8deg) scale(1.35);opacity:.9}
+.mos img{width:100%;height:100%;object-fit:cover;border-radius:4px;display:block}
+.cov::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#07060dcc 0,#07060d00 22%,#07060d00 40%,#07060df2 72%,#07060d)}
+.cov .top{position:absolute;z-index:1;top:10px;right:10px;left:10px;display:flex;align-items:center;gap:6px;direction:ltr;font:14px "Russo One",sans-serif;justify-content:flex-start}
+.cov .top img{width:24px;height:24px;border-radius:50%;box-shadow:0 0 0 2px #22d3ee}
+.cov .ttl{position:absolute;z-index:1;right:14px;left:14px;bottom:14px;display:flex;flex-direction:column;align-items:flex-start;line-height:1.05;text-align:right}
+.cov .ttl small{font:700 15px Tajawal,sans-serif;color:#22d3ee}
+.cov .ttl b{font:clamp(28px,8vw,36px) Lalezar,sans-serif;text-shadow:0 2px 14px #a855f7}
+.cov .ttl em{font-style:normal;font-weight:800;font-size:15px;margin-top:6px;color:#e9d5ff}
+.cov .ttl i{font-style:normal;margin-top:10px;padding:5px 12px;border-radius:10px;font:800 15px Tajawal,sans-serif;background:linear-gradient(120deg,#22d3ee,#a855f7 60%,#ec4899)}
+.box3d s{width:36px;inset:0 auto 0 0;background:linear-gradient(90deg,#3b0f6b,var(--hot));transform:rotateY(-90deg) translateZ(0);transform-origin:left}
+@keyframes sway{50%{transform:rotateY(-6deg) rotateX(2deg)}}
+.bund h2{font-size:clamp(34px,4.6vw,52px);margin-bottom:10px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.fact b{display:block;font:28px Lalezar,sans-serif;color:var(--teal)}.fact span{color:var(--mute)}
+.deal{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:linear-gradient(120deg,var(--hot),#6d28d9);color:#fff;border-radius:18px;padding:16px 20px}
+.deal b{font:40px Lalezar,sans-serif;line-height:1}.deal small{display:block;opacity:.9}
+@media(max-width:800px){.bund .wrap{grid-template-columns:1fr}.facts{grid-template-columns:1fr}}
+</style>
+<section class="bund band" id="bundle">
+  <div class="wrap">
+    <div class="box3d"><div><figure class="cov" aria-label="غلاف بكج ستيم أوفلاين">
+      <span class="mos" id="mos"></span>
+      <span class="top"><img src="img/logo.webp" alt="">AK Store</span>
+      <span class="ttl"><small>بكج</small><b>ستيم أوفلاين</b><em>+26,666 لعبة</em><i>15,000 د.ع</i></span>
+    </figure></div></div>
+    <div>
+      <h2>شنو تاخذ ويه البكج؟</h2>
+      <p style="color:var(--mute);margin:0">حساب ستيم بي مكتبة ألعاب ضخمة تنلعب أوفلاين فقط. يعني تنزّل اللعبة وتلعب القصة كاملة بدون اتصال، بلا لعب جماعي أونلاين.</p>
+      <div class="facts">
+        <div class="fact"><b>+26,666</b><span>لعبة داخل البكج</span></div>
+        <div class="fact"><b>تختيم + محاكاة</b><span>ألعاب قصة وألعاب محاكاة</span></div>
+        <div class="fact"><b>أوفلاين فقط</b><span>تلعب بدون نت بعد التنزيل</span></div>
+        <div class="fact"><b>ضمان</b><span>ضمان طول المدة</span></div>
+      </div>
+      <div class="deal"><b>15,000</b><div>دينار عراقي، البكج كامل<small>تدفع مرة وحدة وتاخذ كل الألعاب</small></div><a class="btn" style="background:#fff;color:#6d28d9;margin-inline-start:auto;box-shadow:none" href="https://wa.me/9647770003484?text=%D9%87%D9%84%D9%88%20AK%20Store%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D9%83%D8%AC%20%D8%B3%D8%AA%D9%8A%D9%85%20%D8%A3%D9%88%D9%81%D9%84%D8%A7%D9%8A%D9%86" target="_blank" rel="noopener">اطلب هسه</a></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.shelf h2{font-size:clamp(34px,4.6vw,52px)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 22px}
+.tools input{flex:1 1 260px;min-height:50px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:16px Tajawal,sans-serif;padding:0 16px}
+.chip{min-height:44px;padding:0 16px;border-radius:99px;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 15px Tajawal,sans-serif;cursor:pointer}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{color:var(--mute);font-size:14px}
+.note{display:flex;gap:14px;align-items:flex-start;margin:18px 0 4px;padding:16px 18px;border-radius:16px;background:color-mix(in srgb,#22d3ee 12%,var(--card));border:2px solid color-mix(in srgb,#22d3ee 55%,transparent);color:var(--ink)}.note svg{flex:none;color:#22d3ee;margin-top:2px}.note p{margin:0;line-height:1.6}.note strong{color:#a855f7;white-space:nowrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;width:100%}.chip b{font-weight:500;opacity:.65;margin-inline-start:4px}
+.grp{display:flex;align-items:baseline;gap:12px;grid-column:1/-1;margin-top:18px;padding-bottom:6px;border-bottom:2px solid var(--line)}.grp h3{font-size:30px}.grp span{color:var(--mute)}.grp:first-child{margin-top:0}.grp .more{margin-inline-start:auto;min-height:44px;padding:0 14px;border-radius:12px;border:0;background:var(--bg2);color:var(--ink);font:700 15px Tajawal,sans-serif;cursor:pointer}.grp .more:hover{background:var(--hot);color:#fff}
+.g .k{position:absolute;top:8px;left:8px;background:#000b;color:#fff;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px;perspective:1000px}
+.g{position:relative;content-visibility:auto;contain-intrinsic-size:auto 300px}
+.g .c{display:block;aspect-ratio:2/3;border-radius:12px;overflow:hidden;background:var(--bg2);box-shadow:0 8px 16px -10px #000a;transition:transform .2s}
+@media(hover:hover){.g:hover .c{transform:translateY(-6px)}}
+.g img{width:100%;height:100%;object-fit:cover;display:block}
+.c.ph{position:relative;display:grid;place-items:end start;direction:ltr;padding:14px;background:radial-gradient(90% 60% at 80% 10%,hsl(var(--h) 90% 60% / .55),transparent 70%),linear-gradient(160deg,hsl(var(--h) 55% 22%),#06090c);color:#fff;overflow:hidden}
+.c.ph::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260' fill='none' stroke='%23a855f7' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><g opacity='.9'><path d='M30 50h40c6 0 10 5 11 12l1 9c0 5-5 7-8 4l-5-5H43l-5 5c-3 3-8 1-8-4l1-9c1-7 5-12 11-12z'/><path d='M44 58v8M40 62h8'/><circle cx='63' cy='60' r='1.5'/><circle cx='67' cy='65' r='1.5'/></g><g stroke='%233fd1c2'><path d='M180 40l12 20h-24z'/><circle cx='210' cy='150' r='10'/><path d='M60 180l14 14M74 180l-14 14'/><rect x='150' y='200' width='18' height='18' rx='2'/></g><g stroke='%2322d3ee'><path d='M130 110l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z'/><circle cx='230' cy='60' r='7'/><path d='M227 60h6'/></g><g stroke='%237a6cff'><path d='M100 230h8v-8h8v8h8v8h-8v8h-8v-8h-8z'/><path d='M20 120c0-4 6-6 8-2 2-4 8-2 8 2 0 5-8 10-8 10s-8-5-8-10z'/></g></svg>") 0 0/180px 180px;opacity:.18}
+.c.ph::after{content:"AK";position:absolute;top:10px;left:10px;font:15px Lalezar,sans-serif;background:#ffffff1f;border-radius:8px;padding:2px 8px}
+.c.ph i{position:relative;font:clamp(18px,2.2vw,24px)/1.05 Lalezar,sans-serif;font-style:normal;direction:ltr;text-align:left;text-wrap:balance;text-shadow:0 2px 12px #000}
+.g .t{display:block;font-weight:700;font-size:15px;margin-top:8px;line-height:1.35}.g .e{display:block;color:var(--mute);font-size:13px;direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g .new{position:absolute;top:8px;right:8px;background:var(--hot);color:#fff;font-size:13px;font-weight:800;padding:2px 10px;border-radius:99px}
+.empty{padding:40px;text-align:center;color:var(--mute);grid-column:1/-1}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+</style>
+<section class="shelf band" id="games">
+  <div class="wrap">
+    <h2>الألعاب حسب النوع</h2>
+    <p style="color:var(--mute);margin:4px 0 0">نماذج من الألعاب اللي تنلعب أوفلاين، مقسمة حسب النوع. اختار نوع أو دوّر على لعبتك، وإذا ما لكيتها راسلنا.</p>
+    <div class="note" role="note">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5"/></svg>
+      <p><b>هاي بس نماذج من الألعاب، مو كل ألعاب البكج.</b> البكج بي أكثر من <strong>26,666</strong> لعبة. إذا تدوّر على لعبة وما لكيتها هنا، راسلنا ونگلك إذا موجودة.</p>
+    </div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="دوّر على لعبة… مثلاً Witcher أو غود أوف وور" aria-label="بحث عن لعبة">
+      <div class="chips" id="chips"></div>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+.order h2{font-size:clamp(34px,4.6vw,52px);margin-bottom:22px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;position:relative;overflow:hidden}
+.step b{font:56px Lalezar,sans-serif;color:color-mix(in srgb,var(--hot) 75%,transparent);line-height:1}.step h3{font-size:24px;margin:6px 0}.step p{margin:0;color:var(--mute)}
+.pay{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.pay span{padding:10px 18px;border-radius:12px;background:var(--bg2);font-weight:800}
+@media(max-width:800px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="order band" id="order">
+  <div class="wrap">
+    <h2>شلون تطلب؟</h2>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>راسلنا</h3><p>دوس "اطلب البكج" وتوصلنا رسالتك على واتساب.</p></div>
+      <div class="step"><b>2</b><h3>ادفع</h3><p>ادفع بأي طريقة تناسبك من طرق الدفع الموجودة جوّا.</p></div>
+      <div class="step"><b>3</b><h3>استلم</h3><p>ترسل الطلب على واتساب ويه صورة الوصل، نأكد الدفع ونسلمك على تلكرام.</p></div>
+    </div>
+    <div class="pay"><span>سوبر كي</span><span>زين كاش</span><span>آسيا سيل</span></div>
+  </div>
+</section>
+
+<style>
+.pages h2{font-size:clamp(34px,4.6vw,52px)}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:22px}
+.pg a{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:20px;text-decoration:none;color:#fff;min-height:150px;position:relative;overflow:hidden;transition:transform .2s}
+.pg a:hover{transform:translateY(-4px) rotate(-1deg)}
+.pg svg{width:38px;height:38px;margin-bottom:auto}.pg b{font:26px Lalezar,sans-serif}.pg small{opacity:.85;direction:ltr;text-align:right}
+.pg .ig{background:linear-gradient(135deg,#f9a03f,#e1306c 55%,#833ab4)}.pg .tg{background:linear-gradient(135deg,#37aee2,#1e88c7)}.pg .fb{background:linear-gradient(135deg,#3b7ddd,#1c4fa8)}.pg .wa{background:linear-gradient(135deg,#2fd46b,#128c4a)}.pg .st{background:linear-gradient(135deg,#123a3d,#071416);border:1px solid #2b5a5c}
+</style>
+<section class="pages band" id="pages">
+  <div class="wrap">
+    <h2>صفحاتنا</h2>
+    <p style="color:var(--mute);margin:4px 0 0">تابعنا حتى توصلك العروض والألعاب الجديدة أول بأول.</p>
+    <div class="pg">
+      <a class="ig" href="https://www.instagram.com/akstorex/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><b>انستغرام</b><small>@akstorex</small></a>
+      <a class="tg" href="https://t.me/ak7store" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 4 3 11l7 2 2 7 3-5 4 3z"/><path d="m10 13 6-5"/></svg><b>تلكرام</b><small>t.me/ak7store</small></a>
+      <a class="fb" href="https://www.facebook.com/AK7STRIKER" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M15 14c3 0 6 1.5 6 4.5"/></svg><b>فيسبوك</b><small>AK7STRIKER</small></a>
+      <a class="wa" href="https://wa.me/9647770003484" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.5-4A8 8 0 1 1 8 18.5z"/><path d="M9 9c0 3 3 6 6 6"/></svg><b>واتساب</b><small>07770003484</small></a>
+      <a class="st" href="https://ak7striker.github.io/ak7store/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><b>متجر AK Store</b><small>ak7striker.github.io/ak7store</small></a>
+    </div>
+  </div>
+</section>
+
+<style>
+.foot{background:#04100f;color:#dfe9e6}
+.foot .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.foot h2{font-size:clamp(30px,4vw,44px);color:#fff}
+.links{display:flex;gap:10px;flex-wrap:wrap}.links a{min-height:46px;display:inline-flex;align-items:center;gap:6px;padding:0 16px;border-radius:12px;border:1px solid #234240;text-decoration:none;font-weight:700}.links a small{opacity:.7;direction:ltr}
+.foot .note{width:100%;font-size:13px;opacity:.6}
+</style>
+<footer class="foot band">
+  <div class="wrap">
+    <div style="display:flex;gap:16px;align-items:center"><img src="img/logo.webp" alt="شعار AK Store" width="72" height="72" style="border-radius:50%"><div><h2>تريد تسأل قبل لا تطلب؟</h2><p style="margin:4px 0 0;opacity:.75">راسلنا وإحنا نجاوبك.</p></div></div>
+    <div class="links">
+      <a href="https://wa.me/9647770003484" target="_blank" rel="noopener">واتساب <small>07770003484</small></a>
+      <a href="https://t.me/ak7store" target="_blank" rel="noopener">تلكرام <small>@ak7store</small></a>
+      <a href="https://instagram.com/akstorex" target="_blank" rel="noopener">انستغرام <small>@akstorex</small></a>
+      <a href="https://facebook.com/AK7STRIKER" target="_blank" rel="noopener">فيسبوك</a>
+      <a href="https://ak7striker.github.io/ak7store/#steam" target="_blank" rel="noopener">المتجر الكامل</a>
+    </div>
+    <p class="note">أغلفة الألعاب تعود لناشريها على ستيم. AK Store</p>
+  </div>
+</footer>
+
+<script>
+{
+const G=[["كول أوف ديوتي مودرن وورفير 4","Call of Duty: Modern Warfare 4",1,"8d8a6512a643","story"],["فانتوم بليد زيرو","Phantom Blade Zero",1,"3263d64a9fa9","story"],["ذا ويتشر 3","The Witcher 3: Wild Hunt",0,"49e4dee85dbd","rpg"],["ريد ديد ريدمبشن 2","Red Dead Redemption 2",0,"cbdeaad649e2","story"],["ذا لاست أوف أس بارت 1","The Last of Us Part I",0,"780a7d69315d","story"],["ذا لاست أوف أس بارت 2","The Last of Us Part II",0,"7bcc0cb7679b","story"],["غود أوف وور","God of War",0,"a9c93c69f1dc","story"],["غود أوف وور راغناروك","God of War Ragnarök",0,"05cdf43c30f6","story"],["هورايزن زيرو داون","Horizon Zero Dawn",0,"b0f228faf0f9","story"],["سبايدر مان ريماستر","Marvel's Spider-Man Remastered",0,"6d61b8bc4991","story"],["سايبربنك 2077","Cyberpunk 2077",0,"04951b74ec8d","rpg"],["جي تي أي 5","Grand Theft Auto V",0,"a9883cfb38c5","story"],["باتمان أركام نايت","Batman: Arkham Knight",0,"491fe1e0f699","story"],["ريزدنت إيفل 4","Resident Evil 4",0,"5377be054f84","horror"],["ريزدنت إيفل فيليج","Resident Evil Village",0,"80d71c5080f3","horror"],["مافيا ديفينتف إديشن","Mafia: Definitive Edition",0,"94349da5bd0a","story"],["ميترو إكسودس","Metro Exodus",0,"b8dda70123e3","story"],["هوغورتس ليغسي","Hogwarts Legacy",0,"b8655641bef0","rpg"],["إلدن رينغ","Elden Ring",0,"d90e5573d057","rpg"],["غوست أوف تسوشيما","Ghost of Tsushima",0,"1344215339b2","story"],["ذا بلاغ تيل ريكويم","A Plague Tale: Requiem",0,"deb00525c1df","story"],["ديث ستراندنغ","Death Stranding",0,"24fd213a211e","story"],["ديترويت بيكم هيومن","Detroit: Become Human",0,"3b5345659a8a","story"],["لايف إز سترينج: ترو كولورز","Life Is Strange: True Colors",0,"fcf6d894feee","story"],["كونترول","Control",0,"579b79e19193","story"],["أنشارتد ليغسي أوف ثيفز","Uncharted: Legacy of Thieves",0,"2ae1c7959654","story"],["أساسنز كريد فالهالا","Assassin's Creed Valhalla",0,"80695969d17e","story"],["أساسنز كريد أوديسي","Assassin's Creed Odyssey",0,"017e1a007d1c","story"],["أساسنز كريد أوريجنز","Assassin's Creed Origins",0,"5670b45b4167","story"],["أساسنز كريد ميراج","Assassin's Creed Mirage",0,"c09e76c7bc58","story"],["فار كراي 6","Far Cry 6",0,"324e0a508137","story"],["فار كراي 5","Far Cry 5",0,"05fbd0626940","story"],["واتش دوغز 2","Watch Dogs 2",0,"e56cbccd5767","story"],["ريد ديد ريدمبشن 1","Red Dead Redemption",0,"5cd9e583f294","story"],["جي تي أي 4","Grand Theft Auto IV: Complete Edition",0,"728aac8ae6a2","story"],["مافيا 2","Mafia II: Definitive Edition",0,"a1b097957381","story"],["مافيا 3","Mafia III: Definitive Edition",0,"e0b696a8bb56","story"],["ماكس باين 3","Max Payne 3",0,"978aa30662b2","story"],["إل إيه نوار","L.A. Noire",0,"ce42b3e93ec9","story"],["سليبنغ دوغز","Sleeping Dogs: Definitive Edition",0,"5f9afa5883b4","story"],["باتمان أركام سيتي","Batman: Arkham City",0,"0e85b1443222","story"],["باتمان أركام أسايلم","Batman: Arkham Asylum",0,"990a4ee2d75b","story"],["شادو أوف وور","Middle-earth: Shadow of War",0,"5ca7b0a9359e","story"],["شادو أوف موردور","Middle-earth: Shadow of Mordor",0,"669e1a175f33","story"],["سبايدر مان مايلز موراليس","Marvel's Spider-Man: Miles Morales",0,"cdbee3a0b7c3","story"],["سبايدر مان 2","Marvel's Spider-Man 2",0,"0bd9ddca60ef","story"],["غارديانز أوف ذا غالاكسي","Marvel's Guardians of the Galaxy",0,"60e440581fa2","story"],["هورايزن فوربيدن ويست","Horizon Forbidden West",0,"7a06a8e2524a","story"],["ديز غون","Days Gone",0,"6c3add8f8bbf","survival"],["سيكيرو","Sekiro: Shadows Die Twice",0,"38e72c0e4eb1","rpg"],["دارك سولز 3","Dark Souls III",0,"38bb39ce48fe","rpg"],["لايز أوف بي","Lies of P",0,"0072be0dfb86","rpg"],["بلاك ميث ووكونغ","Black Myth: Wukong",0,"9d5e8f521284","story"],["ستار وورز جيداي فولن أوردر","Star Wars Jedi: Fallen Order",0,"2377e1bf5027","story"],["ستار وورز جيداي سرفايفر","Star Wars Jedi: Survivor",0,"e019ca4c124f","story"],["ريزدنت إيفل 2","Resident Evil 2",0,"2b062c359204","horror"],["ريزدنت إيفل 3","Resident Evil 3",0,"2c9202e342dc","horror"],["ريزدنت إيفل 7","Resident Evil 7 Biohazard",0,"dc2083d1d95d","horror"],["ديفل ماي كراي 5","Devil May Cry 5",0,"aed07e3a7f5c","story"],["دايينغ لايت","Dying Light",0,"7d8e683bacf8","survival"],["دايينغ لايت 2","Dying Light 2",0,"e153356d9641","survival"],["ذا ويتشر 2","The Witcher 2: Assassins of Kings",0,"449670590b26","rpg"],["كينغدم كم ديليفرنس","Kingdom Come: Deliverance",0,"ea777ab20c6b","rpg"],["كينغدم كم ديليفرنس 2","Kingdom Come: Deliverance II",0,"2add2f07eb75","rpg"],["بالدرز غيت 3","Baldur's Gate 3",0,"d74885069a55","rpg"],["سكايرم","The Elder Scrolls V: Skyrim Special Edition",0,"fd12ac22daaf","rpg"],["فول آوت 4","Fallout 4",0,"a60ebc6b0c36","rpg"],["ستارفيلد","Starfield",0,"6ece2d8a45c5","rpg"],["ماس إفكت ليجندري إديشن","Mass Effect Legendary Edition",0,"14f1207dc690","rpg"],["دراغون إيج ذا فيلغارد","Dragon Age: The Veilguard",0,"08838e2c71a5","rpg"],["هيلبليد","Hellblade: Senua's Sacrifice",0,"6bf8d77b9ac5","story"],["هيلبليد 2","Senua's Saga: Hellblade II",0,"261283aca27f","story"],["كوانتم بريك","Quantum Break",0,"46ee1ffa3f88","story"],["ديسأونرد 2","Dishonored 2",0,"6f8385ddfe39","story"],["بري","Prey",0,"77ead353bcf4","story"],["ولفنشتاين 2","Wolfenstein II: The New Colossus",0,"88fe4452c624","story"],["دوم إيترنال","DOOM Eternal",0,"1b8609dc560f","story"],["تايتن فول 2","Titanfall 2",0,"0eff60c351d0","story"],["كرايسس ريماستر","Crysis Remastered",0,"cdfce6b634fe","story"],["بايوشوك إنفينت","BioShock Infinite",0,"4895f6c8c2ef","story"],["بايوشوك ريماستر","BioShock Remastered",0,"c2ac97c6c429","story"],["تومب رايدر","Tomb Raider",0,"650c496abe33","story"],["رايز أوف ذا تومب رايدر","Rise of the Tomb Raider",0,"185478d7b41d","story"],["شادو أوف ذا تومب رايدر","Shadow of the Tomb Raider",0,"1faa8ec44dd8","story"],["أوت لاست","Outlast",0,"7d8fc0c2f9b5","horror"],["ذا إيفل ويذن 2","The Evil Within 2",0,"3a29eda7add3","horror"],["ديد سبيس","Dead Space",0,"6ae6f857b557","horror"],["ذا كاليستو بروتوكول","The Callisto Protocol",0,"01c1d716f730","horror"],["إيليين آيسوليشن","Alien: Isolation",0,"7e7b68384c8b","horror"],["ذا بلاغ تيل إنوسنس","A Plague Tale: Innocence",0,"547983e49bc8","story"],["لايف إز سترينج ريماستر","Life is Strange Remastered Collection",0,"cdb7429d77e6","story"],["أوري آند ذا ويل أوف ذا ويسبس","Ori and the Will of the Wisps",0,"513610d53fbc","puzzle"],["هولو نايت","Hollow Knight",0,"6aa37cd5f3a5","puzzle"],["كب هيد","Cuphead",0,"a6fda2bf93b0","puzzle"],["ستراي","Stray",0,"b21b35291e36","puzzle"],["فاينل فانتسي 7 ريميك","Final Fantasy VII Remake Intergrade",0,"048b98158ce4","rpg"],["فاينل فانتسي 16","Final Fantasy XVI",0,"8152e183fb2a","rpg"],["بيرسونا 5 رويال","Persona 5 Royal",0,"2189bc235d8a","rpg"],["ياكوزا لايك آ دراغون","Yakuza: Like a Dragon",0,"aa4572cfcfd0","rpg"],["نير أوتوماتا","NieR:Automata",0,"9ed43b9f0b53","rpg"],["أتوميك هارت","Atomic Heart",0,"6619bac661e2","story"],["راتشت آند كلانك ريفت أبارت","Ratchet & Clank: Rift Apart",0,"2edc8d0f2dcb","story"],["بورتال 2","Portal 2",0,"s620","puzzle"],["بورتال","Portal",0,"s400","puzzle"],["ذا تالوس برينسبل","The Talos Principle",0,"s257510","puzzle"],["ذا تالوس برينسبل 2","The Talos Principle 2",0,"s835960","puzzle"],["ذا ويتنس","The Witness",0,"s210970","puzzle"],["إنسايد","INSIDE",0,"s304430","puzzle"],["ليمبو","LIMBO",0,"s48000","puzzle"],["سوبرليمينال","Superliminal",0,"s1049410","puzzle"],["ريترن أوف ذا أوبرا دين","Return of the Obra Dinn",0,"s653530","puzzle"],["ليتل نايتميرز","Little Nightmares",0,"s424840","puzzle"],["ليتل نايتميرز 2","Little Nightmares II",0,"s860510","puzzle"],["فيوفايندر","Viewfinder",0,"s1382070","puzzle"],["بابا إز يو","Baba Is You",0,"s736260","puzzle"],["ماشيناريوم","Machinarium",0,"s40700","puzzle"],["غوروغوا","Gorogoa",0,"s557600","puzzle"],["سبنوتيكا","Subnautica",0,"s264710","survival"],["سبنوتيكا بيلو زيرو","Subnautica: Below Zero",0,"s848450","survival"],["ذا فورست","The Forest",0,"s242760","survival"],["سنز أوف ذا فورست","Sons Of The Forest",0,"s1326470","survival"],["غرين هيل","Green Hell",0,"s815370","survival"],["ذا لونغ دارك","The Long Dark",0,"s305620","survival"],["رافت","Raft",0,"s648800","survival"],["فروست بنك","Frostpunk",0,"s323190","survival"],["ذس وور أوف ماين","This War of Mine",0,"s282070","survival"],["7 دايز تو داي","7 Days to Die",0,"s251570","survival"],["غراوندد","Grounded",0,"s962130","survival"],["ستراندد ديب","Stranded Deep",0,"s313120","survival"],["دونت ستارف","Don't Starve",0,"s219740","survival"],["فالهايم","Valheim",0,"s892970","survival"],["ستيت أوف ديكاي 2","State of Decay 2",0,"s495420","survival"],["يورو تراك سيميوليتر 2","Euro Truck Simulator 2",0,"s227300","sim"],["أمريكان تراك سيميوليتر","American Truck Simulator",0,"s270880","sim"],["فارمنغ سيميوليتر 22","Farming Simulator 22",0,"s1248130","sim"],["باور واش سيميوليتر","PowerWash Simulator",0,"s1290000","sim"],["هاوس فليبر","House Flipper",0,"s613100","sim"],["كار ميكانيك سيميوليتر 2021","Car Mechanic Simulator 2021",0,"s1190000","sim"],["سيتيز سكايلاينز","Cities: Skylines",0,"s255710","sim"],["سوبرماركت سيميوليتر","Supermarket Simulator",0,"s2670630","sim"],["سنو رنر","SnowRunner",0,"s1465360","sim"],["فورزا هورايزن 5","Forza Horizon 5",0,"s1551360","race"],["نيد فور سبيد هيت","Need for Speed Heat",0,"s1222680","race"],["نيد فور سبيد أنباوند","Need for Speed Unbound",0,"s1846380","race"],["أمنيجيا: ذا بنكر","Amnesia: The Bunker",0,"s1944430","horror"],["سوما","SOMA",0,"s282140","horror"],["سايلنت هيل 2","Silent Hill 2",0,"s2124490","horror"],["أوت لاست 2","Outlast 2",0,"s414700","horror"],["فيزاج","Visage",0,"s594330","horror"],["هيتمان وورلد أوف أساسينيشن","HITMAN World of Assassination",0,"s1659040","story"],["جست كوز 3","Just Cause 3",0,"s225540","story"],["جست كوز 4","Just Cause 4 Reloaded",0,"s517630","story"],["ماد ماكس","Mad Max",0,"s234140","story"],["سينتس رو ذا ثيرد ريماستر","Saints Row: The Third Remastered",0,"s978300","story"],["سنايبر إيليت 5","Sniper Elite 5",0,"s1029690","story"],["سنايبر إيليت 4","Sniper Elite 4",0,"s312660","story"],["باتمان أركام أوريجنز","Batman: Arkham Origins",0,"s209000","story"],["تومب رايدر 1-3 ريماستر","Tomb Raider I-III Remastered",0,"s2478970","story"],["سيفو","Sifu",0,"s2138710","story"],["غوست رنر 2","Ghostrunner 2",0,"s2144740","story"],["برنس أوف بيرشا ذا لوست كراون","Prince of Persia: The Lost Crown",0,"s2751000","story"],["هاي فاي رش","Hi-Fi RUSH",0,"s1817230","story"],["آلن ويك","Alan Wake",0,"s108710","story"],["ماكس باين 2","Max Payne 2: The Fall of Max Payne",0,"s12150","story"],["أساسنز كريد يونيتي","Assassin's Creed Unity",0,"s289650","story"],["أساسنز كريد سينديكيت","Assassin's Creed Syndicate",0,"s368500","story"],["أساسنز كريد 4 بلاك فلاغ","Assassin's Creed IV Black Flag",0,"s242050","story"],["أساسنز كريد 2","Assassin's Creed 2",0,"s33230","story"],["أساسنز كريد شادوز","Assassin's Creed Shadows",0,"s3159330","story"],["فار كراي 3","Far Cry 3",0,"s220240","story"],["فار كراي 4","Far Cry 4",0,"s298110","story"],["فار كراي برايمل","Far Cry Primal",0,"s371660","story"],["واتش دوغز ليجن","Watch Dogs: Legion",0,"s2239550","story"],["ولفنشتاين ذا نيو أوردر","Wolfenstein: The New Order",0,"s201810","story"],["دوم ذا دارك إيجز","DOOM: The Dark Ages",0,"s3017860","story"],["ديد آيلاند 2","Dead Island 2",0,"s934700","story"],["ديد رايزنغ ديلوكس ريماستر","Dead Rising Deluxe Remaster",0,"s2527390","story"],["شادو واريور 3","Shadow Warrior 3",0,"s1036890","story"],["إنديانا جونز ذا غريت سيركل","Indiana Jones and the Great Circle",0,"s2677660","story"],["ستار وورز آوتلوز","Star Wars Outlaws",0,"s2842040","story"],["ساوث بارك ذا فراكتشرد بت هول","South Park: The Fractured But Whole",0,"s488790","story"],["أنتل داون","Until Dawn",0,"s2172010","story"],["هيفي رين","Heavy Rain",0,"s960910","story"],["بيوند تو سولز","Beyond: Two Souls",0,"s960990","story"],["ذا كواري","The Quarry",0,"s1577120","story"],["وات ريمينز أوف إيديث فينش","What Remains of Edith Finch",0,"s501300","story"],["فايرووتش","Firewatch",0,"s383870","story"],["ذا وولف أمونغ أس","The Wolf Among Us",0,"s3884860","story"],["ذا ووكنغ ديد تيل تيل","The Walking Dead: The Telltale Definitive Series",0,"s1449690","story"],["تيل مي واي","Tell Me Why",0,"s1180660","story"],["ستيلار بليد","Stellar Blade",0,"s3489700","story"],["ليغو ستار وورز سكاي ووكر ساغا","LEGO Star Wars: The Skywalker Saga",0,"s920210","story"],["ليغو باتمان 3","LEGO Batman 3: Beyond Gotham",0,"s313690","story"],["غيرز 5","Gears 5",0,"s1097840","story"],["مارفل ميدنايت صنز","Marvel's Midnight Suns",0,"s368260","story"],["ساكبوي","Sackboy: A Big Adventure",0,"s1599660","story"],["ريتيرنال","Returnal",0,"s1649240","story"],["باتمان تيل تيل","Batman: The Telltale Series",0,"s498240","story"],["سايكونوتس 2","Psychonauts 2",0,"s607080","story"],["مافيا ذا أولد كنتري","Mafia: The Old Country",0,"s1941540","story"],["كرايسس 2 ريماستر","Crysis 2 Remastered",0,"s2096600","story"],["كرايسس 3 ريماستر","Crysis 3 Remastered",0,"s2096610","story"],["ميترو 2033 ريدوكس","Metro 2033 Redux",0,"s286690","story"],["ميترو لاست لايت ريدوكس","Metro: Last Light Redux",0,"s287390","story"],["ولفنشتاين يونغ بلود","Wolfenstein: Youngblood",0,"s1056960","story"],["أتوم فول","Atomfall",0,"s801800","story"],["كينا بريدج أوف سبيريتس","Kena: Bridge of Spirits",0,"s1954200","story"],["كلير أوبسكور إكسبيدشن 33","Clair Obscur: Expedition 33",0,"s1903340","rpg"],["دراغونز دوغما 2","Dragon's Dogma 2",0,"s2054970","rpg"],["ميتافور ري فانتازيو","Metaphor: ReFantazio",0,"s2679460","rpg"],["فاينل فانتسي 15","Final Fantasy XV",0,"s637650","rpg"],["نيوه 2","Nioh 2",0,"s1325200","rpg"],["كود فين","Code Vein",0,"s678960","rpg"],["ديفينيتي أوريجنال سن 2","Divinity: Original Sin 2",0,"s435150","rpg"],["بيلارز أوف إيترنتي","Pillars of Eternity",0,"s291650","rpg"],["فول آوت نيو فيغاس","Fallout: New Vegas",0,"s22380","rpg"],["فول آوت 3","Fallout 3: Game of the Year Edition",0,"s22370","rpg"],["أوبليفيون ريماستر","The Elder Scrolls IV: Oblivion Remastered",0,"s2623190","rpg"],["ذا آوتر وورلدز 2","The Outer Worlds 2",0,"s1449110","rpg"],["أفاود","Avowed",0,"s2457220","rpg"],["دراغون إيج إنكويزيشن","Dragon Age: Inquisition",0,"s1222690","rpg"],["ذا ويتشر 1","The Witcher: Enhanced Edition",0,"s20900","rpg"],["كينغدمز أوف أمالور","Kingdoms of Amalur: Re-Reckoning",0,"s1041720","rpg"],["دارك سولز ريماستر","Dark Souls: Remastered",0,"s570940","rpg"],["دارك سولز 2","Dark Souls II: Scholar of the First Sin",0,"s335300","rpg"],["لوردز أوف ذا فولن","Lords of the Fallen",0,"s1501750","rpg"],["وو لونغ","Wo Long: Fallen Dynasty",0,"s1448440","rpg"],["باثفايندر راث أوف ذا رايتشس","Pathfinder: Wrath of the Righteous",0,"s1184370","rpg"],["ديسكو إليزيوم","Disco Elysium",0,"s632470","rpg"],["لايك آ دراغون إنفينت ويلث","Like a Dragon: Infinite Wealth",0,"s2072450","rpg"],["ياكوزا 0","Yakuza 0",0,"s2988580","rpg"],["فاينل فانتسي 7 ريبيرث","Final Fantasy VII Rebirth",0,"s2909400","rpg"],["أوكتوباث ترافلر 2","Octopath Traveler II",0,"s1971650","rpg"],["تيلز أوف أرايز","Tales of Arise",0,"s740130","rpg"],["دراغون كويست 11","Dragon Quest XI S",0,"s1295510","rpg"],["مونستر هنتر وورلد","Monster Hunter: World",0,"s582010","rpg"],["دراغون إيج أوريجنز","Dragon Age: Origins",0,"s47810","rpg"],["ماس إفكت أندروميدا","Mass Effect: Andromeda",0,"s1238000","rpg"],["غريد فول ذا داينغ وورلد","GreedFall: The Dying World",0,"s1997660","rpg"],["إيليكس 2","ELEX II",0,"s900040","rpg"],["ماونت آند بليد 2 بانرلورد","Mount & Blade II: Bannerlord",0,"s261550","rpg"],["ريزدنت إيفل 0","Resident Evil 0",0,"s339340","horror"],["ريزدنت إيفل ريفيليشنز 2","Resident Evil Revelations 2",0,"s287290","horror"],["ريزدنت إيفل 6","Resident Evil 6",0,"s221040","horror"],["ريزدنت إيفل 5","Resident Evil 5",0,"s21690","horror"],["ذا إيفل ويذن","The Evil Within",0,"s268050","horror"],["لايرز أوف فير","Layers of Fear",0,"s1946700","horror"],["ديد سبيس 2","Dead Space 2",0,"s47780","horror"],["ديد سبيس 3","Dead Space 3",0,"s1238060","horror"],["مان أوف ميدان","The Dark Pictures: Man of Medan",0,"s939850","horror"],["ليتل هوب","The Dark Pictures: Little Hope",0,"s1194630","horror"],["هاوس أوف آشز","The Dark Pictures: House of Ashes",0,"s1281590","horror"],["أمنيجيا ذا دارك ديسنت","Amnesia: The Dark Descent",0,"s57300","horror"],["أمنيجيا ريبيرث","Amnesia: Rebirth",0,"s999220","horror"],["مارثا إز ديد","Martha Is Dead",0,"s515960","horror"],["ذا ميديوم","The Medium",0,"s1293160","horror"],["أوبزرفر","Observer: System Redux",0,"s1386900","horror"],["سكورن","Scorn",0,"s698670","horror"],["سيغناليس","SIGNALIS",0,"s1262350","horror"],["دايينغ لايت ذا بيست","Dying Light: The Beast",0,"s3008130","horror"],["سايلنت هيل إف","Silent Hill f",0,"s2947440","horror"],["كرونوس ذا نيو داون","Cronos: The New Dawn",0,"s2101960","horror"],["ستيل ويكس ذا ديب","Still Wakes the Deep",0,"s1622910","horror"],["ماديسون","MADiSON",0,"s1670870","horror"],["سونغ أوف هورور","Song of Horror",0,"s1096570","horror"],["داركوود","Darkwood",0,"s274520","horror"],["ذا روم","The Room",0,"s288160","puzzle"],["ذا روم 2","The Room Two",0,"s425580","puzzle"],["ذا روم 3","The Room Three",0,"s456750","puzzle"],["ذا روم 4","The Room 4: Old Sins",0,"s1361320","puzzle"],["أنباكنغ","Unpacking",0,"s1135690","puzzle"],["تونك","TUNIC",0,"s553420","puzzle"],["إنسكريبشن","Inscryption",0,"s1092790","puzzle"],["هيومن فول فلات","Human Fall Flat",0,"s477160","puzzle"],["بريدج كونستركتر بورتال","Bridge Constructor Portal",0,"s684410","puzzle"],["كيوب 2","Q.U.B.E. 2",0,"s359100","puzzle"],["مانيفولد غاردن","Manifold Garden",0,"s473950","puzzle"],["أنتي تشامبر","Antichamber",0,"s219890","puzzle"],["فيز","FEZ",0,"s224760","puzzle"],["بريد","Braid, Anniversary Edition",0,"s499180","puzzle"],["لارا كروفت غو","Lara Croft GO",0,"s540840","puzzle"],["هيتمان غو","Hitman GO",0,"s427820","puzzle"],["أنرافيل 2","Unravel Two",0,"s1225570","puzzle"],["ترين 4","Trine 4: The Nightmare Prince",0,"s690640","puzzle"],["رستي ليك باراديس","Rusty Lake Paradise",0,"s744190","puzzle"],["أنيمال ويل","ANIMAL WELL",0,"s813230","puzzle"],["لوريلاي آند ذا ليزر آيز","Lorelei and the Laser Eyes",0,"s2008920","puzzle"],["ذا بيديستريان","The Pedestrian",0,"s466630","puzzle"],["آيلاندز أوف إنسايت","Islands of Insight",0,"s2071500","puzzle"],["تشانتس أوف سينار","Chants of Sennaar",0,"s1931770","puzzle"],["آوتر وايلدز","Outer Wilds",0,"s753640","puzzle"],["تتريس إفكت","Tetris Effect: Connected",0,"s1003590","puzzle"],["سيليست","Celeste",0,"s504230","puzzle"],["هولو نايت سيلك سونغ","Hollow Knight: Silksong",0,"s1030300","puzzle"],["أوري آند ذا بلايند فورست","Ori and the Blind Forest",0,"s261570","puzzle"],["ليتل كيتي بيغ سيتي","Little Kitty, Big City",0,"s1177980","puzzle"],["أنتايتلد غوس غيم","Untitled Goose Game",0,"s837470","puzzle"],["بيبرز بليز","Papers, Please",0,"s239030","puzzle"],["ريترن تو مونكي آيلاند","Return to Monkey Island",0,"s2060130","puzzle"],["غريس","GRIS",0,"s683320","puzzle"],["نيفا","Neva",0,"s2420660","puzzle"],["آرك سرفايفل إيفولفد","ARK: Survival Evolved",0,"s346110","survival"],["كونان إكزايلز","Conan Exiles",0,"s440900","survival"],["ذا لونغ درايف","The Long Drive",0,"s1017180","survival"],["إيكاروس","ICARUS",0,"s1149460","survival"],["بروجكت زومبويد","Project Zomboid",0,"s108600","survival"],["تيراريا","Terraria",0,"s105600","survival"],["ذا سرفايفلستس","The Survivalists",0,"s897450","survival"],["أبيوتك فاكتر","Abiotic Factor",0,"s427410","survival"],["إنشراودد","Enshrouded",0,"s1203620","survival"],["بال وورلد","Palworld",0,"s1623730","survival"],["باسيفك درايف","Pacific Drive",0,"s1458140","survival"],["كينشي","Kenshi",0,"s233860","survival"],["ميديفال داينستي","Medieval Dynasty",0,"s1129580","survival"],["سنكن لاند","Sunkenland",0,"s2080690","survival"],["فروست بنك 2","Frostpunk 2",0,"s1601580","survival"],["سرفايفنغ مارس","Surviving Mars",0,"s3215050","survival"],["كور كيبر","Core Keeper",0,"s1621690","survival"],["ذاي آر بيليونز","They Are Billions",0,"s644930","survival"],["ذا بلانيت كرافتر","The Planet Crafter",0,"s1284190","survival"],["ساتسفاكتوري","Satisfactory",0,"s526870","survival"],["أسترونير","ASTRONEER",0,"s361420","survival"],["نو مانز سكاي","No Man's Sky",0,"s275850","survival"],["دونت ستارف توغيذر","Don't Starve Together",0,"s322330","survival"],["ستراندد إيليين داون","Stranded: Alien Dawn",0,"s1324130","survival"],["سمول لاند","Smalland: Survive the Wilds",0,"s768200","survival"],["في رايزنغ","V Rising",0,"s1604030","survival"],["لينز آيلاند","Len's Island",0,"s1335830","survival"],["بيل رايت","Bellwright",0,"s1812450","survival"],["فارمنغ سيميوليتر 25","Farming Simulator 25",0,"s2300320","sim"],["بلانيت كوستر 2","Planet Coaster 2",0,"s2688950","sim"],["تو بوينت هوسبيتال","Two Point Hospital",0,"s535930","sim"],["تو بوينت كامبس","Two Point Campus",0,"s1649080","sim"],["جوراسك وورلد إيفولوشن 2","Jurassic World Evolution 2",0,"s1244460","sim"],["سيتيز سكايلاينز 2","Cities: Skylines II",0,"s949230","sim"],["غاز ستيشن سيميوليتر","Gas Station Simulator",0,"s1149620","sim"],["كار ميكانيك سيميوليتر 2018","Car Mechanic Simulator 2018",0,"s645630","sim"],["باص سيميوليتر 21","Bus Simulator 21",0,"s976590","sim"],["ترين سيم وورلد 4","Train Sim World 4",0,"s2362300","sim"],["كونستركشن سيميوليتر","Construction Simulator",0,"s1273400","sim"],["هارد سبيس شيب بريكر","Hardspace: Shipbreaker",0,"s1161580","sim"],["ستارديو فالي","Stardew Valley",0,"s413150","sim"],["ثيف سيميوليتر","Thief Simulator",0,"s704850","sim"],["بريزن أركيتكت","Prison Architect",0,"s233450","sim"],["كوكنغ سيميوليتر","Cooking Simulator",0,"s641320","sim"],["هايدرونير","Hydroneer",0,"s1106840","sim"],["هاوس فليبر 2","House Flipper 2",0,"s1190970","sim"],["موتور تاون","Motor Town: Behind The Wheel",0,"s1369670","sim"],["درايف بيوند هورايزنز","Drive Beyond Horizons",0,"s2625420","sim"],["تي سي جي كارد شوب","TCG Card Shop Simulator",0,"s3070070","sim"],["إنترنت كافيه سيميوليتر 2","Internet Cafe Simulator 2",0,"s1563180","sim"],["فيسيرا كلين أب ديتيل","Viscera Cleanup Detail",0,"s246900","sim"],["رانش سيميوليتر","Ranch Simulator",0,"s1119730","sim"],["فود تراك سيميوليتر","Food Truck Simulator",0,"s1160920","sim"],["دينكم","Dinkum",0,"s1062520","sim"],["ماي سمر كار","My Summer Car",0,"s516750","sim"],["مانور لوردز","Manor Lords",0,"s1363080","sim"],["آنو 1800","Anno 1800",0,"s916440","sim"],["كونترباند بوليس","Contraband Police",0,"s756800","sim"],["تافيرن مانيجر سيميوليتر","Tavern Manager Simulator",0,"s2756770","sim"],["ريم وورلد","RimWorld",0,"s294100","sim"],["نيد فور سبيد بايباك","Need for Speed Payback",0,"s1262580","race"],["نيد فور سبيد هوت بيرسوت","Need for Speed Hot Pursuit Remastered",0,"s1328660","race"],["نيد فور سبيد 2015","Need for Speed (2015)",0,"s1262540","race"],["نيد فور سبيد رايفلز","Need for Speed Rivals",0,"s1262600","race"],["إف 1 24","F1 24",0,"s2488620","race"],["ديرت رالي 2","DiRT Rally 2.0",0,"s690790","race"],["دبليو آر سي","EA SPORTS WRC",0,"s1849250","race"],["أسيتو كورسا","Assetto Corsa",0,"s244210","race"],["أسيتو كورسا كومبيتيزيوني","Assetto Corsa Competizione",0,"s805550","race"],["بيم إن جي درايف","BeamNG.drive",0,"s284160","race"],["موتو جي بي 24","MotoGP 24",0,"s2581700","race"],["رايد 5","RIDE 5",0,"s1650010","race"],["غريد ليجندز","GRID Legends",0,"s1307710","race"],["طوكيو إكستريم ريسر","Tokyo Xtreme Racer",0,"s2634950","race"],["آرت أوف رالي","art of rally",0,"s550320","race"],["بيرن آوت باراديس","Burnout Paradise Remastered",0,"s1238080","race"],["داكار ديزرت رالي","Dakar Desert Rally",0,"s1839940","race"],["إم إكس ضد إيه تي في","MX vs ATV Legends",0,"s1205970","race"],["مونستر جام شو داون","Monster Jam Showdown",0,"s2350280","race"],["تومب رايدر 2013","Tomb Raider (2013)",0,"","story"],["فار كراي نيو داون","Far Cry New Dawn",0,"","story"],["بايوشوك 2 ريماستر","BioShock 2 Remastered",0,"","story"],["أنتشارتد ليغاسي أوف ثيفز","Uncharted: Legacy of Thieves Collection",0,"","story"],["ذا لاست أوف أس 2","The Last of Us Part II Remastered",0,"","story"],["لايف إز سترينج بيفور ذا ستورم","Life is Strange: Before the Storm",0,"","story"],["ديد سيلز","Dead Cells",0,"","story"],["هيديز","Hades",0,"","story"],["هيديز 2","Hades II",0,"","story"],["بلاسفيمس 2","Blasphemous 2",0,"","story"],["دريدج","DREDGE",0,"","story"],["أ شورت هايك","A Short Hike",0,"","story"],["فايف نايتس أت فريديز","Five Nights at Freddy's: Security Breach",0,"","horror"],["بيندي آند ذا دارك ريفايفل","Bendy and the Dark Revival",0,"","horror"],["ذا مورتشوري أسستنت","The Mortuary Assistant",0,"","horror"],["ليتل نايتميرز 3","Little Nightmares III",0,"","horror"],["آلن ويك أمريكان نايتمير","Alan Wake's American Nightmare",0,"","horror"],["ذا ستانلي باربل","The Stanley Parable: Ultra Deluxe",0,"","puzzle"],["ميست","Myst",0,"","puzzle"],["ريفن","Riven",0,"","puzzle"],["أوبدكشن","Obduction",0,"","puzzle"],["ذا سوابر","The Swapper",0,"","puzzle"],["كوكون","COCOON",0,"","puzzle"],["أنرافيل","Unravel",0,"","puzzle"],["باتريكس بارابوكس","Patrick's Parabox",0,"","puzzle"],["كاتاماري داماسي","Katamari Damacy REROLL",0,"","puzzle"],["هيو","Hue",0,"","puzzle"],["هوب","Hob",0,"","puzzle"],["آرك سرفايفل أسيندد","ARK: Survival Ascended",0,"","survival"],["نيسيسي","Necesse",0,"","survival"],["آوت وورد","Outward Definitive Edition",0,"","survival"],["سول ماسك","Soulmask",0,"","survival"],["أسكا","ASKA",0,"","survival"],["سينغوكو داينستي","Sengoku Dynasty",0,"","survival"],["سرفايفل فاونتن أوف يوث","Survival: Fountain of Youth",0,"","survival"],["نايتنغيل","Nightingale",0,"","survival"],["جنريشن زيرو","Generation Zero",0,"","survival"],["فاكتوريو","Factorio",0,"","survival"],["أوكسجين نوت إنكلودد","Oxygen Not Included",0,"","survival"],["بانيشد","Banished",0,"","survival"],["فارذست فرونتير","Farthest Frontier",0,"","survival"],["أغينست ذا ستورم","Against the Storm",0,"","survival"],["بي سي بلدنغ سيميوليتر","PC Building Simulator",0,"","sim"],["تايني غليد","Tiny Glade",0,"","sim"],["تاون سكيبر","Townscaper",0,"","sim"],["بلانيت زو","Planet Zoo",0,"","sim"],["دورف رومانتك","Dorfromantik",0,"","sim"],["سبيرت فارر","Spiritfarer",0,"","sim"],["بوشن كرافت","Potion Craft",0,"","sim"],["كورال آيلاند","Coral Island",0,"","sim"],["فيلدز أوف ميستريا","Fields of Mistria",0,"","sim"],["غريفيارد كيبر","Graveyard Keeper",0,"","sim"],["شيب غريفيارد سيميوليتر","Ship Graveyard Simulator",0,"","sim"],["باص سيميوليتر 18","Bus Simulator 18",0,"","sim"],["ريك فيست","Wreckfest",0,"","race"],["هوت ويلز أنليشد","Hot Wheels Unleashed",0,"","race"],["ديرت 5","DIRT 5",0,"","race"],["إف 1 25","F1 25",0,"","race"],["إكسبيديشنز مد رنر","Expeditions: A MudRunner Game",0,"","race"],["مد رنر","MudRunner",0,"","race"],["أبسولوت درفت","Absolute Drift",0,"","race"],["هورايزن تشيس توربو","Horizon Chase Turbo",0,"","race"],["ريد آوت 2","Redout 2",0,"","race"],["دراغونز دوغما دارك أريزن","Dragon's Dogma: Dark Arisen",0,"","rpg"],["بولدرز غيت 1","Baldur's Gate: Enhanced Edition",0,"","rpg"],["بولدرز غيت 2","Baldur's Gate II: Enhanced Edition",0,"","rpg"],["ديفينيتي أوريجنال سن 1","Divinity: Original Sin Enhanced Edition",0,"","rpg"],["ويست لاند 3","Wasteland 3",0,"","rpg"],["بيلارز أوف إيترنتي 2","Pillars of Eternity II: Deadfire",0,"","rpg"],["تايراني","Tyranny",0,"","rpg"],["باثفايندر كينغ ميكر","Pathfinder: Kingmaker",0,"","rpg"],["داركست دنجن","Darkest Dungeon",0,"","rpg"],["بيرسونا 4 غولدن","Persona 4 Golden",0,"","rpg"],["بيرسونا 3 ريلود","Persona 3 Reload",0,"","rpg"],["فاينل فانتسي 10","Final Fantasy X/X-2 HD Remaster",0,"","rpg"],["نير ريبليكانت","NieR Replicant ver.1.22",0,"","rpg"],["سكارليت نيكسس","Scarlet Nexus",0,"","rpg"],["سي أوف ستارز","Sea of Stars",0,"","rpg"],["تشيند إيكوز","Chained Echoes",0,"","rpg"],["أندرتيل","Undertale",0,"","rpg"],["ريمننت 2","Remnant II",0,"","rpg"],["تيلز أوف بيرسيريا","Tales of Berseria",0,"","rpg"],["كينغدم هارتس","Kingdom Hearts HD 1.5+2.5 ReMIX",0,"","rpg"],["ذا آوتر وورلدز","The Outer Worlds: Spacer's Choice Edition",0,"","rpg"],["ساوث بارك ستك أوف تروث","South Park: The Stick of Truth",0,"","rpg"],["ريد ديد ريدمبشن 1","Red Dead Redemption",0,"","story"],["ريزدنت إيفل ريفيليشنز","Resident Evil Revelations",0,"","horror"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const src=g=>"img/"+g[3]+".webp";
+const fmt=n=>n.toLocaleString("en-US");
+
+/* 3D ring: driven by the browser's animation engine, not a JS loop */
+const ring=document.getElementById("ring"),stage=document.getElementById("stage");
+const FE=["Red Dead Redemption 2","Portal 2","Subnautica","The Witcher 3: Wild Hunt","Silent Hill 2","Forza Horizon 5","God of War","Elden Ring","Cyberpunk 2077","Resident Evil 4","Grand Theft Auto V","The Long Dark"];
+const featured=FE.map(n=>G.find(g=>g[1]===n)).filter(Boolean),N=featured.length,DUR=48000;
+ring.innerHTML=featured.map(g=>`<img src="${src(g)}" alt="${esc(g[0])}" draggable="false" decoding="async">`).join("");
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let anim=null,R=0,vis=true,drag=null;
+const build=()=>{const w=ring.offsetWidth,r=Math.round((w+18)/(2*Math.tan(Math.PI/N)));if(r===R&&anim)return;R=r;
+  [...ring.children].forEach((im,i)=>im.style.transform=`rotateY(${i*360/N}deg) translateZ(${r}px)`);
+  const t=anim?anim.currentTime:0;anim&&anim.cancel();
+  anim=ring.animate([{transform:`translateZ(-${r}px) rotateX(-6deg) rotateY(0deg)`},{transform:`translateZ(-${r}px) rotateX(-6deg) rotateY(360deg)`}],{duration:DUR,iterations:Infinity});
+  anim.currentTime=t;sync()};
+const sync=()=>{if(!anim)return;(vis&&!drag&&!still&&!document.hidden)?anim.play():anim.pause()};
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;sync()}).observe(stage);
+document.addEventListener("visibilitychange",sync);
+stage.addEventListener("pointerdown",e=>{if(!anim)return;drag={x:e.clientX,t:anim.currentTime};sync();stage.setPointerCapture(e.pointerId)});
+stage.addEventListener("pointermove",e=>{if(!drag)return;let t=drag.t+(e.clientX-drag.x)*.35/360*DUR;anim.currentTime=((t%DUR)+DUR)%DUR},{passive:true});
+const end=()=>{drag=null;sync()};
+stage.addEventListener("pointerup",end);stage.addEventListener("pointercancel",end);
+const ro=new ResizeObserver(build);ro.observe(ring);build();
+
+/* hero video: play only while visible */
+{const v=document.getElementById("hv");if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause()}else{new IntersectionObserver(es=>{const p=es[0].isIntersecting?v.play():v.pause();p&&p.catch&&p.catch(()=>{})}).observe(v)}}
+/* bundle cover mosaic */
+{const M=["Grand Theft Auto V","Red Dead Redemption 2","God of War","Elden Ring","Cyberpunk 2077","The Witcher 3: Wild Hunt","Resident Evil 4","Hogwarts Legacy","Forza Horizon 5","Subnautica","Silent Hill 2","Portal 2"].map(n=>G.find(g=>g[1]===n)).filter(g=>g&&g[3]);
+document.getElementById("mos").innerHTML=M.map(g=>`<img src="${src(g)}" alt="" loading="lazy" decoding="async">`).join("");}
+/* shelf */
+const grid=document.getElementById("grid"),q=document.getElementById("q"),count=document.getElementById("count");
+const CATS=[["story","أكشن وقصة"],["puzzle","ألغاز"],["survival","سرفايفل"],["horror","رعب"],["rpg","عوالم مفتوحة وآر بي جي"],["sim","محاكاة"],["race","سباقات"]];
+const CN=Object.fromEntries(CATS);
+let filt="all";
+const chips=document.getElementById("chips");
+chips.innerHTML=[["all","الكل",G.length],...CATS.map(c=>[c[0],c[1],G.filter(g=>g[4]===c[0]).length]),["new","جديد",G.filter(g=>g[2]).length]].map(c=>`<button class="chip" data-f="${c[0]}" aria-pressed="${c[0]==="all"}">${c[1]}<b>${c[2]}</b></button>`).join("");
+const norm=s=>s.toLowerCase().replace(/[إأآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[^\p{L}\p{N}]+/gu," ");
+const draw=()=>{
+  const t=norm(q.value.trim());
+  const rows=G.map((g,i)=>[g,i]).filter(([g,i])=>(filt==="all"||(filt==="new"?g[2]:g[4]===filt))&&(!t||norm(g[0]+" "+g[1]).includes(t)));
+  count.textContent=rows.length+" لعبة";
+  const HUE={story:14,puzzle:190,survival:120,horror:350,rpg:265,sim:40,race:210};
+  const card=([g,i])=>`<div class="g">${g[3]?`<span class="c"><img loading="lazy" decoding="async" width="200" height="300" src="${src(g)}" alt=""></span>`:`<span class="c ph" style="--h:${HUE[g[4]]}"><i>${esc(g[1])}</i></span>`}${g[2]?'<span class="new">جديد</span>':""}<span class="t">${esc(g[0])}</span><span class="e">${esc(g[1])}</span>${(filt==="all"&&!t)||(filt!=="all"&&filt!=="new")?"":`<span class="k">${CN[g[4]]}</span>`}</div>`;
+  grid.innerHTML=!rows.length?`<p class="empty">ما لكينا لعبة بهالاسم. جرّب اسم ثاني أو راسلنا نشوفها إلك.</p>`:(filt==="all"&&!t)?CATS.map(c=>{const r=rows.filter(([g])=>g[4]===c[0]).sort((a,b)=>(!a[0][3])-(!b[0][3]));return `<div class="grp"><h3>${c[1]}</h3><span>${r.length} لعبة</span><button class="more" data-f="${c[0]}">شوف الكل ←</button></div>`+r.slice(0,12).map(card).join("")}).join(""):rows.map(card).join("");
+};
+let qt;q.addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(draw,150)});
+grid.addEventListener("click",e=>{const m=e.target.closest(".more");if(!m)return;const c=chips.querySelector(`[data-f="${m.dataset.f}"]`);c&&c.click();document.getElementById("games").scrollIntoView()});
+chips.addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;filt=c.dataset.f;chips.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c));draw()});
+
+draw();
+}
+</script>
+</body>
+</html>
