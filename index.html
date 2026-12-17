@@ -1599,14 +1599,14 @@ body { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
     steamcat: "img/54a6db5614ad.webp",
     socat: "img/659c1de92f44.webp",
     swcat: "img/e764ec255f01.webp",
-    entcat: "img/ff301c9766cb.webp", streg: "img/4dcf3763e1d5.webp", stnew: "img/ef16504ff87f.webp", so: "img/f656c419353f.webp", sw: "img/00b536dc1af2.webp", ent: "img/8455d0d67730.webp", steam: "img/2a0016b0f08c.webp", win11: "img/416257acac6e.webp", office: "img/c887c63aad5b.webp", netflix: "img/fa12ca170081.webp", prime: "img/04a54c4b8eb4.webp", shahid: "img/e5ddc0ef959f.webp", osn: "img/f1b1b09b4735.webp", tod: "img/b582d286852b.webp", max: "img/645ca936096f.webp", gp: "img/948dc1adb3a4.webp" };
+    entcat: "img/ff301c9766cb.webp", streg: "img/4dcf3763e1d5.webp", stnew: "img/ef16504ff87f.webp", so: "img/f656c419353f.webp", sw: "img/00b536dc1af2.webp", ent: "img/8455d0d67730.webp", steam: "img/51f97ef4613e.webp", win11: "img/416257acac6e.webp", office: "img/c887c63aad5b.webp", netflix: "img/fa12ca170081.webp", prime: "img/04a54c4b8eb4.webp", shahid: "img/e5ddc0ef959f.webp", osn: "img/f1b1b09b4735.webp", tod: "img/b582d286852b.webp", max: "img/645ca936096f.webp", gp: "img/948dc1adb3a4.webp" };
   CATEGORIES.forEach(function (c) { (c.items || []).forEach(function (it) {
     if (it.img && it.id !== "office" && it.id !== "windows" && IMGS[it.img]) (it.products || []).forEach(function (p) { if (!COVERS[p.en]) COVERS[p.en] = IMGS[it.img]; });
   }); });
   COVERS["Windows 11/10 activation"] = IMGS.win11;
   COVERS["CapCut 1 month"] = "img/8392583d0703.webp";
   COVERS["Canva yearly"] = "img/d9275cd58e5d.webp";
-  COVERS["Steam Offline Bundle"] = "img/b71beacfbbc9.webp";
+  COVERS["Steam Offline Bundle"] = "img/792fea36da96.webp";
   COVERS["Office 2019"] = IMGS.office;
   COVERS["Office 2024"] = "img/352fba594b4d.webp";
   COVERS["Office 2021"] = "img/719db4bc45da.webp";
@@ -1618,7 +1618,7 @@ body { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
   var OFFERS = [
     { id: "mw4", cover: "Call of Duty: Modern Warfare 4", pos: 50, hue: 8, tag: ["جديد", "New"], ar: "مودرن وورفير 4", en: "Modern Warfare 4", sub: ["PC واكس بوكس", "PC and Xbox"] },
     { id: "gamepass", img: "gp", pos: 0, hue: 125, ar: "كيم باس الالتمت", en: "Game Pass Ultimate", sub: ["اشتراكات بضمان", "Subscriptions with warranty"] },
-    { id: "steam", img: "steam", pos: 8, tag: ["عرض", "Offer"], ar: "ستيم أوفلاين", en: "Steam Offline", sub: ["ألعاب أوفلاين وبكج بـ15,000", "Offline games and a 15,000 bundle"] },
+    { id: "steam", img: "steam", pos: 30, tag: ["عرض", "Offer"], ar: "ستيم أوفلاين", en: "Steam Offline", sub: ["ألعاب أوفلاين وبكج بـ15,000", "Offline games and a 15,000 bundle"] },
     { id: "fifa27", cover: "EA SPORTS FC 27", pos: 0, hue: 135, tag: ["جديد", "New"], ar: "فيفا 27", en: "EA SPORTS FC 27", sub: ["PC واكس بوكس", "PC and Xbox"] },
     { id: "steamonline", img: "streg", pos: 0, tag: ["خدمة", "Service"], ar: "تغيير ريجن ستيم", en: "Steam region change", sub: ["صيني أو أوكراني بـ8,000", "China or Ukraine, 8,000"] },
     { id: "steamonline", img: "stnew", pos: 50, ar: "حساب ستيم جديد", en: "New Steam account", sub: ["حساب فارغ بـ5,000", "Empty account, 5,000"] },
