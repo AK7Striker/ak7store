@@ -832,6 +832,47 @@ body { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
   .cat-side > .banner[hidden] + .perks { grid-column: 1; }
   .cat-side > .perks { grid-column: 1; grid-row: 1; }
 }
+
+/* Steam Offline bundle card: electric border, 3D cover, gold title */
+@property --bang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.card.bundle { --bz: #2f8cff; --bg2: #ffc83a; position: relative; border: 2px solid transparent; background: linear-gradient(160deg, #0c1a33, #0a1222 60%) padding-box, conic-gradient(from var(--bang), var(--bz), #a9d8ff, var(--bg2), var(--bz) 55%, #163f8f, var(--bz)) border-box; box-shadow: 0 0 0 1px rgba(47,140,255,.25), 0 0 28px rgba(47,140,255,.28); }
+.card.bundle .thumb { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out; transform-style: preserve-3d; }
+.card.bundle .thumb .cover { transform: scale(1.06); }
+.card.bundle .thumb::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(115deg, transparent 35%, rgba(190,225,255,.55) 48%, rgba(255,220,120,.35) 52%, transparent 65%); background-size: 260% 100%; background-position: 130% 0; mix-blend-mode: screen; }
+.card.bundle .thumb:hover::before { background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(170,215,255,.35), transparent 45%); }
+.card.bundle h3 { display: flex; align-items: center; gap: 6px; background: linear-gradient(90deg, #ffe38a, #ffc83a 45%, #ff9f1a); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 800; }
+.card.bundle h3::before { content: ""; flex: none; width: 18px; height: 18px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffc83a' d='M13 2 4 14h7l-1 8 9-12h-7z'/%3E%3C/svg%3E") center / contain no-repeat; filter: drop-shadow(0 0 6px rgba(255,200,58,.7)); }
+.card.bundle h3 .en { -webkit-text-fill-color: transparent; }
+.card.bundle .feat li { color: #cfe5ff; }
+.card.bundle .feat li::before { color: #59b2ff; text-shadow: 0 0 8px rgba(89,178,255,.8); }
+.card.bundle .price { color: #ffd45a; font-size: 18px; text-shadow: 0 0 14px rgba(255,200,58,.45); }
+.card.bundle .tag { background: linear-gradient(135deg, #2f8cff, #1b5fd0); color: #fff; box-shadow: 0 0 12px rgba(47,140,255,.6); }
+.card.bundle .btn.primary { background: linear-gradient(135deg, #3a95ff, #1f63d8); color: #fff; border-color: transparent; box-shadow: 0 6px 18px rgba(47,140,255,.35); }
+@media (prefers-reduced-motion: no-preference) {
+  .card.bundle { animation: bspin 6s linear infinite; }
+  @keyframes bspin { to { --bang: 360deg; } }
+  .card.bundle .thumb .cover { animation: bfloat 7s ease-in-out infinite; }
+  @keyframes bfloat { 0%, 100% { transform: scale(1.07) perspective(700px) rotateY(-3deg) rotateX(1.5deg); } 50% { transform: scale(1.07) perspective(700px) rotateY(3deg) rotateX(-1.5deg); } }
+  .card.bundle .thumb::before { animation: bflash 4.5s ease-in-out infinite; }
+  @keyframes bflash { 0%, 55% { background-position: 130% 0; } 85%, 100% { background-position: -30% 0; } }
+  .card.bundle .thumb:hover::before { animation: none; }
+  .card.bundle h3::before { animation: bbolt 2.6s ease-in-out infinite; }
+  @keyframes bbolt { 0%, 70%, 100% { opacity: 1; transform: none; } 78% { opacity: .35; } 84% { opacity: 1; transform: scale(1.18); } }
+}
+
+/* bundle details popup: same electric/gold look */
+.pmbox.bundle { border: 2px solid transparent; background: linear-gradient(160deg, #0c1a33, #0a1222 60%) padding-box, conic-gradient(from var(--bang), #2f8cff, #a9d8ff, #ffc83a, #2f8cff 55%, #163f8f, #2f8cff) border-box; box-shadow: 0 0 40px rgba(47,140,255,.35); }
+.pmbox.bundle h3 { background: linear-gradient(90deg, #ffe38a, #ffc83a 45%, #ff9f1a); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; font-weight: 800; }
+.pmbox.bundle .feat li { color: #cfe5ff; }
+.pmbox.bundle .feat li::before { color: #59b2ff; text-shadow: 0 0 8px rgba(89,178,255,.8); }
+.pmbox.bundle .pmbody .price, .pmbox.bundle .price { color: #ffd45a; text-shadow: 0 0 14px rgba(255,200,58,.45); }
+.pmbox.bundle .btn.primary { background: linear-gradient(135deg, #3a95ff, #1f63d8); color: #fff; border-color: transparent; }
+.pmbox.bundle .thumb .cover { transform: scale(1.04); }
+@media (prefers-reduced-motion: no-preference) {
+  .pmbox.bundle { animation: bspin 6s linear infinite; }
+  .pmbox.bundle .thumb .cover { animation: bfloat 7s ease-in-out infinite; }
+}
+.card.bundle .price .pn, .pmbox.bundle .price .pn { color: #ffd45a; text-shadow: 0 0 14px rgba(255,200,58,.5); }
 </style>
 
 
@@ -1067,7 +1108,7 @@ body { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
       promo: { ar: "اطلب لعبتين واحصل على الثالثة مجاناً", en: "Buy 2 games, get the 3rd free", subAr: "ضيف 3 ألعاب للسلة وتدفع ثمن لعبتين بس. الخصم ينحسب تلقائياً (البكج مو داخل بالعرض).", subEn: "Add 3 games to the cart and pay for 2 only. The discount is applied automatically (the bundle is not included)." },
       perks: [{ ar: "البكج يحتوي أكثر من 26,666 لعبة", en: "The bundle has 26,666+ games" }, { ar: "ألعاب تختيم + ألعاب محاكاة", en: "Story-completion and simulation games" }, { ar: "كلها تنلعب أوفلاين", en: "All playable offline" }, { ar: "البكج 15,000 د.ع، واللعبة المنفردة 5,000 د.ع", en: "Bundle IQD 15,000, single game IQD 5,000" }],
       products: [
-        { ar: "بكج ستيم أوفلاين", en: "Steam Offline Bundle", tag: ["بكج", "Bundle"], bundle: true, price: "15,000", perks: [{ ar: "أكثر من 26,666 لعبة", en: "26,666+ games" }, { ar: "ألعاب تختيم + ألعاب محاكاة", en: "Story-completion and simulation games" }] },
+        { ar: "بكج ستيم أوفلاين", en: "Steam Offline Bundle", tag: ["بكج", "Bundle"], bundle: true, price: "15,000", details: [{ ar: "أكثر من 26,666 لعبة ستيم أوفلاين", en: "26,666+ Steam offline games" }, { ar: "ألعاب تختيم + ألعاب محاكاة", en: "Story-completion and simulation games" }, { ar: "كلها تلعب أوفلاين", en: "All playable offline" }, { ar: "تسليم سريع", en: "Fast delivery" }, { ar: "ضمان كامل", en: "Full warranty" }], perks: [{ ar: "أكثر من 26,666 لعبة", en: "26,666+ games" }, { ar: "ألعاب تختيم + ألعاب محاكاة", en: "Story-completion and simulation games" }] },
         { ar: "كول أوف ديوتي مودرن وورفير 4", en: "Call of Duty: Modern Warfare 4", tag: ["جديد · أوفلاين", "New · Offline"], hue: 0, price: "5,000", perks: [] },
         { ar: "فانتوم بليد زيرو", en: "Phantom Blade Zero", tag: ["جديد · أوفلاين", "New · Offline"], hue: 30, price: "5,000", perks: [] },
         { ar: "ذا ويتشر 3", en: "The Witcher 3: Wild Hunt", tag: ["قصة · أوفلاين", "Story · Offline"], hue: 0, price: "5,000", perks: [] },
@@ -1946,7 +1987,7 @@ body { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
 
   function productCard(c, p, i) {
     var el = document.createElement("article");
-    el.className = "card" + (p.bundle || p.pin ? " pinned" : "");
+    el.className = "card" + (p.bundle ? " bundle" : p.pin ? " pinned" : "");
     var thumbStyle = p.hue != null ? ' style="background:linear-gradient(145deg,hsl(' + p.hue + ' 55% 34%),hsl(' + ((p.hue + 40) % 360) + ' 60% 18%))"' : '';
     var perks = p.perks || c.perks || [];
     // option groups (device, platform, edition): each group needs one pick before the item can be added
@@ -1970,6 +2011,15 @@ body { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
         : '<a class="btn primary" target="_blank" rel="noopener" href="' + waUrl("السلام عليكم، أريد: " + p.ar + " - كم السعر؟") + '">' + bi("اسأل عن السعر", "Ask for the price") + '</a>') +
       '</div>';
     statWatch(el);
+    if (p.bundle && window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      var th = el.querySelector(".thumb");
+      th.addEventListener("pointermove", function (ev) {
+        var r = th.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width - .5, y = (ev.clientY - r.top) / r.height - .5;
+        th.style.setProperty("--ry", (x * 14).toFixed(2) + "deg"); th.style.setProperty("--rx", (-y * 12).toFixed(2) + "deg");
+        th.style.setProperty("--mx", ((x + .5) * 100).toFixed(1) + "%"); th.style.setProperty("--my", ((y + .5) * 100).toFixed(1) + "%");
+      });
+      th.addEventListener("pointerleave", function () { th.style.removeProperty("--rx"); th.style.removeProperty("--ry"); });
+    }
     var btn = el.querySelector(".add");
     var details = p.details || c.details;
     if (details && details.length) {
@@ -2065,6 +2115,7 @@ body { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
     pmLast = document.activeElement;
     var thumbStyle = p.hue != null ? ' style="background:linear-gradient(145deg,hsl(' + p.hue + ' 55% 34%),hsl(' + ((p.hue + 40) % 360) + ' 60% 18%))"' : '';
     var priceHtml = p.price ? priceBi(p.price) : bi("السعر عند الطلب", "Price on request");
+    document.getElementById("pmContent").parentNode.classList.toggle("bundle", !!p.bundle);
     document.getElementById("pmContent").innerHTML =
       '<div class="thumb tone' + (i % 3) + '"' + thumbStyle + '>' + (COVERS[p.en] ? '<img class="cover" decoding="async" loading="lazy" src="' + COVERS[p.en] + '" alt="">' : art(c.art, i)) + '</div>' +
       '<div class="pmbody"><h3 id="pmTitle">' + bi(p.ar, p.en) + '</h3>' +
