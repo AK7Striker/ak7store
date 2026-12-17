@@ -802,6 +802,21 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
   .chips { margin: -14px 0 18px; }
   .chips span { font-size: 11.5px; padding: 3px 10px; }
 }
+
+/* bottom dock: categories, offers, cart, how to order, contact */
+.dock { position: fixed; z-index: 24; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); width: min(520px, calc(100% - 28px)); display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; padding: 6px; border-radius: 20px; background: color-mix(in srgb, var(--bg) 82%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border: 1px solid color-mix(in srgb, var(--neon2) 45%, transparent); box-shadow: 0 10px 30px rgba(0,0,0,.45), 0 0 22px color-mix(in srgb, var(--neon2) 22%, transparent); }
+.dock button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 0; padding: 7px 2px; border: 0; border-radius: 14px; background: none; color: var(--muted); font: 600 11.5px var(--font-display); cursor: pointer; white-space: nowrap; transition: background-color .2s ease, color .2s ease; }
+.dock button:hover, .dock button:focus-visible { color: #fff; background: color-mix(in srgb, var(--neon2) 22%, transparent); }
+.dock .dk-cart i { position: relative; display: grid; place-items: center; width: 42px; height: 42px; margin-top: -20px; border-radius: 14px; background: linear-gradient(135deg, var(--neon2), var(--neon)); color: #fff; box-shadow: 0 6px 18px color-mix(in srgb, var(--neon2) 50%, transparent); }
+.dock .dk-cart b { position: absolute; top: -6px; inset-inline-end: -8px; min-width: 20px; height: 20px; padding: 0 5px; display: grid; place-items: center; border-radius: 999px; background: var(--bg); color: #fff; font-size: 11px; border: 1.5px solid var(--neon2); }
+.dock .dk-cart.has b { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.dock .dk-cart { color: var(--fg); }
+.dock .dk-cart i, .dock .dk-cart b { font-style: normal; }
+body { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 700px) {
+  .wfab, .chat { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  .wfab { width: 50px; height: 50px; }
+}
 </style>
 
 
@@ -813,19 +828,19 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
     <div class="wrap">
       <a class="brand" href="#"><img src="img/df0e31a3f77d.webp" alt="AK Store" width="48" height="48"><span>AK <b>Store</b></span></a>
       <nav>
-        <button class="link" type="button" data-go="cats"><span class="ar">الأقسام</span><span class="en">Categories</span></button>
-        <button class="link" type="button" data-go="order"><span class="ar">كيف تطلب</span><span class="en">How to order</span></button>
-        <button class="link" type="button" data-go="contact"><span class="ar">تواصل</span><span class="en">Contact</span></button>
-        <button class="cartbtn" id="cartBtn" type="button" aria-label="Cart">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 7H6"/></svg>
-          <span class="ar">السلة</span><span class="en">Cart</span><b id="cartCount">0</b>
-        </button>
         <button class="lang" id="langBtn" type="button" aria-label="Language">
           <span class="ar">English</span><span class="en">عربي</span>
         </button>
       </nav>
     </div>
   </header>
+  <nav class="dock" aria-label="Menu">
+    <button type="button" data-go="cats"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="ar">الأقسام</span><span class="en">Categories</span></button>
+    <button type="button" data-go="hot"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span class="ar">العروض</span><span class="en">Offers</span></button>
+    <button type="button" class="dk-cart" id="cartBtn" aria-label="Cart"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 7H6"/></svg><b id="cartCount">0</b></i><span class="ar">السلة</span><span class="en">Cart</span></button>
+    <button type="button" data-go="order"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="ar">كيف تطلب</span><span class="en">How to order</span></button>
+    <button type="button" data-go="contact"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="ar">تواصل</span><span class="en">Contact</span></button>
+  </nav>
 
   <main class="wrap">
     <!-- Home -->
@@ -953,7 +968,7 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
         <b><span class="ar">طرق الدفع</span><span class="en">Payment</span></b>
         <ul><li style="--c:#ffd400" title="Super Qi"><img class="pm" loading="lazy" src="img/707f51f5d1d6.webp" alt="Super Qi" width="30" height="30"><span><span class="ar">سوبر كي</span><span class="en">Super Qi</span></span></li><li style="--c:#8e3fb4" title="Zain Cash"><img class="pm" loading="lazy" src="img/d1eb80359cfa.webp" alt="Zain Cash" width="30" height="30"><span><span class="ar">زين كاش</span><span class="en">ZainCash</span></span></li><li style="--c:#e4222d" title="Asiacell"><img class="pm" loading="lazy" src="img/5b423d4fd35e.webp" alt="Asiacell" width="30" height="30"><span><span class="ar">آسياسيل</span><span class="en">Asiacell</span></span></li><li style="--c:#179bd7" title="PayPal"><img class="pm" loading="lazy" src="img/187944b6d313.webp" alt="PayPal" width="30" height="30"><span><span class="ar">بي بال</span><span class="en">PayPal</span></span></li></ul>
       </div>
-      <nav class="seolinks" aria-label="services"><a href="#entertainment"><span class="ar">نتفليكس العراق</span><span class="en">Netflix Iraq</span></a><a href="#entertainment"><span class="ar">شاهد العراق</span><span class="en">Shahid Iraq</span></a><a href="#entertainment"><span class="ar">تود العراق</span><span class="en">TOD Iraq</span></a><a href="#entertainment"><span class="ar">برايم فديو العراق</span><span class="en">Prime Video Iraq</span></a><a href="#entertainment"><span class="ar">OSN العراق</span><span class="en">OSN Iraq</span></a><a href="#entertainment"><span class="ar">ماكس تيفي العراق</span><span class="en">Max TV Iraq</span></a><a href="#gamepass"><span class="ar">كيم باس العراق</span><span class="en">Game Pass Iraq</span></a><a href="#psplus"><span class="ar">بلس سوني العراق</span><span class="en">PS Plus Iraq</span></a><a href="#steam"><span class="ar">ألعاب ستيم العراق</span><span class="en">Steam games Iraq</span></a><a href="#fifa27"><span class="ar">فيفا 27 العراق</span><span class="en">FC 27 Iraq</span></a><a href="#gta6"><span class="ar">جي تي أي 6 العراق</span><span class="en">GTA 6 Iraq</span></a><a href="#software"><span class="ar">أوفيس وويندوز العراق</span><span class="en">Office and Windows Iraq</span></a></nav>
+      <nav class="seolinks" aria-label="services"><a href="#entertainment"><span class="ar">نتفليكس العراق</span><span class="en">Netflix Iraq</span></a><a href="#entertainment"><span class="ar">شاهد العراق</span><span class="en">Shahid Iraq</span></a><a href="#entertainment"><span class="ar">تود العراق</span><span class="en">TOD Iraq</span></a><a href="#entertainment"><span class="ar">برايم فديو العراق</span><span class="en">Prime Video Iraq</span></a><a href="#entertainment"><span class="ar">OSN العراق</span><span class="en">OSN Iraq</span></a><a href="#entertainment"><span class="ar">ماكس تيفي العراق</span><span class="en">Max TV Iraq</span></a><a href="#gamepass"><span class="ar">كيم باس العراق</span><span class="en">Game Pass Iraq</span></a><a href="#psplus"><span class="ar">بلس سوني العراق</span><span class="en">PS Plus Iraq</span></a><a href="#steam"><span class="ar">ألعاب ستيم العراق</span><span class="en">Steam games Iraq</span></a><a href="#fifa27"><span class="ar">فيفا 27 العراق</span><span class="en">FC 27 Iraq</span></a><a href="#software"><span class="ar">أوفيس وويندوز العراق</span><span class="en">Office and Windows Iraq</span></a></nav>
       <span class="copy">© AK Store</span>
     </footer>
   </main>
@@ -1349,7 +1364,6 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
     "Life Is Strange: True Colors": "img/fcf6d894feee.webp",
     "Control": "img/579b79e19193.webp",
     "Uncharted: Legacy of Thieves": "img/2ae1c7959654.webp",
-    "Grand Theft Auto VI": "img/11f067b0da3f.webp",
     "Call of Duty: Modern Warfare 4": "img/8d8a6512a643.webp",
     "EA SPORTS FC 27": "img/c1902d01275a.webp",
     "GTA V Online": "img/487b75989506.webp",
@@ -1564,21 +1578,6 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
       }]
     },
     {
-      id: "gta6", theme: "vice", trailer: "rz1B4B2yBZY", art: "pad", cover: "Grand Theft Auto VI", hue: 205, secAr: "الخيارات", secEn: "Options",
-      ar: "جي تي أي 6", en: "Grand Theft Auto VI",
-      descAr: "اختار نوع النسخة والمنصة ويطلع السعر. النسخة للاكس بوكس فقط.", descEn: "Choose the edition and platform and the price appears. Xbox only.",
-      label: ["اختار الإديشن والمنصة", "Choose edition and platform"], cta: ["اختار النسخة", "Choose version"],
-      perks: [],
-      products: [{
-        ar: "جي تي أي 6", en: "Grand Theft Auto VI", tag: ["جديد", "New"], hue: 205,
-        groups: [
-          { opt: ["الإديشن", "an edition"], options: [{ ar: "ستاندرد إديشن", en: "Standard Edition", price: "115,000" }, { ar: "التمت إديشن", en: "Ultimate Edition", price: "140,000" }] },
-          { opt: ["المنصة", "a platform"], options: [{ ar: "اكس بوكس", en: "Xbox" }] }
-        ],
-        perks: [{ ar: "للاكس بوكس فقط", en: "For Xbox only" }]
-      }]
-    },
-    {
       id: "fifa27", theme: "pitch", trailer: "MOclJJ7IpSY", art: "pad", cover: "EA SPORTS FC 27", hue: 135, secAr: "الخيارات", secEn: "Options",
       ar: "فيفا 27", en: "EA SPORTS FC 27",
       descAr: "اختار المنصة ويطلع السعر.", descEn: "Choose the platform and the price appears.",
@@ -1612,7 +1611,6 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
   COVERS["Max 12-hour trial"] = COVERS["Max 1 month"] = COVERS["Max 1 year"] = IMGS.max;
   // Hero offer tiles: each opens an existing offer page. cover = a key of COVERS, otherwise a coloured tile.
   var OFFERS = [
-    { id: "gta6", cover: "Grand Theft Auto VI", pos: 50, hue: 205, tag: ["جديد", "New"], ar: "جي تي أي 6", en: "Grand Theft Auto VI", sub: ["اختار النسخة والمنصة", "Pick edition and platform"] },
     { id: "mw4", cover: "Call of Duty: Modern Warfare 4", pos: 50, hue: 8, tag: ["جديد", "New"], ar: "مودرن وورفير 4", en: "Modern Warfare 4", sub: ["PC واكس بوكس", "PC and Xbox"] },
     { id: "gamepass", img: "gp", pos: 0, hue: 125, ar: "كيم باس الالتمت", en: "Game Pass Ultimate", sub: ["اشتراكات بضمان", "Subscriptions with warranty"] },
     { id: "steam", img: "steam", pos: 8, tag: ["عرض", "Offer"], ar: "ستيم أوفلاين", en: "Steam Offline", sub: ["ألعاب أوفلاين وبكج بـ15,000", "Offline games and a 15,000 bundle"] },
@@ -2764,9 +2762,9 @@ footer .payfoot li, #contact.ctfoot li.ch { width: 100%; justify-content: center
     b.addEventListener("click", function (e) {
       e.preventDefault();
       var id = b.getAttribute("data-go");
-      if (id === "cats" && homeView.hidden) {
+      if (homeView.hidden) {
         location.hash = "";
-        setTimeout(function () { scrollToId("cats"); }, 60);
+        setTimeout(function () { scrollToId(id); }, 60);
       } else {
         scrollToId(id);
       }
